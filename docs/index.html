@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokey — 原生手感、物理零联网的 iOS 中文输入法</title>
+  <meta id="metaDesc" name="description" content="Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，挂载 55 万词白霜词库久用轻快不闪退，Mach-O 二进制与沙盒权限均不含任何联网能力。" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./style.css?v=9" />
+</head>
+<body>
+  <div class="container">
+    <!-- Top Floating Capsule Navigation -->
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <img class="brand-icon" src="./assets/icon.png" alt="Lokey Icon" />
+        <span>Lokey</span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="seg-track" role="group" aria-label="Language">
+          <button id="langZhBtn" class="seg-btn active" type="button">中</button>
+          <button id="langEnBtn" class="seg-btn" type="button">EN</button>
+        </div>
+
+        <div class="seg-track" role="group" aria-label="Appearance">
+          <button id="themeLightBtn" class="seg-btn" type="button" data-i18n="themeLight">浅色</button>
+          <button id="themeDarkBtn" class="seg-btn" type="button" data-i18n="themeDark">深色</button>
+        </div>
+
+        <a class="nav-pill" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+        <a class="nav-pill" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a>
+        <a class="nav-pill" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="navPack">白霜包</a>
+        <a class="nav-pill" href="https://github.com/Kianuni" target="_blank" rel="noopener">Kianuni</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Split: Claim + 1:1 LokeyInkstoneHeroCard Replica -->
+      <section class="hero-split">
+        <div class="hero-copy">
+          <div class="status-line">
+            <span class="status-dot"></span>
+            <span data-i18n="heroKicker">物理级零联网 · 二进制符号与沙盒权限独立可审计</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">原生手感，上手即熟。<br />物理零联网的 iOS 中文输入法。</h1>
+
+          <p class="hero-sub" data-i18n="heroSub">
+            1:1 对齐 iOS 原生键位比例与交互直觉，支持 26 键全拼、九宫格 9 键与小鹤/自然码双拼，换键盘零适应成本。点按零延迟跟手，支持单指一笔连滑常用词组；挂载 55 万大词库久用依然轻快不闪退。全工程不含一行联网代码，每一次敲击都留在你的 iPhone 里。
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener" data-i18n="ctaAppStore">前往 App Store 下载 ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener" data-i18n="ctaAudit">零联网安全审计</a>
+            <a class="btn btn-secondary" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="ctaPack">55.3 万词白霜包</a>
+          </div>
+          <p class="hero-meta-note" data-i18n="heroMeta">适配 iOS 17+ 与 iOS 26 · 全拼词组滑行 / 九宫格 / 双拼永久免费</p>
+        </div>
+
+        <aside class="LokeyInkstoneHeroCard" aria-label="Lokey Inkstone Overview Card">
+          <div class="hero-card-top">
+            <img class="hero-app-icon" src="./assets/icon.png" alt="Lokey" />
+            <div>
+              <div class="hero-title-row">
+                <strong>Lokey</strong>
+                <span class="hero-pill-pill" data-i18n="cardScheme">26 键 / 九宫格 / 双拼</span>
+                <span class="hero-pill-ver">Inkstone</span>
+              </div>
+              <div class="hero-engine-sub" data-i18n="cardEngineSub">落墨 · Inkstone · 纯离线双向神经整句引擎</div>
+            </div>
+          </div>
+
+          <div class="hero-status-strip">
+            <span class="status-dot"></span>
+            <span data-i18n="cardStatusText">无需「允许完全访问」· 默认 26 键点按与滑行离线可用</span>
+            <span class="hero-offline-tag" data-i18n="cardOfflineTag">纯离线</span>
+          </div>
+
+          <div class="hero-telemetry-grid">
+            <div class="hero-metric-cell">
+              <span data-i18n="hm1Label">原生手感</span>
+              <strong>1:1</strong>
+              <span data-i18n="hm1Sub">零适应成本</span>
+            </div>
+            <div class="hero-metric-cell">
+              <span data-i18n="hm2Label">一笔滑行</span>
+              <strong data-i18n="hm2Val">词组连滑</strong>
+              <span data-i18n="hm2Sub">点按零延迟</span>
+            </div>
+            <div class="hero-metric-cell">
+              <span data-i18n="hm3Label">超大词库</span>
+              <strong data-i18n="hm3Val">55.3万</strong>
+              <span data-i18n="hm3Sub">久用不卡不闪退</span>
+            </div>
+          </div>
+
+          <a class="ivory-action-bar" href="#inkstone">
+            <span data-i18n="cardAction">探索下方互动体验台与零联网审计</span>
+            <span>↓</span>
+          </a>
+        </aside>
+      </section>
+
+      <!-- Section 1: Zero Learning Curve (Gesture Gallery + Grouped Settings List) -->
+      <section id="feel" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="feelKicker">手感与交互</div>
+          <h2 data-i18n="feelTitle">不改肌肉记忆，只把细节做透</h2>
+          <p data-i18n="feelSub">
+            许多第三方键盘之所以难适应，源于微偏的键距、迟滞的弹窗与陌生的手势。Lokey 严格对齐 iOS 原生光学布局与操作直觉，让你保留多年养成的盲打手感，同时获得细腻的无级震动与跟手响应。
+          </p>
+        </div>
+
+        <div class="split-2">
+          <!-- Left: 1:1 LokeyGestureGalleryCard -->
+          <div class="lokey-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14l-1.5-1.5a2 2 0 0 0-2.8 2.8L8 21h7a4 4 0 0 0 4-4v-5a2 2 0 0 0-4 0"/></svg>
+              </span>
+              <h3><span data-i18n="gTitle">快捷手势</span></h3>
+              <span class="card-chip" data-i18n="gChip">原生交互</span>
+            </div>
+
+            <div class="gesture-grid">
+              <div class="gesture-tile">
+                <div class="gesture-stage">
+                  <svg class="gesture-icon-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                  <span class="keycap keycap-ivory" style="min-width: 56px; font-size: 11.5px;" data-i18n="keySpace">空格</span>
+                  <svg class="gesture-icon-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                </div>
+                <div>
+                  <strong data-i18n="g1Title">光标滑移与单手快切</strong>
+                  <span data-i18n="g1Desc">长按空格移光标；长按左下表情键快切单手或分拆模式</span>
+                </div>
+              </div>
+
+              <div class="gesture-tile">
+                <div class="gesture-stage">
+                  <svg class="gesture-icon-sm" viewBox="0 0 24 24"><path d="M19 12H7"/><path d="M12 7l-5 5 5 5"/><path d="M4 5v14"/></svg>
+                  <span class="keycap keycap-charcoal" style="min-width: 38px; font-size: 13px;">⌫</span>
+                </div>
+                <div>
+                  <strong data-i18n="g2Title">左滑一键清空</strong>
+                  <span data-i18n="g2Desc">在退格键向左轻扫，整句重输不累手</span>
+                </div>
+              </div>
+
+              <div class="gesture-tile">
+                <div class="gesture-stage">
+                  <span class="cand-chip-mini" data-i18n="g3Pill">拼音 · 部首 · 笔画</span>
+                  <svg class="gesture-icon-sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div>
+                  <strong data-i18n="g3Title">下拉筛字与长按忘词</strong>
+                  <span data-i18n="g3Desc">下拉候选栏即可按拼音/部首/笔画找生僻字，长按个人词即删</span>
+                </div>
+              </div>
+
+              <div class="gesture-tile">
+                <div class="gesture-stage">
+                  <span class="keycap keycap-ivory keycap-sup" style="font-size: 12px;">Q<sup>1</sup></span>
+                  <span class="keycap keycap-charcoal" style="font-size: 10.5px;">123</span>
+                  <svg class="gesture-icon-sm" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </div>
+                <div>
+                  <strong data-i18n="g4Title">上滑数与纯英锁</strong>
+                  <span data-i18n="g4Desc">可选 Q–P 上滑出数字 · 长按 123 锁纯英</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 1:1 LokeyRowLabel Spec Card -->
+          <div class="lokey-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="17" r="2" fill="currentColor"/></svg>
+              </span>
+              <h3><span data-i18n="rTitle">原生系统规格对齐</span></h3>
+              <span class="card-chip">iOS 26</span>
+            </div>
+
+            <div class="row-list">
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M17 10h.01M8 15h8"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="r1Title">1:1 液态玻璃与全方案自适应布局</span>
+                  <span class="lokey-row-sub" data-i18n="r1Sub">全透明根视图透出原生 Liquid Glass 底座；完整支持 26 键全拼、九宫格 9 键及展开大屏左右对称分拆，精确对齐常规四档屏幕与折叠双屏高度，空闲/输入态零跳变。</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M5 8v8M19 8v8"/><rect x="8" y="6" width="8" height="12" rx="2"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="r2Title">CoreHaptics 无级震动与原生声学</span>
+                  <span class="lokey-row-sub" data-i18n="r2Sub">0%–100% 连续震动滑块（关闭 / 轻柔 / 清脆）配合三档系统原生按键音效，经 App Group 毫秒级同步至键盘。</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="r3Title">点按零延迟，常用词组一笔滑行</span>
+                  <span class="lokey-row-sub" data-i18n="r3Sub">按键按下即刻响应，单点与双手快打互不干扰；26 键全拼支持单指一笔连滑单字与常用词组，配合 120Hz 水墨轨迹反馈。</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="r4Title">智能标点闭合与原生 Emoji 面板</span>
+                  <span class="lokey-row-sub" data-i18n="r4Sub">输入 12:00、3.14、localhost:8080 自动半角，成对括号与引号自动闭合居中；自带 4×8 横滑 Emoji 面板与 400+ 日常词表情联想。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive 26-Key Heatmap + Inkstone Decoder Lab -->
+      <section id="inkstone" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="labKicker">落墨引擎 · 互动体验</div>
+          <h2 data-i18n="labTitle">端侧落墨引擎：点按与滑行都顺手，不借云端半步</h2>
+          <p data-i18n="labSub">
+            无论是双拇指盲打还是单手一笔连滑，都在本机毫秒级完成识别与纠错。点按左侧键帽查看个人落点贴合示意，或切换右侧真实输入场景。
+          </p>
+        </div>
+
+        <div class="split-2">
+          <!-- Left: 1:1 LokeyTouchHeatmapCard -->
+          <div class="lokey-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="hmTitle">26 键盲打热区云图</h3>
+                <span class="card-head-sub" data-i18n="hmSub">示例预览 · 随日常打字贴合双拇指落点 · 微调范围 ±20%</span>
+              </div>
+              <span class="card-chip" data-i18n="hmChip">点按交互</span>
+            </div>
+
+            <div id="heatmapDeck" class="heatmap-deck" aria-label="Interactive 26-Key Touch Heatmap"></div>
+
+            <div class="inset-box heatmap-telemetry">
+              <span id="hmSelectedKeycap" class="keycap keycap-ivory" style="min-width: 28px; height: 28px; font-size: 13px;">N</span>
+              <div class="heatmap-telemetry-text">
+                <strong id="hmTelemetryTitle">示意 58 次 · 键心微调 (-8.0%, -4.0%)</strong>
+                <span id="hmTelemetrySub">已贴合双拇指按压习惯 · 仅存本机</span>
+              </div>
+            </div>
+
+            <div class="heatmap-legend">
+              <span class="legend-item"><span class="legend-dot"></span><span data-i18n="hmLegAnchor">实测键心锚点</span></span>
+              <span class="legend-item"><span class="legend-wash"></span><span data-i18n="hmLegWash">键帽墨晕浓淡代表落点频次</span></span>
+              <span class="legend-right" data-i18n="hmLegCount">26/26 键</span>
+            </div>
+          </div>
+
+          <!-- Right: Inkstone Decoder Demo -->
+          <div class="lokey-card inkstone-card">
+            <div class="card-head" style="margin-bottom: 4px;">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="inkTitle">落墨 · Inkstone 离线解码</h3>
+                <span class="card-head-sub" data-i18n="inkSub">点按纠错 · 常用词组滑行 · 九宫格 · OpenCC 简繁</span>
+              </div>
+            </div>
+
+            <div class="seg-track inkstone-tabs" role="tablist">
+              <button class="seg-btn active" data-case="typo" type="button" data-i18n="tabTypo">邻键纠错</button>
+              <button class="seg-btn" data-case="disambig" type="button" data-i18n="tabDisambig">双向消歧</button>
+              <button class="seg-btn" data-case="mixed" type="button" data-i18n="tabMixed">中英混输</button>
+              <button class="seg-btn" data-case="habit" type="button" data-i18n="tabHabit">一笔滑行</button>
+            </div>
+
+            <div class="inkstone-stage">
+              <div class="raw-bar">
+                <div><span id="labRaw" class="raw-text">renfuomeishi</span><span class="raw-caret"></span></div>
+                <span id="labBadge" class="raw-tag">全拼 · 邻键盲打</span>
+              </div>
+
+              <div id="labCandidates" class="cand-row">
+                <span class="cand-btn primary">1. 人多没事</span>
+                <span class="cand-btn">2. 人若没事</span>
+                <span class="cand-btn">3. 人没事</span>
+                <span class="cand-btn">4. ren fuo mei shi</span>
+              </div>
+
+              <div class="inkstone-explain">
+                <h4 id="labExplainTitle">精准捞回邻键误触，严守干净输入不误改</h4>
+                <p id="labExplainBody">快速盲打时 d/f 邻键极易带偏（renduomeishi 误敲为 renfuomeishi）。落墨引擎结合按键真实落点与整句上下文重排，将「renfuomeishi」精准拉回首选「人多没事」，同时支持双指换位、漏敲补全与多按滤除。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card #2: Input Schemes & OpenCC Live Lab + Geek Detail Switches -->
+        <div class="split-2 mt-14">
+          <div id="schemeLab" class="lokey-card scheme-lab">
+            <div class="card-head" style="margin-bottom: 0;">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="schTitle">输入方案与 OpenCC 词级简繁</h3>
+                <span class="card-head-sub" data-i18n="schSub">全拼 / 九宫格 / 小鹤 / 自然码即时切换 · 简体统一记忆</span>
+              </div>
+            </div>
+
+            <div class="scheme-block">
+              <div class="seg-track scheme-tabs-4" role="tablist">
+                <button class="seg-btn active" data-scheme="quanpin" type="button" data-i18n="schTabQP">26 键全拼</button>
+                <button class="seg-btn" data-scheme="t9" type="button" data-i18n="schTabT9">九宫格 9 键</button>
+                <button class="seg-btn" data-scheme="xiaohe" type="button" data-i18n="schTabXH">小鹤双拼</button>
+                <button class="seg-btn" data-scheme="ziranma" type="button" data-i18n="schTabZRM">自然码双拼</button>
+              </div>
+
+              <div class="inset-box scheme-stage">
+                <div class="scheme-stage-top">
+                  <span id="schemeTargetWord" class="scheme-target-word">零联网双拼</span>
+                  <span id="schemeKeyCount" class="scheme-keycount-pill">21 键 · 标准全拼</span>
+                </div>
+                <div id="schemeKeycaps" class="scheme-keycaps">
+                  <span class="keycap keycap-ivory">ling</span>
+                  <span class="keycap keycap-ivory">lian</span>
+                  <span class="keycap keycap-ivory">wang</span>
+                  <span class="keycap keycap-ivory">shuang</span>
+                  <span class="keycap keycap-ivory">pin</span>
+                  <span id="schemeSpaceBadge" class="scheme-space-badge">拼</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scheme-divider"></div>
+
+            <div class="scheme-block">
+              <div class="seg-track scheme-tabs-3" role="tablist">
+                <button class="seg-btn active" data-opencc="sc" type="button" data-i18n="ccTabSC">简体中文</button>
+                <button class="seg-btn" data-opencc="tw" type="button" data-i18n="ccTabTW">台灣正體</button>
+                <button class="seg-btn" data-opencc="hk" type="button" data-i18n="ccTabHK">香港標準</button>
+              </div>
+
+              <div class="inset-box scheme-stage">
+                <div id="openccSentence" class="opencc-sentence">这款离线输入法内存占用极低，支持导入自定义词库。</div>
+                <div id="openccDiff" class="opencc-diff">所有个人记忆与上下文学习均以规范简体统一存储，切换输出标准不分裂词库。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Geek Detail Switches & Fuzzy Pinyin -->
+          <div class="lokey-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="swTitle">顺手细节与效率定制</h3>
+                <span class="card-head-sub" data-i18n="swSub">按习惯独立微调 · 默认保持原生纯粹</span>
+              </div>
+              <span class="card-chip" data-i18n="swChip">App Group 同步</span>
+            </div>
+
+            <div class="row-list">
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 16V8"/><path d="M8.5 11.5L12 8l3.5 3.5"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sw1Title">首排按键上滑输入数字（Q–P → 1–0）</span>
+                  <span class="lokey-row-sub" data-i18n="sw1Sub">关闭时 Q–P 按下即刻上屏；开启后支持上滑直出数字，不误触常规拼写</span>
+                </div>
+                <span class="ios-switch" aria-hidden="true"></span>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14h10"/><circle cx="6.5" cy="10.5" r="1" fill="currentColor"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sw2Title">空格左侧常驻标点键（关闭 / 逗号 / 句号）</span>
+                  <span class="lokey-row-sub" data-i18n="sw2Sub">随中英文语境自动切换全角（，/。）与半角（, / .），单手一键直达高频句读</span>
+                </div>
+                <span class="switch-tag" data-i18n="sw2Tag">关 / ，/ 。</span>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><line x1="9" y1="5" x2="9" y2="19"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sw5Title">单手贴边、展开屏分拆与双拼提示</span>
+                  <span class="lokey-row-sub" data-i18n="sw5Sub">支持左/右侧单手模式与展开大屏左右分拆 26 键（长按表情键快切），双拼可选显示韵母角标</span>
+                </div>
+                <span class="switch-tag" data-i18n="sw5Tag">单手 / 分拆</span>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sw3Title">双击空格句号、成对括号与表情联想</span>
+                  <span class="lokey-row-sub" data-i18n="sw3Sub">双击空格输出句号，可选开启成对括号自动闭合，内置 400+ 口语表情候选</span>
+                </div>
+                <span class="switch-tag" data-i18n="sw4Tag">可独立开关</span>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 12h3l2-6 4 12 2-6h5"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sw4Title">自定义模糊音等价匹配</span>
+                  <span class="lokey-row-sub" data-i18n="sw4Sub">自由勾选平翘舌（zh/z、ch/c、sh/s）、前后鼻音及 n/l、f/h 等价规则</span>
+                </div>
+                <span class="switch-tag" data-i18n="sw4Tag">可独立开关</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card #5: On-Device Neural Swipe & Core Capability Specs -->
+        <div class="lokey-card pipeline-card mt-14">
+          <div class="card-head" style="margin-bottom: 0;">
+            <span class="lokey-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>
+            </span>
+            <div class="card-head-titles">
+              <h3 data-i18n="pipTitle">端侧轻量神经滑行与核心能力规格</h3>
+              <span class="card-head-sub" data-i18n="pipSub">全部识别、纠错与滑行解码均在本机毫秒级完成，零云端依赖</span>
+            </div>
+            <span class="card-chip" data-i18n="pipChip">全程离线零联网</span>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="pipeline-step">
+              <span class="pipeline-num">01</span>
+              <strong data-i18n="pip1Title">点按零延迟</strong>
+              <span data-i18n="pip1Desc">按下即刻响应，单点与双手快打互不干扰不吞键</span>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">02</span>
+              <strong data-i18n="pip2Title">常用词组一笔滑行</strong>
+              <span data-i18n="pip2Desc">约 5.1 MB 自研端侧轻量神经滑行引擎，单指连滑毫秒级出词</span>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">03</span>
+              <strong data-i18n="pip3Title">全方案原生手感</strong>
+              <span data-i18n="pip3Desc">覆盖 26 键全拼、九宫格 9 键、小鹤/自然码双拼与展开屏分拆</span>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">04</span>
+              <strong data-i18n="pip4Title">盲打与滑行自校准</strong>
+              <span data-i18n="pip4Desc">随日常使用贴合落点与易混音习惯，不留任何原始轨迹</span>
+            </div>
+            <div class="pipeline-step">
+              <span class="pipeline-num">05</span>
+              <strong data-i18n="pip5Title">密码框自动隔离</strong>
+              <span data-i18n="pip5Desc">识别系统安全输入框后自动暂停一切词库记忆与统计记录</span>
+            </div>
+          </div>
+
+          <div class="pipeline-bounds-3">
+            <div class="inset-box pipeline-bound">
+              <strong data-i18n="pipB1Title">约 5.1 MB 端侧滑行模型</strong>
+              <span data-i18n="pipB1Desc">轻量化本地神经模型随包内置，无需联网下载即可一笔连滑常用词组</span>
+            </div>
+            <div class="inset-box pipeline-bound">
+              <strong data-i18n="pipB2Title">55 万大词库久用不闪退</strong>
+              <span data-i18n="pipB2Desc">词典以只读零拷贝 mmap 直接挂载，不占运行内存，长时间高频打字依旧轻快稳定</span>
+            </div>
+            <div class="inset-box pipeline-bound">
+              <strong data-i18n="pipB3Title">物理级零联网隔离</strong>
+              <span data-i18n="pipB3Desc">宿主与键盘扩展均为 0 网络框架、0 Socket 符号，Mach-O 符号表与权限签名公开可验</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: App Screenshots -->
+      <section id="screens" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="scrKicker">应用界面</div>
+          <h2 data-i18n="scrTitle">冷瓷与曜石：安静、克制的原生工具感</h2>
+          <p data-i18n="scrSub">
+            无开屏、无红点、无皮肤商城。浅色如冷瓷温润，深色随 OLED 纯黑沉静；从实时试打台、盲打热区云图到词库热挂载，每一页只留真正有用的控制项。
+          </p>
+        </div>
+
+        <div class="screens-grid">
+          <figure class="lokey-card screen-card">
+            <div class="phone-frame">
+              <img src="./assets/studio-keyboard.png?v=7" alt="Lokey 体验台与 1:1 液态玻璃键盘" loading="lazy" />
+            </div>
+            <figcaption>
+              <h4 data-i18n="scr1Title">1:1 原生液态玻璃键盘</h4>
+              <p data-i18n="scr1Desc">全透明根视图透出原生底座，精确对齐键距与空框高频起始候选条。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="lokey-card screen-card">
+            <div class="phone-frame">
+              <img src="./assets/heatmap-dark.png?v=7" alt="Lokey 纯黑深色外观与 26 键盲打热区云图" loading="lazy" />
+            </div>
+            <figcaption>
+              <h4 data-i18n="scr2Title">曜石深色与盲打热区云图</h4>
+              <p data-i18n="scr2Desc">OLED 纯黑外观下直观呈现 26 键拇指落点偏移与墨晕频次分布。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="lokey-card screen-card">
+            <div class="phone-frame">
+              <img src="./assets/feel-light.png?v=7" alt="Lokey 手感与输入方案设置" loading="lazy" />
+            </div>
+            <figcaption>
+              <h4 data-i18n="scr3Title">无级震动与方案调校</h4>
+              <p data-i18n="scr3Desc">0%–100% 连续 CoreHaptics 滑块，全拼、九宫格、双拼、单手模式与快捷标点即调即用。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="lokey-card screen-card">
+            <div class="phone-frame">
+              <img src="./assets/lexicon-light.png?v=7" alt="Lokey 零拷贝词库与扩展管理" loading="lazy" />
+            </div>
+            <figcaption>
+              <h4 data-i18n="scr4Title">零拷贝词库与快捷短语</h4>
+              <p data-i18n="scr4Desc">只读 mmap 挂载外部 .lokeypack，支持自定义快捷短语与 Rime 词表双向互通。</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Card #1: Why Switch Comparison Table -->
+      <section id="compare" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="cmpKicker">横向对比</div>
+          <h2 data-i18n="cmpTitle">在系统原生与联网大厂之间，给隐私与手感一个两全解</h2>
+          <p data-i18n="cmpSub">
+            系统键盘安心却词库封闭，传统第三方词库丰富却常伴联网与臃肿。Lokey 把两者的长处留在同一块纯离线键盘里。
+          </p>
+        </div>
+
+        <div class="lokey-card">
+          <div class="compare-scroll-hint">
+            <span data-i18n="cmpScrollHint">左右滑动查看完整三列对比</span>
+            <span>→</span>
+          </div>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th data-i18n="cmpColDim">对比维度</th>
+                  <th class="compare-lokey-th">Lokey</th>
+                  <th data-i18n="cmpColStock">iOS 系统自带</th>
+                  <th data-i18n="cmpColCloud">传统联网第三方</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="cmpR1K">物理零联网与可审计</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR1L">0 网络框架 / 0 Socket · 二进制符号与权限清单可验</td>
+                  <td class="compare-muted" data-i18n="cmpR1S">系统闭源组件</td>
+                  <td class="compare-muted" data-i18n="cmpR1C">普遍联网与云端候选</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmpR2K">关闭「允许完全访问」</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR2L">26 键点按与滑行、内置大词库与盲打纠错完整离线可用</td>
+                  <td class="compare-muted" data-i18n="cmpR2S">系统内置权限</td>
+                  <td class="compare-muted" data-i18n="cmpR2C">功能降级或无法同步</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmpR3K">iOS 26 原生手感</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR3L">1:1 液态玻璃几何，零学习适应成本</td>
+                  <td class="compare-muted" data-i18n="cmpR3S">原生手感基准</td>
+                  <td class="compare-muted" data-i18n="cmpR3C">键位比例与动效常有偏移</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmpR4K">盲打纠错与一笔滑行</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR4L">26 键个人双热区云图 + 离线常用词组滑行</td>
+                  <td class="compare-muted" data-i18n="cmpR4S">黑盒纠错 · 无个人热区视图</td>
+                  <td class="compare-muted" data-i18n="cmpR4C">多依赖云端模型纠错</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmpR5K">外置词库与数据迁移</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR5L">只读 mmap .lokeypack + Rime 双向迁移</td>
+                  <td class="compare-muted" data-i18n="cmpR5S">封闭词库 · 不支持导入</td>
+                  <td class="compare-muted" data-i18n="cmpR5C">多为专有云账号同步</td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmpR6K">商业模式与隐私边界</td>
+                  <td class="compare-lokey-td" data-i18n="cmpR6L">零广告 · 零订阅 · 核心打字永久免费</td>
+                  <td class="compare-muted" data-i18n="cmpR6S">系统附带免费</td>
+                  <td class="compare-muted" data-i18n="cmpR6C">常见皮肤广告或会员订阅</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Zero-Network Attestation + Terminal Audit -->
+      <section id="audit" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="auditKicker">独立零联网验证</div>
+          <h2 data-i18n="auditTitle">不靠隐私条款背书，靠二进制里没有联网代码</h2>
+          <p data-i18n="auditSub">
+            输入法接触你最私密的每一次敲击。我们在 Lokey-Audit 公开正式版沙盒权限清单、隐私声明与自动化审计脚本，任何人都可用系统工具直接核验 Mach-O 二进制零网络符号。
+          </p>
+        </div>
+
+        <div class="split-2">
+          <!-- 1:1 LokeyZeroNetworkShieldCard -->
+          <div class="shield-card">
+            <div class="shield-head">
+              <div class="shield-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3 data-i18n="shTitle">100% 物理零联网承诺</h3>
+                <p data-i18n="shSub">无任何联网模块、网络接口调用或数据上传</p>
+              </div>
+            </div>
+
+            <div class="shield-zero-grid">
+              <div class="shield-zero-cell">
+                <strong>0</strong>
+                <span data-i18n="shZ1">网络权限与框架</span>
+              </div>
+              <div class="shield-zero-cell">
+                <strong>0</strong>
+                <span data-i18n="shZ2">Socket / HTTP 符号</span>
+              </div>
+              <div class="shield-zero-cell">
+                <strong>0</strong>
+                <span data-i18n="shZ3">敏感词过滤干预</span>
+              </div>
+            </div>
+
+            <div class="shield-perm-box">
+              <div class="shield-perm-row">
+                <div class="shield-perm-row-top">
+                  <strong data-i18n="shP1Title">关闭「允许完全访问」（默认即用）</strong>
+                  <span class="shield-perm-badge" data-i18n="shP1Badge">核心可用</span>
+                </div>
+                <p data-i18n="shP1Desc">26 键点按与滑行、内置纯净大词库、盲打纠错与表情联想完整离线可用</p>
+              </div>
+
+              <div class="shield-divider"></div>
+
+              <div class="shield-perm-row">
+                <div class="shield-perm-row-top">
+                  <strong data-i18n="shP2Title">开启「允许完全访问」（按需可选）</strong>
+                  <span class="shield-perm-badge" data-i18n="shP2Badge">仅本机容器</span>
+                </div>
+                <p data-i18n="shP2Desc">仅用于本机 App Group 同步九宫格/双拼、OpenCC 简繁、模糊音与手感设置、个人词库、外部 .lokeypack 与震动音效；安全输入框自动隔离</p>
+              </div>
+            </div>
+
+            <a class="ivory-action-bar" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">
+              <span data-i18n="shBtn">前往 Lokey-Audit 查阅二进制审计报告与清单</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <!-- Terminal Verification Card -->
+          <div class="terminal-card">
+            <div class="terminal-bar">
+              <span>zsh — Kianuni/Lokey-Audit</span>
+              <button id="copyAuditBtn" class="copy-pill" type="button" data-i18n="copyBtn">复制审计命令</button>
+            </div>
+            <pre class="terminal-pre"><code><span class="cmd-comment" data-i18n="termComment1"># 1. 沙盒 Entitlements、Info.plist 与隐私清单零联网核验</span>
+git clone https://github.com/Kianuni/Lokey-Audit.git
+cd Lokey-Audit
+./scripts/audit_zero_network.sh --manifests-only
+<span class="cmd-ok"># ✓ Host App &amp; Keyboard Extension manifests passed (0 network keys)</span>
+
+<span class="cmd-comment" data-i18n="termComment2"># 2. Mach-O 可执行文件 otool -L / nm -u / codesign 零网络符号审查</span>
+./scripts/audit_zero_network.sh /path/to/Lokey.ipa
+otool -L Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard
+nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
+  grep -E 'socket|connect|URLSession|NWConnection|CFNetwork' || echo "0 network symbols"
+<span class="cmd-ok"># ✓ 0 URLSession / NWConnection / CFNetwork / socket symbols</span></code></pre>
+            <div class="terminal-foot">
+              <span data-i18n="termFootNote">完整 Apple Privacy Manifest 声明</span>
+              <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: .lokeypack Card (1:1 Lexicon Tab Card Replica) -->
+      <section id="lexicon" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="packKicker">词库扩展生态</div>
+          <h2 data-i18n="packTitle">开箱 50.6 万纯净词库，亦可零拷贝挂载 55.3 万词白霜包</h2>
+          <p data-i18n="packSub">
+            借助只读 mmap 内存映射，42 MB 静态词典无需整包拷入运行内存即可直接按偏移寻址，稳居 iOS 键盘扩展严苛内存上限之内；个人词条与热区状态随时可导出为开放格式带走。
+          </p>
+        </div>
+
+        <div class="lokey-card">
+          <div class="lexicon-head-strip">
+            <span class="status-dot"></span>
+            <strong data-i18n="packCardHead">Kianuni/lokey-frost-pack · 白霜外置词库包（v0.9.6）</strong>
+            <span class="card-chip" data-i18n="packMmapTag">mmap 零拷贝</span>
+          </div>
+
+          <div class="lexicon-metrics-3">
+            <div class="inset-box lexicon-stat-box">
+              <span data-i18n="pkStat1">中文词条</span>
+              <strong>553,352</strong>
+            </div>
+            <div class="inset-box lexicon-stat-box">
+              <span data-i18n="pkStat2">简拼 · 混输</span>
+              <strong>101,756</strong>
+            </div>
+            <div class="inset-box lexicon-stat-box">
+              <span data-i18n="pkStat3">单文件体积</span>
+              <strong>41.84 MB</strong>
+            </div>
+          </div>
+
+          <div class="row-list">
+            <a class="lokey-row lokey-row-link" href="https://github.com/Kianuni/lokey-frost-pack/releases/latest" target="_blank" rel="noopener">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+              </span>
+              <div class="lokey-row-text">
+                <span class="lokey-row-title" data-i18n="pkRow1Title">下载预编译 rime-frost.lokeypack</span>
+                <span class="lokey-row-sub" data-i18n="pkRow1Sub">前往 GitHub Releases 获取成品词库包与 .sha256，内嵌端侧整句语义与盲打重排权重</span>
+              </div>
+              <span class="row-trailing">↗</span>
+            </a>
+
+            <a class="lokey-row lokey-row-link" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </span>
+              <div class="lokey-row-text">
+                <span class="lokey-row-title" data-i18n="pkRow2Title">零依赖 Python 3 离线编译器与 Rime 定制</span>
+                <span class="lokey-row-sub" data-i18n="pkRow2Sub">使用 --extra-dict 合入个人 Rime .dict.yaml 专业词表；支持在 Lokey 主应用导入 Rime .userdb.txt</span>
+              </div>
+              <span class="row-trailing">↗</span>
+            </a>
+
+            <div class="lokey-row">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <div class="lokey-row-text">
+                <span class="lokey-row-title" data-i18n="shaRowTitle">SHA-256（rime-frost.lokeypack · 43,875,136 B）</span>
+                <code class="hash-code">31d2b7c902318da3361494460ba75ecacd51602ce978bf1ff5b4385d3ca717de</code>
+              </div>
+              <button id="copyShaBtn" class="inline-action-btn" type="button" data-i18n="copySha">复制</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card #3: Local Lexicon Memory & Data Sovereignty -->
+        <div class="split-2 mt-14">
+          <div class="lokey-card sovereignty-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="memTitle">本机自造词记忆与快捷短语</h3>
+                <span class="card-head-sub" data-i18n="memSub">只记常用好词 · 简码直出高频短语</span>
+              </div>
+            </div>
+
+            <div class="row-list">
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="mem1Title">分步选词自动记住个人短语</span>
+                  <span class="lokey-row-sub" data-i18n="mem1Sub">日常分步拼合的人名、术语与常用词自动存于 App Group 本地 SQLite，自动过滤口语短句污染</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="mem2Title">21 天遗忘曲线与曝光降权</span>
+                  <span class="lokey-row-sub" data-i18n="mem2Sub">自造词按 21 天半衰期平滑衰减，展示未选的冗余词自动降权让位，绝不霸占日常首选</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="mem3Title">自定义快捷短语与日期时间宏</span>
+                  <span class="lokey-row-sub" data-i18n="mem3Sub">简码直出邮箱地址，内置 rq / sj / xq 动态日期时间，兼容系统文本替换与 Rime custom_phrase.txt</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="mem4Title">下拉多维筛字与长按忘词</span>
+                  <span class="lokey-row-sub" data-i18n="mem4Sub">下拉候选栏即可按拼音、部首或笔画筛选生僻字；长按任意个人词条一键删除</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lokey-card sovereignty-card">
+            <div class="card-head">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="sovTitle">数据主权与 Rime 双向迁移</h3>
+                <span class="card-head-sub" data-i18n="sovSub">纯离线导出带走一切积累 · 零厂商锁定</span>
+              </div>
+            </div>
+
+            <div class="row-list">
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sov1Title">导出完整迁移包（.lokeybackup）</span>
+                  <span class="lokey-row-sub" data-i18n="sov1Sub">打包个人 SQLite 词库与 26 键触控热区校准数据，无需 iCloud 即可无损换机恢复</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sov2Title">导出标准 Rime 词表（.userdb.txt）</span>
+                  <span class="lokey-row-sub" data-i18n="sov2Sub">个人词汇可随时导出为开放纯文本格式，与桌面 Rime 体系互通不锁死</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sov3Title">独立导出触控热区校准状态（.json）</span>
+                  <span class="lokey-row-sub" data-i18n="sov3Sub">单独导出或检视个人 26 键触控热区校准数据</span>
+                </div>
+              </div>
+
+              <div class="lokey-row">
+                <span class="lokey-symbol" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </span>
+                <div class="lokey-row-text">
+                  <span class="lokey-row-title" data-i18n="sov4Title">纯离线导入个人 Rime 词表</span>
+                  <span class="lokey-row-sub" data-i18n="sov4Sub">支持 .dict.yaml / .userdb.txt / .txt，自动去重合并并防止低频导入词霸占日常首选</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card #4: Free vs Lokey Pro Boundary -->
+      <section id="pricing" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="prcKicker">透明定价边界</div>
+          <h2 data-i18n="prcTitle">日常主力打字永久免费，进阶工具一次买断</h2>
+          <p data-i18n="prcSub">
+            拒绝订阅制、拒绝账号体系、拒绝任何形式的广告。26 键全拼与常用词组滑行、九宫格 9 键、双拼、内置大词库、盲打纠错、简繁切换及自动记词对所有人永久免费；仅外置词库槽位、个人盲打与滑行热区校准及迁移备份采用 ¥28 一次性买断。
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="lokey-card pricing-card-free">
+            <div class="card-head" style="margin-bottom: 0;">
+              <span class="lokey-symbol" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <div class="card-head-titles">
+                <h3 data-i18n="freeTitle">核心体验 · 永久免费</h3>
+                <span class="card-head-sub" data-i18n="freeChip">零广告 · 零账号 · 开箱主力可用</span>
+              </div>
+            </div>
+
+            <p class="free-sub" data-i18n="freeSub">不设任何“试打字数限制”或弹出广告，装好即可完整作为日常主力中文键盘：</p>
+
+            <ul class="pricing-check-list">
+              <li>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span data-i18n="freeLi1">26 键全拼（含常用词组一笔滑行）、九宫格 9 键及小鹤 / 自然码双拼</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span data-i18n="freeLi2">内置 50.6 万+ 纯净词库、双向神经整句、盲打纠错与拼音/部首/笔画筛字</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span data-i18n="freeLi3">OpenCC 简体 / 台灣正體 / 香港標準词级实时切换与自定义模糊音</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span data-i18n="freeLi4">日常自动记词、自定义快捷短语（兼容系统文本替换与 Rime 短语）及长按忘词</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <span data-i18n="freeLi5">左右单手模式、展开屏对称分拆、空格左侧快捷标点、无级震动与物理零联网</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="lokey-card pricing-card-pro">
+            <div class="pro-header-band">
+              <div class="pro-header-top">
+                <div>
+                  <h3 data-i18n="proTitle">Lokey Pro 永久解锁</h3>
+                  <p data-i18n="proSub">纯本地效率进阶 · 买断制独立软件</p>
+                </div>
+                <span class="pro-badge-pill" data-i18n="proPriceBadge">¥28 买断</span>
+              </div>
+              <div class="pro-trust-pills">
+                <span class="pro-trust-pill" data-i18n="proP1">¥28 / $3.99 一次买断</span>
+                <span class="pro-trust-pill" data-i18n="proP2">支持家人共享</span>
+                <span class="pro-trust-pill" data-i18n="proP3">零订阅 · 零账号</span>
+              </div>
+            </div>
+
+            <div class="pro-body">
+              <div class="row-list">
+                <div class="lokey-row">
+                  <span class="lokey-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </span>
+                  <div class="lokey-row-text">
+                    <span class="lokey-row-title" data-i18n="pro1Title">外部 .lokeypack 词库扩展引擎</span>
+                    <span class="lokey-row-sub" data-i18n="pro1Sub">解锁只读零拷贝 mmap 外置词库槽位，本地校验热挂载白霜包或自定义领域包</span>
+                  </div>
+                </div>
+
+                <div class="lokey-row">
+                  <span class="lokey-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                  </span>
+                  <div class="lokey-row-text">
+                    <span class="lokey-row-title" data-i18n="pro2Title">26 键个人盲打与滑行热区自适应</span>
+                    <span class="lokey-row-sub" data-i18n="pro2Sub">随日常打字与滑行贴合落点偏移及易混音习惯，开启「十句校准」并点亮双热区实测云图</span>
+                  </div>
+                </div>
+
+                <div class="lokey-row">
+                  <span class="lokey-symbol" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                  </span>
+                  <div class="lokey-row-text">
+                    <span class="lokey-row-title" data-i18n="pro3Title">Rime 个人词库导入与 .lokeybackup 备份</span>
+                    <span class="lokey-row-sub" data-i18n="pro3Sub">导入 Rime .dict.yaml / .userdb.txt，一键导出与恢复完整个人词库及校准数据</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inset-box pro-footnote" data-i18n="proFoot">
+                由 Apple App Store（StoreKit 2）在设备本地校验买断凭证，不接入任何第三方支付或统计 SDK；键盘扩展进程不链接 StoreKit，始终保持 0 网络框架。
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card #6: FAQ Accordion -->
+      <section id="faq" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="faqKicker">常见问题</div>
+          <h2 data-i18n="faqTitle">关于权限边界、性能与词库的常见疑问</h2>
+        </div>
+
+        <div class="lokey-card">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-q">
+                <span data-i18n="fq1Q">1. 不开启「允许完全访问」能用哪些功能？开启后会偷偷联网吗？</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </summary>
+              <p class="faq-a" data-i18n="fq1A">关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span data-i18n="fq2Q">2. 目前支持哪些屏幕尺寸与输入方案？切过来需要学新手势吗？</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </summary>
+              <p class="faq-a" data-i18n="fq2A">支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、九宫格 9 键、小鹤双拼与自然码双拼。手势与光学布局沿用 iOS 原生肌肉记忆（长按空格移光标、左滑 ⌫ 清空重输、下拉候选栏筛字、数字时间自动半角），几乎零适应成本。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span data-i18n="fq3Q">3. 完全不联网怎么做到一笔滑行、长句识别与大词库不闪退？</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </summary>
+              <p class="faq-a" data-i18n="fq3A">词典索引与轻量化端侧神经模型（含约 5.1 MB 端侧滑行模型）均通过只读零拷贝 mmap 方式直接挂载，不将大词库拷入运行内存，稳居 iOS 键盘扩展严苛内存上限之内；点按纠错、常用词组滑行解码与双向整句重排全部在本机毫秒级完成，无后台网络唤醒耗电。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span data-i18n="fq4Q">4. 如何导入 55.3 万词白霜扩展包或我自己的 Rime 词库？</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </summary>
+              <p class="faq-a" data-i18n="fq4A">从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack（或用自带零依赖 Python 3 编译器配合 --extra-dict 自行打包）存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入。</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span data-i18n="fq5Q">5. 怎么自己独立验证 Lokey 真的没有任何联网代码？</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+              </summary>
+              <p class="faq-a" data-i18n="fq5A">Kianuni/Lokey-Audit 公开了正式版沙盒权限声明（Entitlements）、Apple 隐私清单、自动化审计脚本与实测报告。你可以在 Mac 终端运行 ./scripts/audit_zero_network.sh --manifests-only 校验配置隔离，或对任意已提取的 .ipa / Lokey.app 运行 ./scripts/audit_zero_network.sh 及 otool -L、nm -u、codesign 亲自核验 0 网络框架与 0 Socket 符号。</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span data-i18n="footerBy">由</span>
+        <a href="https://github.com/Kianuni" target="_blank" rel="noopener">Kianuni</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-i18n="footerPrivacy">隐私政策 / Privacy</a>
+      </div>
+      <div class="footer-links">
+        <span data-i18n="footerEco">Kianuni 苹果生态工具矩阵：</span>
+        <a href="https://github.com/Kianuni/Erosion-CN" target="_blank" rel="noopener">Erosion-CN</a>
+        <a href="https://github.com/Kianuni/Camlo" target="_blank" rel="noopener">Camlo</a>
+        <a href="https://github.com/Kianuni/AppleFlow" target="_blank" rel="noopener">AppleFlow</a>
+        <a href="https://github.com/Kianuni/WQGuard" target="_blank" rel="noopener">WQGuard</a>
+        <a href="https://github.com/Kianuni/AppleLens" target="_blank" rel="noopener">AppleLens</a>
+        <a href="https://github.com/Kianuni/Enkard" target="_blank" rel="noopener">Enkard</a>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" data-i18n="toastCopied">已复制到剪贴板</div>
+  <script src="./app.js?v=9"></script>
+</body>
+</html>

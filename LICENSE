@@ -1,0 +1,20 @@
+MIT License (Audit Scripts & Verification Tooling) / All Rights Reserved (Brand & Showcase Assets)
+
+Copyright (c) 2026 Kianuni
+
+1. Security Audit Scripts & Manifest Verification Tooling (`scripts/`, `manifests/`, `AUDIT_REPORT.md`)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the audit scripts and verification documentation in this repository to use,
+copy, modify, and execute them for security auditing, privacy verification, and
+independent Mach-O / entitlement inspection, subject to the inclusion of the
+above copyright notice and this permission notice.
+
+2. Product Brand, Visual Showcase & Screenshots (`docs/`)
+The Lokey product name, app icon, visual screenshots, and showcase design under
+`docs/` remain Copyright (c) 2026 Kianuni, All Rights Reserved, and may not be
+republished as a competing product or redistributed in third-party app stores.
+
+3. Disclaimer
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT.
