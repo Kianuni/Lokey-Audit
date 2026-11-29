@@ -5,7 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lokey — 原生手感、物理零联网的 iOS 中文输入法</title>
   <meta id="metaDesc" name="description" content="Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，挂载 55 万词白霜词库久用轻快不闪退，Mach-O 二进制与沙盒权限均不含任何联网能力。" />
+  <meta name="keywords" content="Lokey,落墨输入法,iOS中文输入法,离线输入法,零联网输入法,隐私键盘,iPhone输入法,26键全拼,一笔滑行,九宫格输入法,小鹤双拼,自然码双拼,白霜词库,Rime" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <meta name="theme-color" content="#F6F6F5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
+  <link rel="canonical" href="https://lokeyink.com/" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Lokey — 原生手感、物理零联网的 iOS 中文输入法" />
+  <meta property="og:description" content="1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼与 55.3 万词白霜包，Mach-O 二进制零网络符号独立可审计。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lokey 落墨 — 原生手感、物理零联网的 iOS 中文输入法" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lokey — 原生手感、物理零联网的 iOS 中文输入法" />
+  <meta name="twitter:description" content="1:1 原生 iOS 手感、物理级零联网：支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼与 55.3 万词白霜包。" />
+  <meta name="twitter:image" content="https://lokeyink.com/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="Lokey 落墨 — 原生手感、物理零联网的 iOS 中文输入法" />
+
+  <!-- Structured Data: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Lokey",
+        "alternateName": ["落墨输入法", "Lokey Keyboard"],
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "iOS 17.0+",
+        "url": "https://lokeyink.com/",
+        "downloadUrl": "https://apps.apple.com/app/lokey/id6837653938",
+        "installUrl": "https://apps.apple.com/app/lokey/id6837653938",
+        "image": "https://lokeyink.com/assets/og-card.png",
+        "description": "Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，只读 mmap 挂载 55.3 万词白霜扩展词库，Mach-O 二进制与沙盒权限均不含任何联网能力。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Kianuni",
+          "url": "https://github.com/Kianuni"
+        },
+        "featureList": [
+          "物理级零联网，二进制不含网络框架与 Socket 符号",
+          "1:1 原生 iOS 键位比例与 CoreHaptics 无级震动",
+          "26 键全拼与常用词组一笔滑行输入",
+          "九宫格 9 键中文拼音输入",
+          "小鹤双拼与自然码双拼及中英混输",
+          "只读零拷贝 mmap 挂载 55.3 万词白霜外置词库包",
+          "OpenCC 词级简繁转换（简体 / 台灣正體 / 香港標準）"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "不开启「允许完全访问」能用哪些功能？开启后会偷偷联网吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "目前支持哪些屏幕尺寸与输入方案？切过来需要学新手势吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、九宫格 9 键、小鹤双拼与自然码双拼。手势与光学布局沿用 iOS 原生肌肉记忆，几乎零适应成本。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "完全不联网怎么做到一笔滑行、长句识别与大词库不闪退？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "词典索引与轻量化端侧神经模型均通过只读零拷贝 mmap 方式直接挂载，不将大词库拷入运行内存，稳居 iOS 键盘扩展严苛内存上限之内；点按纠错、常用词组滑行解码与双向整句重排全部在本机毫秒级完成，无后台网络唤醒耗电。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何导入 55.3 万词白霜扩展包或我自己的 Rime 词库？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack 或使用零依赖 Python 3 编译器离线打包后，存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "怎么自己独立验证 Lokey 真的没有任何联网代码？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kianuni/Lokey-Audit 公开了正式版沙盒权限声明（Entitlements）、Apple 隐私清单、自动化审计脚本与实测报告。你可以在 Mac 终端运行 ./scripts/audit_zero_network.sh --manifests-only 校验配置隔离，或对任意已提取的 .ipa / Lokey.app 运行 ./scripts/audit_zero_network.sh 及 otool -L、nm -u、codesign 亲自核验 0 网络框架与 0 Socket 符号。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="./style.css?v=9" />
 </head>
 <body>

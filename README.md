@@ -6,7 +6,7 @@
   <p><strong>纯离线、物理级零联网的 iOS 中文输入法 · 1:1 原生手感零适应成本</strong></p>
   <p>支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼 · Mach-O 二进制符号表与沙盒权限清单独立可审计</p>
   <p>
-    <a href="https://kianuni.github.io/Lokey-Audit/"><strong>🌐 产品官网与互动体验页</strong></a> ·
+    <a href="https://lokeyink.com/"><strong>🌐 产品官网与互动体验页</strong></a> ·
     <a href="https://apps.apple.com/app/lokey/id6837653938"><strong>🍎 App Store 下载</strong></a> ·
     <a href="#中文说明">简体中文</a> ·
     <a href="#english">English</a> ·
@@ -15,7 +15,7 @@
     <a href="./PRIVACY.md">🔒 隐私政策</a>
   </p>
   <p>
-    <a href="https://kianuni.github.io/Lokey-Audit/"><img alt="Product Showcase" src="https://img.shields.io/badge/%E4%BA%A7%E5%93%81%E5%AE%98%E7%BD%91-Lokey%20Showcase-1D232A?style=flat-square"></a>
+    <a href="https://lokeyink.com/"><img alt="Product Showcase" src="https://img.shields.io/badge/%E4%BA%A7%E5%93%81%E5%AE%98%E7%BD%91-Lokey%20Showcase-1D232A?style=flat-square"></a>
     <a href="https://apps.apple.com/app/lokey/id6837653938"><img alt="App Store" src="https://img.shields.io/badge/App%20Store-Download-0F172A?style=flat-square"></a>
     <a href="./AUDIT_REPORT.md"><img alt="Zero Network" src="https://img.shields.io/badge/Zero%20Network-0%20Sockets%20%2F%200%20Trackers-1E7E45?style=flat-square"></a>
     <a href="https://github.com/Kianuni/lokey-frost-pack"><img alt="Frost Pack" src="https://img.shields.io/badge/Frost%20Pack-553K%20Entries%20(mmap)-0EA5E9?style=flat-square"></a>
@@ -50,8 +50,8 @@
 
 - **[`manifests/`](./manifests)**：与正式版一致的宿主应用（`LokeyApp/`）与键盘扩展（`KeyboardExtension/`）全套 `Info.plist`、`Entitlements` 沙盒权限声明与 `PrivacyInfo.xcprivacy` 隐私清单。
 - **[`scripts/audit_zero_network.sh`](./scripts/audit_zero_network.sh)**：零依赖自动化审计脚本，支持一键校验仓库内的权限/隐私清单，或直接对提取后的 `.ipa` / `Lokey.app` / `LokeyKeyboard.appex` 执行 `otool -L`、`nm -u` 与 `codesign` 深度扫描。
-- **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)**：`Lokey 1.0.1 (Build 126)` 分发包 Mach-O 动态库依赖、未定义符号表、内嵌权限签名与 SHA-256 实测报告。
-- **[`docs/`](./docs)**：产品官网与交互式输入实验室（<https://kianuni.github.io/Lokey-Audit/>）。
+- **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)**：`Lokey 1.0.1 (Build 127)` 分发包 Mach-O 动态库依赖、未定义符号表、内嵌权限签名与 SHA-256 实测报告。
+- **[`docs/`](./docs)**：产品官网与交互式输入实验室（<https://lokeyink.com/>）。
 
 ### 快速审计与独立验证
 
@@ -123,7 +123,7 @@ python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-c
 
 ## English
 
-> 🌐 **Product Showcase & Interactive Demo**: **<https://kianuni.github.io/Lokey-Audit/>** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Binary Audit Report: **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)** · Companion Lexicon Pack: **[`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)** · Privacy Policy: **[`PRIVACY.md`](./PRIVACY.md)**
+> 🌐 **Product Showcase & Interactive Demo**: **<https://lokeyink.com/>** · 🍎 **App Store**: **[Download on the App Store](https://apps.apple.com/app/lokey/id6837653938)** · Binary Audit Report: **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)** · Companion Lexicon Pack: **[`Kianuni/lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)** · Privacy Policy: **[`PRIVACY.md`](./PRIVACY.md)**
 
 **Lokey** is an offline, physically zero-network iOS Chinese keyboard supporting **26-key Full Pinyin (with single-stroke word & phrase swipe)**, **9-key T9 Pinyin**, **Xiaohe/Ziranma Shuangpin**, and **foldable split layouts**—built around **1:1 native iOS ergonomics (zero learning curve)** and **verifiable zero-data-collection privacy**. Powered on-device by the **Inkstone** engine, it pairs an on-device neural swipe decoder, adaptive blind-typing & swipe feel calibration, bidirectional sentence semantics, pull-down Pinyin/Radical/Stroke candidate filtering, long-press chevron keyboard dismiss, inline CN-EN mixed decoding, word-level OpenCC Simplified/Traditional conversion, left/right one-handed & split layouts, local user-phrase memory with custom phrase shortcuts, continuous `CoreHaptics`, and zero-copy `.lokeypack` `mmap` mounting—with zero networking frameworks or socket symbols in compiled binaries.
 
@@ -133,8 +133,8 @@ python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-c
 
 - **[`manifests/`](./manifests)**: Host App (`LokeyApp/`) and Keyboard Extension (`KeyboardExtension/`) `Info.plist`, `Entitlements`, and `PrivacyInfo.xcprivacy` manifests.
 - **[`scripts/audit_zero_network.sh`](./scripts/audit_zero_network.sh)**: Automated zero-network auditor validating repository manifests (`--manifests-only`) and extracted `.ipa` / `.app` / `.appex` Mach-O executables (`otool -L`, `nm -u`, `codesign`).
-- **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)**: Reproducible Mach-O dynamic library, symbol table, entitlement, and SHA-256 audit report for `Lokey 1.0.1 (Build 126)`.
-- **[`docs/`](./docs)**: Official product showcase and interactive typing demo (<https://kianuni.github.io/Lokey-Audit/>).
+- **[`AUDIT_REPORT.md`](./AUDIT_REPORT.md)**: Reproducible Mach-O dynamic library, symbol table, entitlement, and SHA-256 audit report for `Lokey 1.0.1 (Build 127)`.
+- **[`docs/`](./docs)**: Official product showcase and interactive typing demo (<https://lokeyink.com/>).
 
 ### Audit & Verification Commands
 
