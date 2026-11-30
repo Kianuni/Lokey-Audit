@@ -141,8 +141,8 @@ const OPENCC_DEMOS = {
 
 const I18N = {
   zh: {
-    docTitle: "Lokey — 原生手感、物理零联网的 iOS 中文输入法",
-    docDesc: "Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，挂载 55 万词白霜词库久用轻快不闪退，Mach-O 二进制与沙盒权限均不含任何联网能力。",
+    docTitle: "Lokey 输入法 — 纯离线零联网的 iOS 中文输入法",
+    docDesc: "Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。",
     themeLight: "浅色",
     themeDark: "深色",
     navPack: "白霜包",
@@ -821,8 +821,22 @@ async function copyText(str) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const browserLang = (navigator.language || "").toLowerCase();
-  applyLang(browserLang && !browserLang.startsWith("zh") ? "en" : "zh");
+  let initialLang = "zh";
+  const langParam = new URLSearchParams(window.location.search).get("lang");
+  if (langParam === "en") {
+    initialLang = "en";
+  } else if (langParam === "zh") {
+    initialLang = "zh";
+  } else {
+    try {
+      if (localStorage.getItem("lokey_lang") === "en") {
+        initialLang = "en";
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
+  applyLang(initialLang);
   renderThemeUI();
 
   if (window.matchMedia) {
@@ -834,8 +848,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  document.getElementById("langZhBtn").addEventListener("click", () => applyLang("zh"));
-  document.getElementById("langEnBtn").addEventListener("click", () => applyLang("en"));
+  document.getElementById("langZhBtn").addEventListener("click", () => {
+    try {
+      localStorage.setItem("lokey_lang", "zh");
+    } catch {}
+    applyLang("zh");
+  });
+  document.getElementById("langEnBtn").addEventListener("click", () => {
+    try {
+      localStorage.setItem("lokey_lang", "en");
+    } catch {}
+    applyLang("en");
+  });
 
   document.getElementById("themeLightBtn").addEventListener("click", () => {
     userThemeOverride = "light";

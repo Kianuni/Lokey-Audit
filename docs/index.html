@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lokey — 原生手感、物理零联网的 iOS 中文输入法</title>
-  <meta id="metaDesc" name="description" content="Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，挂载 55 万词白霜词库久用轻快不闪退，Mach-O 二进制与沙盒权限均不含任何联网能力。" />
+  <title>Lokey 输入法 — 纯离线零联网的 iOS 中文输入法</title>
+  <meta id="metaDesc" name="description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
   <meta name="keywords" content="Lokey,落墨输入法,iOS中文输入法,离线输入法,零联网输入法,隐私键盘,iPhone输入法,26键全拼,一笔滑行,九宫格输入法,小鹤双拼,自然码双拼,白霜词库,Rime" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="apple-itunes-app" content="app-id=6837653938" />
   <meta name="theme-color" content="#F6F6F5" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://lokeyink.com/" />
-  <link rel="icon" type="image/png" href="./assets/icon.png" />
-  <link rel="apple-touch-icon" href="./assets/icon.png" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://lokeyink.com/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://lokeyink.com/assets/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
 
   <!-- Open Graph / Social Share -->
   <meta property="og:type" content="website" />
@@ -20,8 +22,8 @@
   <meta property="og:url" content="https://lokeyink.com/" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:title" content="Lokey — 原生手感、物理零联网的 iOS 中文输入法" />
-  <meta property="og:description" content="1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼与 55.3 万词白霜包，Mach-O 二进制零网络符号独立可审计。" />
+  <meta property="og:title" content="Lokey 输入法 — 纯离线零联网的 iOS 中文输入法" />
+  <meta property="og:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
   <meta property="og:image" content="https://lokeyink.com/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -29,8 +31,8 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lokey — 原生手感、物理零联网的 iOS 中文输入法" />
-  <meta name="twitter:description" content="1:1 原生 iOS 手感、物理级零联网：支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼与 55.3 万词白霜包。" />
+  <meta name="twitter:title" content="Lokey 输入法 — 纯离线零联网的 iOS 中文输入法" />
+  <meta name="twitter:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
   <meta name="twitter:image" content="https://lokeyink.com/assets/og-card.png" />
   <meta name="twitter:image:alt" content="Lokey 落墨 — 原生手感、物理零联网的 iOS 中文输入法" />
 
@@ -39,6 +41,12 @@
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Lokey",
+        "alternateName": ["Lokey 输入法", "落墨输入法"],
+        "url": "https://lokeyink.com/"
+      },
       {
         "@type": "SoftwareApplication",
         "name": "Lokey",
@@ -1175,6 +1183,6 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
   </div>
 
   <div id="toast" class="toast" data-i18n="toastCopied">已复制到剪贴板</div>
-  <script src="./app.js?v=9"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 </html>
