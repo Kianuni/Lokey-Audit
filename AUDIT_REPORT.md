@@ -1,6 +1,6 @@
 # Lokey 零联网 Mach-O 二进制与权限清单核验报告 / Zero-Network Binary & Manifest Audit Report
 
-- **审计版本 / Audited Build**: `Lokey 1.0.1 (Build 127)`
+- **审计版本 / Audited Build**: `Lokey 1.0.3 (Build 149)`
 - **Bundle Identifiers**:
   - 宿主应用 / Host App: `com.kianuni.lokey` (`Lokey.app/Lokey`)
   - 键盘扩展 / Keyboard Extension: `com.kianuni.lokey.keyboard` (`LokeyKeyboard.appex/LokeyKeyboard`)
@@ -21,12 +21,12 @@
 
 ---
 
-## 2. 分发包可执行文件校验信息 / Signed Mach-O Binary Digests (`1.0.1 Build 127`)
+## 2. 分发包可执行文件校验信息 / Signed Mach-O Binary Digests (`1.0.3 Build 149`)
 
 | 二进制路径 / Mach-O Path | 字节大小 / Size | 未定义导入符号总数 | 网络/Socket 符号数 | SHA-256 |
 | :--- | ---: | ---: | ---: | :--- |
-| `Payload/Lokey.app/Lokey` | `4,629,792 B` | `1,655` | **`0`** | `5330324a8410adf2b8effe4642622b4fb5b1daead653f51c7f53e3356ffc08e6` |
-| `Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard` | `3,762,688 B` | `404` | **`0`** | `a80c5c7ead8dd513d620a4d567dc762456fb5c184af02aaf967cbb60c083c4be` |
+| `Payload/Lokey.app/Lokey` | `5,037,808 B` | `1,699` | **`0`** | `3536d71cdcecc94a8a798db0ad25832a472ede631ddf8763f96520f01e2d328f` |
+| `Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard` | `4,084,000 B` | `410` | **`0`** | `14d1ffafc0d4f04d550bb91cb231dd6b1d78b64722957ef112c2846ce00c2a1d` |
 
 ---
 

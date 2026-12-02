@@ -1,6 +1,6 @@
 # 隐私政策 / Privacy Policy — Lokey
 
-**生效与更新日期 / Effective & Updated Date**：2026-11-24  
+**生效与更新日期 / Effective & Updated Date**：2026-12-02  
 **联系邮箱 / Contact Email**：[Kianuni@proton.me](mailto:Kianuni@proton.me)  
 **安全审计仓库 / Public Security Audit Repository**：<https://github.com/Kianuni/Lokey-Audit>
 
@@ -12,7 +12,7 @@
 
 欢迎使用 **Lokey**（宿主应用 Bundle ID：`com.kianuni.lokey`，键盘扩展 Bundle ID：`com.kianuni.lokey.keyboard`）。
 
-Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支持 26 键全拼与一笔滑行、九宫格 9 键及小鹤/自然码双拼）。我们高度重视您的输入隐私，本隐私政策清晰说明 Lokey 如何处理（以及绝不收集）您的数据。
+Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支持 26 键全拼与一笔滑行、九宫格 9 键及小鹤/自然码/微软双拼）。我们高度重视您的输入隐私，本隐私政策清晰说明 Lokey 如何处理（以及绝不收集）您的数据。
 
 ### 1. 零数据收集与物理级零联网承诺
 - **不收集、不传输任何个人数据**：Lokey **不会**收集、存储于远端、上传、出售或与任何第三方共享您的击键内容、滑行轨迹、输入文本、个人自造词、触控校准数据、设备标识符、位置信息或使用数据。
@@ -27,16 +27,15 @@ Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支�
 在 iOS 中，「允许完全访问」本身只是开启跨进程系统能力的系统权限开关，并不代表必须联网：
 - **关闭「允许完全访问」（默认即可使用核心功能）**：默认 26 键全拼点按与一笔滑行、内置开放许可词库、盲打邻键纠错及 Emoji 候选联想均 **100% 离线正常运行**。
 - **开启「允许完全访问」（按需可选）**：Lokey **仅将此权限用于本机设备内部的沙盒共享容器（App Group：`group.com.kianuni.lokey`）跨进程数据读写与硬件触感，绝不会发起任何网络通信**。具体仅用于：
-  1. 在宿主 App 与键盘扩展之间本机同步您的输入设置（九宫格 9 键、小鹤/自然码双拼方案、单手/分拆布局、OpenCC 繁体输出、模糊音、按键音与震动强度等）；
-  2. 读写本机 SQLite 个人常用词/自造词库，以及 26 键盲打与滑行手感校准统计（滑行校准仅保存不足 6 KB 的本机聚合偏移与易混音统计，绝不保存任何原始滑行轨迹或输入文本）；
+  1. 在宿主 App 与键盘扩展之间本机同步您的输入设置（九宫格 9 键、小鹤/自然码/微软双拼方案、候选字号、单手/分拆布局、OpenCC 繁体输出、模糊音、按键音与震动强度等）；
+  2. 读写本机 SQLite 个人常用词/自造词库、自定义快捷短语（含经系统「文件」安全书签绑定的本机 Rime `custom_phrase.txt` 双向同步），以及 26 键盲打与滑行手感校准统计（滑行校准仅保存不足 6 KB 的本机聚合偏移与易混音统计，绝不保存任何原始滑行轨迹或输入文本）；
   3. 热挂载您手动导入的外部 `.lokeypack` 词库包或恢复 `.lokeybackup` 备份；
-  4. 调用 `CoreHaptics` 细腻线性马达震动与按键音效；
-  5. 若您主动开启诊断日志/选词纠偏反馈开关，仅在设备本地循环缓冲保存近期统计信息，供您本人在 App 内自行查看或复制导出，不会自动发送给任何人。
+  4. 调用 `CoreHaptics` 细腻线性马达震动与按键音效。
 
 ### 4. 本机数据存储与您的完全控制权
-所有配置与学习记录（包括 SQLite 个人记忆词库、触控热区偏移矩阵及可选诊断缓存）均**仅存储在您的 iOS 设备本地沙盒与本机 App Group 容器内**。您可以随时：
+所有配置与学习记录（包括 SQLite 个人记忆词库、快捷短语与触控热区偏移矩阵）均**仅存储在您的 iOS 设备本地沙盒与本机 App Group 容器内**。您可以随时：
 - **单条/即时删除**：在键盘候选栏或展开面板长按自选词/自造词直接删除，或在宿主 App「词库数据 → 本地常用与自造词库」左滑删除；
-- **重置与清空**：一键重置 26 键触控热区校准、清空全部个人词库或本地日志；
+- **重置与清空**：一键重置 26 键触控热区校准、清空全部个人词库或解除外部文件书签绑定；
 - **迁移与导出**：随时导出 `.lokeybackup` 个人备份或自行删除本机副本；
 - **彻底清除**：从设备卸载 Lokey 后，系统将移除其应用沙盒及关联的本机存储数据。
 
@@ -65,7 +64,7 @@ Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支�
 
 Thank you for using **Lokey** (Host App Bundle ID: `com.kianuni.lokey`; Keyboard Extension Bundle ID: `com.kianuni.lokey.keyboard`).
 
-Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supporting 26-key Full Pinyin with single-stroke swipe, 9-key T9 Pinyin, and Xiaohe/Ziranma Shuangpin). Protecting your typing privacy is our foundational design principle. This Privacy Policy explains what data Lokey processes locally on your device—and confirms what it never collects.
+Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supporting 26-key Full Pinyin with single-stroke swipe, 9-key T9 Pinyin, and Xiaohe/Ziranma/Microsoft Shuangpin). Protecting your typing privacy is our foundational design principle. This Privacy Policy explains what data Lokey processes locally on your device—and confirms what it never collects.
 
 ### 1. Zero Data Collection & Physical Zero-Network Isolation
 - **No Collection or Transmission**: Lokey **never** collects, uploads, stores remotely, sells, or shares your keystrokes, swipe trajectories, typed text, personal phrases, touch-calibration profiles, device identifiers, location data, or usage data with us or any third party.
@@ -80,16 +79,15 @@ Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supp
 On iOS, "Allow Full Access" enables inter-process sandbox capabilities on your device and does not mean an app connects to the internet:
 - **With Full Access OFF (Core Functionality Ready)**: Default 26-key Full Pinyin tap & swipe decoding, the built-in permissive lexicon, blind-typing correction, and Emoji candidates work **100% offline**.
 - **With Full Access ON (Optional, Strictly On-Device)**: Lokey uses this capability **exclusively for local on-device App Group container (`group.com.kianuni.lokey`) synchronization and hardware haptics—never for any network communication**. Specifically, it enables:
-  1. Instant local sync of keyboard preferences (9-key T9, Xiaohe/Ziranma Shuangpin, one-handed/split layouts, OpenCC Traditional output, fuzzy Pinyin, sound, and haptic intensity) between the host app and keyboard extension;
-  2. Reading and updating your local SQLite user lexicon plus 26-key blind-typing and swipe calibration statistics (swipe calibration stores under 6 KB of aggregated key offsets and syllable preferences—never raw stroke paths or typed text);
+  1. Instant local sync of keyboard preferences (9-key T9, Xiaohe/Ziranma/Microsoft Shuangpin, candidate font size, one-handed/split layouts, OpenCC Traditional output, fuzzy Pinyin, sound, and haptic intensity) between the host app and keyboard extension;
+  2. Reading and updating your local SQLite user lexicon, custom phrase shortcuts (including optional bidirectional sync with a user-selected local Rime `custom_phrase.txt` via iOS Files security-scoped bookmarks), plus 26-key blind-typing and swipe calibration statistics (swipe calibration stores under 6 KB of aggregated key offsets and syllable preferences—never raw stroke paths or typed text);
   3. Mounting external `.lokeypack` dictionaries or restoring `.lokeybackup` archives you explicitly import on your device;
-  4. Rich key haptics via `CoreHaptics` and local acoustic key clicks;
-  5. Optional on-device diagnostic or selection-feedback ring buffers if enabled by you—visible and exportable only by you locally on your device.
+  4. Rich key haptics via `CoreHaptics` and local acoustic key clicks.
 
 ### 4. On-Device Storage & Full User Control
-All preferences, personal phrases, touch-calibration offsets, and optional diagnostic buffers reside **solely inside your device's local sandbox and App Group container**. At any time, you can:
+All preferences, personal phrases, shortcuts, and touch-calibration offsets reside **solely inside your device's local sandbox and App Group container**. At any time, you can:
 - **Delete Individual Learned Words**: Long-press any user-learned/custom candidate in the keyboard candidate bar or swipe to delete in **Lexicon Data → Local User Lexicon**;
-- **Reset or Clear Everything**: Reset the 26-key touch calibration or clear all personal words and diagnostic caches inside the host app;
+- **Reset or Clear Everything**: Reset the 26-key touch calibration, clear all personal words, or unlink local file bookmarks inside the host app;
 - **Export Your Data**: Export a local `.lokeybackup` archive directly under your control;
 - **Complete Removal**: Uninstalling Lokey removes the app sandbox and its associated local data from iOS.
 

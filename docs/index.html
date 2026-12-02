@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lokey 输入法 — 纯离线零联网的 iOS 中文输入法</title>
-  <meta id="metaDesc" name="description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
-  <meta name="keywords" content="Lokey,落墨输入法,iOS中文输入法,离线输入法,零联网输入法,隐私键盘,iPhone输入法,26键全拼,一笔滑行,九宫格输入法,小鹤双拼,自然码双拼,白霜词库,Rime" />
+  <meta id="metaDesc" name="description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）、小鹤/自然码/微软双拼，可离线挂载 55.4 万词白霜词库，安装包不含任何联网代码。" />
+  <meta name="keywords" content="Lokey,落墨输入法,iOS中文输入法,离线输入法,零联网输入法,隐私键盘,iPhone输入法,26键全拼,一笔滑行,九宫格输入法,小鹤双拼,自然码双拼,微软双拼,白霜词库,Rime" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="apple-itunes-app" content="app-id=6837653938" />
   <meta name="theme-color" content="#F6F6F5" media="(prefers-color-scheme: light)" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="Lokey 输入法 — 纯离线零联网的 iOS 中文输入法" />
-  <meta property="og:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
+  <meta property="og:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）、小鹤/自然码/微软双拼，可离线挂载 55.4 万词白霜词库，安装包不含任何联网代码。" />
   <meta property="og:image" content="https://lokeyink.com/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -32,7 +32,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lokey 输入法 — 纯离线零联网的 iOS 中文输入法" />
-  <meta name="twitter:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码双拼，可离线挂载 55 万词白霜词库，安装包不含任何联网代码。" />
+  <meta name="twitter:description" content="Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）、小鹤/自然码/微软双拼，可离线挂载 55.4 万词白霜词库，安装包不含任何联网代码。" />
   <meta name="twitter:image" content="https://lokeyink.com/assets/og-card.png" />
   <meta name="twitter:image:alt" content="Lokey 落墨 — 原生手感、物理零联网的 iOS 中文输入法" />
 
@@ -57,7 +57,7 @@
         "downloadUrl": "https://apps.apple.com/app/lokey/id6837653938",
         "installUrl": "https://apps.apple.com/app/lokey/id6837653938",
         "image": "https://lokeyink.com/assets/og-card.png",
-        "description": "Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、九宫格 9 键与小鹤/自然码双拼，只读 mmap 挂载 55.3 万词白霜扩展词库，Mach-O 二进制与沙盒权限均不含任何联网能力。",
+        "description": "Lokey 是一款 1:1 对齐 iOS 原生手感、物理级零联网的中文输入法。支持 26 键全拼（含常用词组一笔滑行）、原生常驻双行九宫格 9 键（多音节连续选拼音）与小鹤/自然码/微软双拼，只读 mmap 挂载 55.4 万词白霜扩展词库，Mach-O 二进制与沙盒权限均不含任何联网能力。",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -70,11 +70,12 @@
         },
         "featureList": [
           "物理级零联网，二进制不含网络框架与 Socket 符号",
-          "1:1 原生 iOS 键位比例与 CoreHaptics 无级震动",
+          "1:1 原生 iOS 键位比例与 CoreHaptics 干脆单脉冲无级震动",
           "26 键全拼与常用词组一笔滑行输入",
-          "九宫格 9 键中文拼音输入",
-          "小鹤双拼与自然码双拼及中英混输",
-          "只读零拷贝 mmap 挂载 55.3 万词白霜外置词库包",
+          "原生常驻双行九宫格 9 键与整句多音节连续选拼音",
+          "小鹤双拼、自然码双拼与微软双拼及全小写中英混输",
+          "上下文智能标点联想与候选栏特大字号",
+          "只读零拷贝 mmap 挂载 55.4 万词白霜外置词库包与 Rime 短语双向同步",
           "OpenCC 词级简繁转换（简体 / 台灣正體 / 香港標準）"
         ]
       },
@@ -86,7 +87,7 @@
             "name": "不开启「允许完全访问」能用哪些功能？开启后会偷偷联网吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。"
+              "text": "关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码/微软双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。"
             }
           },
           {
@@ -94,7 +95,7 @@
             "name": "目前支持哪些屏幕尺寸与输入方案？切过来需要学新手势吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、九宫格 9 键、小鹤双拼与自然码双拼。手势与光学布局沿用 iOS 原生肌肉记忆，几乎零适应成本。"
+              "text": "支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、原生双行顶栏九宫格 9 键（支持多音节连续选拼音）、小鹤双拼、自然码双拼与微软双拼。手势与光学布局沿用 iOS 原生肌肉记忆，几乎零适应成本。"
             }
           },
           {
@@ -107,10 +108,10 @@
           },
           {
             "@type": "Question",
-            "name": "如何导入 55.3 万词白霜扩展包或我自己的 Rime 词库？",
+            "name": "如何导入 55.4 万词白霜扩展包或我自己的 Rime 词库？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack 或使用零依赖 Python 3 编译器离线打包后，存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入。"
+              "text": "从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack 或使用零依赖 Python 3 编译器离线打包后，存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入，鼠须管 custom_phrase.txt 支持本地安全书签双向同步。"
             }
           },
           {
@@ -127,7 +128,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./style.css?v=9" />
+  <link rel="stylesheet" href="./style.css?v=10" />
 </head>
 <body>
   <div class="container">
@@ -168,13 +169,13 @@
           <h1 data-i18n="heroTitle">原生手感，上手即熟。<br />物理零联网的 iOS 中文输入法。</h1>
 
           <p class="hero-sub" data-i18n="heroSub">
-            1:1 对齐 iOS 原生键位比例与交互直觉，支持 26 键全拼、九宫格 9 键与小鹤/自然码双拼，换键盘零适应成本。点按零延迟跟手，支持单指一笔连滑常用词组；挂载 55 万大词库久用依然轻快不闪退。全工程不含一行联网代码，每一次敲击都留在你的 iPhone 里。
+            1:1 对齐 iOS 原生键位比例与交互直觉，支持 26 键全拼、原生双行九宫格 9 键（整句多音节连续选拼音）与小鹤/自然码/微软双拼，换键盘零适应成本。点按零延迟跟手，支持单指一笔连滑常用词组；挂载 55.4 万大词库久用依然轻快不闪退。全工程不含一行联网代码，每一次敲击都留在你的 iPhone 里。
           </p>
 
           <div class="cta-row">
             <a class="btn btn-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener" data-i18n="ctaAppStore">前往 App Store 下载 ↗</a>
             <a class="btn btn-secondary" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener" data-i18n="ctaAudit">零联网安全审计</a>
-            <a class="btn btn-secondary" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="ctaPack">55.3 万词白霜包</a>
+            <a class="btn btn-secondary" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="ctaPack">55.4 万词白霜包</a>
           </div>
           <p class="hero-meta-note" data-i18n="heroMeta">适配 iOS 17+ 与 iOS 26 · 全拼词组滑行 / 九宫格 / 双拼永久免费</p>
         </div>
@@ -211,7 +212,7 @@
             </div>
             <div class="hero-metric-cell">
               <span data-i18n="hm3Label">超大词库</span>
-              <strong data-i18n="hm3Val">55.3万</strong>
+              <strong data-i18n="hm3Val">55.4万</strong>
               <span data-i18n="hm3Sub">久用不卡不闪退</span>
             </div>
           </div>
@@ -310,7 +311,7 @@
                 </span>
                 <div class="lokey-row-text">
                   <span class="lokey-row-title" data-i18n="r1Title">1:1 液态玻璃与全方案自适应布局</span>
-                  <span class="lokey-row-sub" data-i18n="r1Sub">全透明根视图透出原生 Liquid Glass 底座；完整支持 26 键全拼、九宫格 9 键及展开大屏左右对称分拆，精确对齐常规四档屏幕与折叠双屏高度，空闲/输入态零跳变。</span>
+                  <span class="lokey-row-sub" data-i18n="r1Sub">全透明根视图透出原生 Liquid Glass 底座；九宫格常驻原生双行顶栏与横向多音节选拼音条，完整覆盖 26 键全拼、小鹤/自然码/微软双拼与展开屏对称分拆，空闲与输入态零跳变。</span>
                 </div>
               </div>
 
@@ -319,8 +320,8 @@
                   <svg viewBox="0 0 24 24"><path d="M2 12h3M19 12h3M5 8v8M19 8v8"/><rect x="8" y="6" width="8" height="12" rx="2"/></svg>
                 </span>
                 <div class="lokey-row-text">
-                  <span class="lokey-row-title" data-i18n="r2Title">CoreHaptics 无级震动与原生声学</span>
-                  <span class="lokey-row-sub" data-i18n="r2Sub">0%–100% 连续震动滑块（关闭 / 轻柔 / 清脆）配合三档系统原生按键音效，经 App Group 毫秒级同步至键盘。</span>
+                  <span class="lokey-row-title" data-i18n="r2Title">CoreHaptics 干脆单脉冲震动与声学</span>
+                  <span class="lokey-row-sub" data-i18n="r2Sub">0%–100% 连续单脉冲震动滑块（高强度无二段拖尾）配合三档系统原生按键音效与四档候选字号（含特大档位），本机毫秒级同步。</span>
                 </div>
               </div>
 
@@ -339,8 +340,8 @@
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M16 10h.01"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
                 </span>
                 <div class="lokey-row-text">
-                  <span class="lokey-row-title" data-i18n="r4Title">智能标点闭合与原生 Emoji 面板</span>
-                  <span class="lokey-row-sub" data-i18n="r4Sub">输入 12:00、3.14、localhost:8080 自动半角，成对括号与引号自动闭合居中；自带 4×8 横滑 Emoji 面板与 400+ 日常词表情联想。</span>
+                  <span class="lokey-row-title" data-i18n="r4Title">上下文智能标点、自动闭合与 Emoji</span>
+                  <span class="lokey-row-sub" data-i18n="r4Sub">按上文语境自动联想「？」「！」「，」「。」，12:00 / 3.14 / localhost:8080 自动半角，成对括号自动闭合居中；自带 4×8 横滑 Emoji 面板与 400+ 日常词表情联想。</span>
                 </div>
               </div>
             </div>
@@ -438,16 +439,17 @@
               </span>
               <div class="card-head-titles">
                 <h3 data-i18n="schTitle">输入方案与 OpenCC 词级简繁</h3>
-                <span class="card-head-sub" data-i18n="schSub">全拼 / 九宫格 / 小鹤 / 自然码即时切换 · 简体统一记忆</span>
+                <span class="card-head-sub" data-i18n="schSub">全拼 / 九宫格 / 小鹤 / 自然码 / 微软双拼即时切换 · 简体统一记忆</span>
               </div>
             </div>
 
             <div class="scheme-block">
-              <div class="seg-track scheme-tabs-4" role="tablist">
+              <div class="seg-track scheme-tabs-5" role="tablist">
                 <button class="seg-btn active" data-scheme="quanpin" type="button" data-i18n="schTabQP">26 键全拼</button>
-                <button class="seg-btn" data-scheme="t9" type="button" data-i18n="schTabT9">九宫格 9 键</button>
+                <button class="seg-btn" data-scheme="t9" type="button" data-i18n="schTabT9">九宫格</button>
                 <button class="seg-btn" data-scheme="xiaohe" type="button" data-i18n="schTabXH">小鹤双拼</button>
-                <button class="seg-btn" data-scheme="ziranma" type="button" data-i18n="schTabZRM">自然码双拼</button>
+                <button class="seg-btn" data-scheme="ziranma" type="button" data-i18n="schTabZRM">自然码</button>
+                <button class="seg-btn" data-scheme="microsoft" type="button" data-i18n="schTabMS">微软双拼</button>
               </div>
 
               <div class="inset-box scheme-stage">
@@ -581,7 +583,7 @@
             <div class="pipeline-step">
               <span class="pipeline-num">03</span>
               <strong data-i18n="pip3Title">全方案原生手感</strong>
-              <span data-i18n="pip3Desc">覆盖 26 键全拼、九宫格 9 键、小鹤/自然码双拼与展开屏分拆</span>
+              <span data-i18n="pip3Desc">覆盖 26 键全拼、九宫格 9 键、小鹤/自然码/微软双拼与展开屏分拆</span>
             </div>
             <div class="pipeline-step">
               <span class="pipeline-num">04</span>
@@ -827,7 +829,7 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
       <section id="lexicon" class="section">
         <div class="section-header">
           <div class="section-kicker" data-i18n="packKicker">词库扩展生态</div>
-          <h2 data-i18n="packTitle">开箱 50.6 万纯净词库，亦可零拷贝挂载 55.3 万词白霜包</h2>
+          <h2 data-i18n="packTitle">开箱 50.6 万纯净词库，亦可零拷贝挂载 55.4 万词白霜包</h2>
           <p data-i18n="packSub">
             借助只读 mmap 内存映射，42 MB 静态词典无需整包拷入运行内存即可直接按偏移寻址，稳居 iOS 键盘扩展严苛内存上限之内；个人词条与热区状态随时可导出为开放格式带走。
           </p>
@@ -836,22 +838,22 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
         <div class="lokey-card">
           <div class="lexicon-head-strip">
             <span class="status-dot"></span>
-            <strong data-i18n="packCardHead">Kianuni/lokey-frost-pack · 白霜外置词库包（v0.9.6）</strong>
+            <strong data-i18n="packCardHead">Kianuni/lokey-frost-pack · 白霜外置词库包（v0.9.7）</strong>
             <span class="card-chip" data-i18n="packMmapTag">mmap 零拷贝</span>
           </div>
 
           <div class="lexicon-metrics-3">
             <div class="inset-box lexicon-stat-box">
               <span data-i18n="pkStat1">中文词条</span>
-              <strong>553,352</strong>
+              <strong>554,131</strong>
             </div>
             <div class="inset-box lexicon-stat-box">
               <span data-i18n="pkStat2">简拼 · 混输</span>
-              <strong>101,756</strong>
+              <strong>101,773</strong>
             </div>
             <div class="inset-box lexicon-stat-box">
               <span data-i18n="pkStat3">单文件体积</span>
-              <strong>41.84 MB</strong>
+              <strong>41.88 MB</strong>
             </div>
           </div>
 
@@ -883,8 +885,8 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
                 <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
               </span>
               <div class="lokey-row-text">
-                <span class="lokey-row-title" data-i18n="shaRowTitle">SHA-256（rime-frost.lokeypack · 43,875,136 B）</span>
-                <code class="hash-code">31d2b7c902318da3361494460ba75ecacd51602ce978bf1ff5b4385d3ca717de</code>
+                <span class="lokey-row-title" data-i18n="shaRowTitle">SHA-256（rime-frost.lokeypack · 43,913,024 B）</span>
+                <code class="hash-code">f52873c3ba3ada84f783a093a997ffa5b6a368cdba576550917ea4914c523b34</code>
               </div>
               <button id="copyShaBtn" class="inline-action-btn" type="button" data-i18n="copySha">复制</button>
             </div>
@@ -1030,7 +1032,7 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
             <ul class="pricing-check-list">
               <li>
                 <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span data-i18n="freeLi1">26 键全拼（含常用词组一笔滑行）、九宫格 9 键及小鹤 / 自然码双拼</span>
+                <span data-i18n="freeLi1">26 键全拼（含常用词组一笔滑行）、原生双行九宫格 9 键及小鹤 / 自然码 / 微软双拼</span>
               </li>
               <li>
                 <span class="check-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -1094,8 +1096,8 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
                     <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
                   </span>
                   <div class="lokey-row-text">
-                    <span class="lokey-row-title" data-i18n="pro3Title">Rime 个人词库导入与 .lokeybackup 备份</span>
-                    <span class="lokey-row-sub" data-i18n="pro3Sub">导入 Rime .dict.yaml / .userdb.txt，一键导出与恢复完整个人词库及校准数据</span>
+                    <span class="lokey-row-title" data-i18n="pro3Title">Rime 个人词库导入、短语双向同步与备份</span>
+                    <span class="lokey-row-sub" data-i18n="pro3Sub">导入 Rime 个人词表、鼠须管 custom_phrase.txt 本地安全书签双向同步，及 .lokeybackup 完整换机备份</span>
                   </div>
                 </div>
               </div>
@@ -1122,7 +1124,7 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
                 <span data-i18n="fq1Q">1. 不开启「允许完全访问」能用哪些功能？开启后会偷偷联网吗？</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
               </summary>
-              <p class="faq-a" data-i18n="fq1A">关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。</p>
+              <p class="faq-a" data-i18n="fq1A">关闭「允许完全访问」时，默认的 26 键点按与一笔滑行、内置纯净大词库、盲打纠错与 Emoji 联想已完整离线可用。如需切换九宫格 9 键、小鹤/自然码/微软双拼、单手/分拆布局、OpenCC 繁体输出与模糊音，或启用个人词库、外部 .lokeypack 热挂载与 CoreHaptics 震动，需开启该权限以允许本机 App Group 共享容器跨进程读取——宿主与键盘扩展的二进制中均不含任何网络框架或 Socket 符号，开启后依然物理上不具备联网能力。</p>
             </details>
 
             <details class="faq-item">
@@ -1130,7 +1132,7 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
                 <span data-i18n="fq2Q">2. 目前支持哪些屏幕尺寸与输入方案？切过来需要学新手势吗？</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
               </summary>
-              <p class="faq-a" data-i18n="fq2A">支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、九宫格 9 键、小鹤双拼与自然码双拼。手势与光学布局沿用 iOS 原生肌肉记忆（长按空格移光标、左滑 ⌫ 清空重输、下拉候选栏筛字、数字时间自动半角），几乎零适应成本。</p>
+              <p class="faq-a" data-i18n="fq2A">支持常规 iPhone 四档尺寸、横屏及折叠展开屏内外双屏自适应（含展开大屏左右对称分拆 26 键）；内置 26 键全拼（含常用词组一笔滑行）、原生双行顶栏九宫格 9 键（支持多音节连续选拼音）、小鹤双拼、自然码双拼与微软双拼。手势与光学布局沿用 iOS 原生肌肉记忆（长按空格移光标、左滑 ⌫ 清空重输、下拉候选栏筛字、数字时间自动半角），几乎零适应成本。</p>
             </details>
 
             <details class="faq-item">
@@ -1143,10 +1145,10 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
 
             <details class="faq-item">
               <summary class="faq-q">
-                <span data-i18n="fq4Q">4. 如何导入 55.3 万词白霜扩展包或我自己的 Rime 词库？</span>
+                <span data-i18n="fq4Q">4. 如何导入 55.4 万词白霜扩展包或我自己的 Rime 词库？</span>
                 <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
               </summary>
-              <p class="faq-a" data-i18n="fq4A">从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack（或用自带零依赖 Python 3 编译器配合 --extra-dict 自行打包）存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入。</p>
+              <p class="faq-a" data-i18n="fq4A">从 Kianuni/lokey-frost-pack 下载预编译 rime-frost.lokeypack（或用自带零依赖 Python 3 编译器配合 --extra-dict 自行打包）存至 iPhone「文件」App 或隔空投送，选择「用 Lokey 打开」或从「词库数据 → 导入外部 .lokeypack」选取即可本机校验挂载；Rime .dict.yaml / .userdb.txt 也可在「个人词库」中纯离线导入，鼠须管 custom_phrase.txt 支持本地安全书签双向同步。</p>
             </details>
 
             <details class="faq-item">
@@ -1183,6 +1185,6 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
   </div>
 
   <div id="toast" class="toast" data-i18n="toastCopied">已复制到剪贴板</div>
-  <script src="./app.js?v=10"></script>
+  <script src="./app.js?v=11"></script>
 </body>
 </html>

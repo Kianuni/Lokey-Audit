@@ -1342,15 +1342,26 @@ a {
   width: 100%;
 }
 
+.scheme-tabs-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: 100%;
+}
+
 .scheme-tabs-3 .seg-btn,
-.scheme-tabs-4 .seg-btn {
-  padding: 5.5px 6px;
+.scheme-tabs-4 .seg-btn,
+.scheme-tabs-5 .seg-btn {
+  padding: 5.5px 4px;
   text-align: center;
+  font-size: 12px;
 }
 
 @media (max-width: 520px) {
   .scheme-tabs-4 {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .scheme-tabs-5 {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
