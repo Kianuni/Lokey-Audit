@@ -1,4 +1,4 @@
-# Lokey (落墨输入法) — Offline, Physically Zero-Network iOS Chinese Keyboard
+# Lokey — Offline, Physically Zero-Network iOS Chinese Keyboard
 
 > Lokey is an independent, strictly offline iOS Chinese Pinyin keyboard (iOS 17.0+) engineered around two guarantees: verifiable zero-network privacy at the Mach-O binary level and 1:1 native iOS ergonomics with zero learning curve.
 

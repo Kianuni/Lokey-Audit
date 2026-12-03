@@ -147,7 +147,7 @@ const OPENCC_DEMOS = {
 
 const I18N = {
   zh: {
-    docTitle: "Lokey 落墨输入法 — 纯离线零联网的 iOS 中文输入法",
+    docTitle: "Lokey — 纯离线零联网的 iOS 中文输入法",
     docDesc: "Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）、小鹤/自然码/微软双拼，可离线挂载 55.4 万词白霜词库，安装包不含任何联网代码。",
     themeLight: "浅色",
     themeDark: "深色",
