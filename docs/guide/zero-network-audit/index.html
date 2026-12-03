@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南</title>
+  <meta name="description" content="不想只靠隐私政策口头保证？本文手把手教你用 macOS 原生命令行工具 otool、nm、codesign 独立检验 iOS 输入法是否存在联网框架或 Socket 符号，并解答「允许完全访问」权限边界与国区免 ICP 备案说明。" />
+  <meta name="keywords" content="iOS隐私输入法,不联网输入法,iOS输入法允许完全访问安全吗,微信输入法单机模式,otool审计iOS应用,Lokey零联网审计" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/zero-network-audit/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/zero-network-audit/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南" />
+  <meta property="og:description" content="用 otool、nm 与 codesign 独立核验 iOS 键盘扩展与宿主应用是否真的 0 网络框架、0 Socket 符号，彻底看懂「允许完全访问」的真实边界。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "零联网二进制审计指南", "item": "https://lokeyink.com/guide/zero-network-audit/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
+        "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
+        "mainEntityOfPage": "https://lokeyink.com/guide/zero-network-audit/",
+        "description": "使用 otool、nm、codesign 与 Apple 隐私清单验证 iOS 输入法物理级零联网隔离的方法与实测报告。"
+      },
+      {
+        "@type": "HowTo",
+        "name": "使用 macOS 命令行独立验证 iOS 输入法是否包含联网代码",
+        "step": [
+          { "@type": "HowToStep", "name": "核验沙盒权限与隐私清单", "text": "运行 ./scripts/audit_zero_network.sh --manifests-only 检查 Entitlements、Info.plist 与 PrivacyInfo.xcprivacy，确认仅包含本机 App Group 容器。" },
+          { "@type": "HowToStep", "name": "检查 Mach-O 动态库依赖", "text": "执行 otool -L 检查宿主应用与键盘扩展可执行文件，确认不链接 Network、CFNetwork、WebKit 或 SafariServices。" },
+          { "@type": "HowToStep", "name": "扫描未定义网络导入符号", "text": "执行 nm -u 并过滤 socket、connect、getaddrinfo、URLSession、NWConnection，确认结果为 0 个网络符号。" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=13" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="../ios-keyboard-comparison/">输入法对比</a>
+        <a class="guide-pill" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">审计仓</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>使用指南</span>
+      <span>/</span>
+      <span>iOS 输入法零联网与二进制审计指南</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>隐私架构与安全审计</div>
+      <h1>如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南</h1>
+      <p class="guide-lead">
+        即便你平时只用端到端加密的聊天工具，每一句话在发出去之前——甚至那些打到一半犹豫着删掉的字——最先经过的依然是输入法。靠一页隐私政策口头保证「不上传」并不够踏实；本文介绍如何用苹果系统原生工具，从二进制层面独立验证一款 iOS 输入法到底有没有联网能力。
+      </p>
+      <div class="guide-meta">
+        <span>更新日期：2026-12-03</span>
+        <span>适用版本：Lokey 1.0.3+（中国大陆区与全球 App Store 均已上架）</span>
+      </div>
+
+      <h2>一、为什么单靠「单机模式」或代理拦域名仍让人不踏实？</h2>
+      <p>
+        许多重视隐私的 iPhone 用户都尝试过两种折中方案：要么开启大厂输入法的「单机模式 / 隐私保护模式」，要么用代理工具把输入法域名逐条屏蔽。但这两套方法都有绕不开的盲区：
+      </p>
+      <ul>
+        <li><strong>单机模式是业务层开关，不是能力边界</strong>：应用二进制本身依然链接了完整的网络库，版本更新、热修开关或宿主联调都可能改变请求行为，用户无法持续自证。</li>
+        <li><strong>系统限制与代理盲区</strong>：iOS 系统设置关闭蜂窝/无线数据或外部代理规则，往往依赖用户长期维护且难以覆盖所有系统通道；真正干净的解法，是安装包从编译起就不引入任何网络框架与联网符号。</li>
+      </ul>
+
+      <h2>二、「允许完全访问」到底管什么？为什么关掉会失去震动和设置？</h2>
+      <p>
+        在 iOS 沙盒机制里，苹果把<strong>本机跨进程共享存储（App Group）</strong>、<strong>CoreHaptics 触感震动</strong>和<strong>网络访问</strong>捆绑进了同一个系统开关——「允许完全访问（Allow Full Access）」。这就是为什么任何第三方输入法只要关掉它，就既不能读取主 App 里的偏好设置，也不能写入本地自造词，更无法调用线性马达震动。
+      </p>
+      <div class="guide-callout">
+        <strong>Lokey 在权限边界上的处理方式</strong>
+        <p>
+          1. <strong>不开「允许完全访问」也能直接离线打字</strong>：默认 26 键全拼、常用词组一笔滑行、内置纯净大词库与盲打纠错全部开箱可用。<br />
+          2. <strong>开启后依然物理上连不上网</strong>：开启仅用于主 App 与键盘扩展在本机 App Group 容器内同步九宫格/双拼方案、本地词库、外部 <code>.lokeypack</code> 词库包与震动强度。由于二进制里没有网络框架和 Socket 符号，即便系统放开了权限，键盘扩展也根本没有往外发包的代码。
+        </p>
+      </div>
+
+      <h2>三、如何用 macOS 命令行亲自做二进制零联网审计</h2>
+      <p>
+        我们在公开仓库 <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Kianuni/Lokey-Audit</a> 公开了与正式上架版一致的沙盒权限声明（<code>Entitlements</code>）、Apple 隐私清单（<code>PrivacyInfo.xcprivacy</code>）、自动化脚本与 Mach-O 核验报告。任何熟悉 macOS 终端的用户都可以按以下 3 步独立验证：
+      </p>
+
+      <h3>步骤 1：检查沙盒权限与 Apple 隐私清单</h3>
+      <pre class="guide-pre"><code>git clone https://github.com/Kianuni/Lokey-Audit.git
+cd Lokey-Audit
+./scripts/audit_zero_network.sh --manifests-only</code></pre>
+      <p>
+        脚本会自动校验宿主与键盘扩展的 <code>Info.plist</code>、<code>Entitlements</code> 和 <code>PrivacyInfo.xcprivacy</code>，确认不含 <code>aps-environment</code>（推送）、iCloud、<code>UIBackgroundModes</code> 或网络扩展声明，且 <code>NSPrivacyTracking = false</code>、<code>NSPrivacyCollectedDataTypes = []</code>。
+      </p>
+
+      <h3>步骤 2：扫描可执行文件的动态库依赖（otool -L）</h3>
+      <p>如果你从设备提取了正式版 <code>.ipa</code>，可以直接运行同一脚本或手动执行 <code>otool -L</code>：</p>
+      <pre class="guide-pre"><code>APP_DIR="Payload/Lokey.app"
+EXT_DIR="$APP_DIR/PlugIns/LokeyKeyboard.appex"
+
+# 检查动态库依赖：宿主与键盘均不链接 Network / CFNetwork / WebKit / SafariServices
+otool -L "$APP_DIR/Lokey"
+otool -L "$EXT_DIR/LokeyKeyboard"</code></pre>
+      <p>
+        键盘扩展 <code>LokeyKeyboard</code> 仅链接图形渲染（UIKit / CoreGraphics / QuartzCore / CoreText）、触感音频（CoreHaptics / AudioToolbox）、向量加速（Accelerate）与本地数据库（libsqlite3），<strong>连 StoreKit 都没有链接</strong>。宿主应用仅额外链接了原生 <code>StoreKit</code>（仅当你主动点开买断页购买或恢复时由系统进程处理交易）。
+      </p>
+
+      <h3>步骤 3：扫描未定义导入符号与签名权限（nm -u &amp; codesign）</h3>
+      <pre class="guide-pre"><code># 扫描高层网络 API 与底层 POSIX Socket 符号（结果均为 0）
+nm -u "$APP_DIR/Lokey" | grep -E 'socket|connect|getaddrinfo|URLSession|NWConnection|CFNetwork' || echo "0 network symbols"
+nm -u "$EXT_DIR/LokeyKeyboard" | grep -E 'socket|connect|getaddrinfo|URLSession|NWConnection|CFNetwork' || echo "0 network symbols"
+
+# 核验签名内嵌权限（仅保留本机 App Group：group.com.kianuni.lokey）
+codesign -d --entitlements - --xml "$EXT_DIR"</code></pre>
+
+      <h2>四、最新实测审计摘要（Lokey 1.0.3）</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>核验项目</th>
+              <th>宿主应用 Lokey</th>
+              <th>键盘扩展 LokeyKeyboard</th>
+              <th>结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>网络框架（Network / CFNetwork / WebKit / SafariServices）</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td>通过</td>
+            </tr>
+            <tr>
+              <td>高层网络符号（URLSession / NWConnection / CFSocket）</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td>通过</td>
+            </tr>
+            <tr>
+              <td>POSIX 套接字符号（socket / connect / getaddrinfo）</td>
+              <td><code>0</code></td>
+              <td><code>0</code></td>
+              <td>通过</td>
+            </tr>
+            <tr>
+              <td>StoreKit 链接隔离</td>
+              <td>仅买断页系统校验</td>
+              <td><code>0</code>（完全未链接）</td>
+              <td>通过</td>
+            </tr>
+            <tr>
+              <td>签名沙盒权限（Entitlements）</td>
+              <td>仅本机 App Group</td>
+              <td>仅本机 App Group</td>
+              <td>通过</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>五、中国大陆区 App Store 免 ICP 备案获批说明</h2>
+      <p>
+        也正是因为 Lokey 属于完全在设备本地运行、无后端服务器、不通过互联网提供信息服务的纯离线单机工具，我们已向 Apple 开发者支持与合规团队提交了完整架构说明与书面承诺函，并正式获批<strong>中国大陆区纯离线独立应用 ICP 备案豁免</strong>。现在国内用户无需切换外区 Apple ID，直接在中国大陆区 App Store 搜索「Lokey」即可下载安装，国行 iPhone 首次启动也不会弹出无线数据联网授权提示。
+      </p>
+
+      <div class="guide-cta">
+        <div>
+          <h3>自己上手试打，也欢迎亲自审计</h3>
+          <p>核心打字体验永久免费，无广告无订阅；国区与全球 App Store 均可直接下载。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">前往 App Store 下载</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="https://github.com/Kianuni/Lokey-Audit/blob/main/AUDIT_REPORT.md" target="_blank" rel="noopener">查看完整审计报告</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../ios-keyboard-comparison/">
+        <strong>2026 iOS 中文输入法客观对比</strong>
+        <span>原生键盘、微信输入法、仓输入法、落格与 Lokey 怎么选？</span>
+      </a>
+      <a class="guide-related-card" href="../frost-lexicon/">
+        <strong>55.4 万词白霜词库与 Rime 迁移指南</strong>
+        <span>如何纯离线一键挂载白霜大词库，并与鼠须管双向同步短语。</span>
+      </a>
+      <a class="guide-related-card" href="../shuangpin-and-t9/">
+        <strong>双拼、原生双行九宫格与一笔滑行上手</strong>
+        <span>小鹤/自然码/微软双拼、九宫格连续选拼音与效率手势汇总。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

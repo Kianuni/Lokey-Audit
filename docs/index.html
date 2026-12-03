@@ -129,6 +129,7 @@
   </script>
 
   <link rel="stylesheet" href="./style.css?v=10" />
+  <link rel="stylesheet" href="./guide.css?v=1" />
 </head>
 <body>
   <div class="container">
@@ -1180,6 +1181,35 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
               </summary>
               <p class="faq-a" data-i18n="fq5A">Kianuni/Lokey-Audit 公开了正式版沙盒权限声明（Entitlements）、Apple 隐私清单、自动化审计脚本与实测报告。你可以在 Mac 终端运行 ./scripts/audit_zero_network.sh --manifests-only 校验配置隔离，或对任意已提取的 .ipa / Lokey.app 运行 ./scripts/audit_zero_network.sh 及 otool -L、nm -u、codesign 亲自核验 0 网络框架与 0 Socket 符号。</p>
             </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card #7: Long-tail SEO Guides -->
+      <section id="guides" class="section">
+        <div class="section-header">
+          <div class="section-kicker">专题指南</div>
+          <h2>上手教程、零联网验证与选型对比</h2>
+        </div>
+
+        <div class="lokey-card">
+          <div class="guides-grid">
+            <a class="guide-link-card" href="./guide/ios-keyboard-comparison/">
+              <span class="guide-link-title">2026 iOS 中文输入法客观对比</span>
+              <span class="guide-link-desc">苹果原生、微信输入法、仓/元书（Rime）、落格 X 与 Lokey 怎么选</span>
+            </a>
+            <a class="guide-link-card" href="./guide/zero-network-audit/">
+              <span class="guide-link-title">如何验证 iOS 输入法真的不联网？</span>
+              <span class="guide-link-desc">otool / nm / codesign 独立审计指南、完全访问边界与国区免备案说明</span>
+            </a>
+            <a class="guide-link-card" href="./guide/frost-lexicon/">
+              <span class="guide-link-title">55.4 万词白霜词库与 Rime 迁移指南</span>
+              <span class="guide-link-desc">官方快捷指令一键挂载 .lokeypack、自定义编译与鼠须管短语双向同步</span>
+            </a>
+            <a class="guide-link-card" href="./guide/shuangpin-and-t9/">
+              <span class="guide-link-title">双拼、原生双行九宫格与一笔滑行指南</span>
+              <span class="guide-link-desc">小鹤 / 自然码 / 微软双拼、九宫格多音节连续选拼音与高效隐藏手势</span>
+            </a>
           </div>
         </div>
       </section>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS 原生手感替代方案：小鹤/自然码/微软双拼、原生双行九宫格与一笔滑行指南 — Lokey</title>
+  <meta name="description" content="保留 iOS 原生键盘肌肉记忆，同时拥有更好用的词频记忆与盲打纠错。详解 Lokey 的 26 键全拼与常用词组一笔滑行、原生常驻双行九宫格 9 键、小鹤/自然码/微软双拼、全小写中英混输与高效手势。" />
+  <meta name="keywords" content="iOS小鹤双拼,iOS自然码双拼,iOS微软双拼,iOS九宫格输入法,iPhone滑行输入中文,苹果自带键盘替代,Lokey输入法教程" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/shuangpin-and-t9/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/shuangpin-and-t9/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="iOS 原生手感替代方案：双拼、原生双行九宫格与 26 键一笔滑行指南 — Lokey" />
+  <meta property="og:description" content="零学习成本对齐 iOS 原生键盘：支持 26 键全拼一笔滑行、原生常驻双行九宫格、小鹤/自然码/微软双拼与上下文智能标点。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "双拼、九宫格与一笔滑行指南", "item": "https://lokeyink.com/guide/shuangpin-and-t9/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "iOS 原生手感替代方案：小鹤/自然码/微软双拼、原生双行九宫格与一笔滑行指南",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-03",
+        "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
+        "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
+        "mainEntityOfPage": "https://lokeyink.com/guide/shuangpin-and-t9/"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=13" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="../ios-keyboard-comparison/">输入法对比</a>
+        <a class="guide-pill" href="../frost-lexicon/">白霜词库</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>使用指南</span>
+      <span>/</span>
+      <span>双拼、九宫格与一笔滑行指南</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>输入方案与手感调校</div>
+      <h1>iOS 原生手感替代方案：小鹤/自然码/微软双拼、原生双行九宫格与一笔滑行指南</h1>
+      <p class="guide-lead">
+        很多从系统原生键盘换到第三方输入法的用户，最终又退回原生，往往不是因为功能不够多，而是因为<strong>键距差了半毫米、候选栏挤满无关按钮、或者打字节奏别扭</strong>。Lokey 从第一天起就按 1:1 苹果原生光学布局和交互直觉打磨，把「不改肌肉记忆」放在第一位。
+      </p>
+      <div class="guide-meta">
+        <span>更新日期：2026-12-03</span>
+        <span>适用版本：Lokey 1.0.3+（全部输入方案永久免费开放）</span>
+      </div>
+
+      <h2>一、26 键全拼 + 常用词组一笔滑行（Swipe）</h2>
+      <ul>
+        <li><strong>单键点按 0ms 零延迟</strong>：普通双拇指高速连打时绝不等待滑行手势判定，抬手即出字，保持苹果原生的干脆利落。</li>
+        <li><strong>单指一笔连滑常用词组</strong>：想单手打字时，手指不抬起直接顺着字母划过，内置离线神经滑行引擎会在本机毫秒级解码常用词与短句，并配以 120Hz 跟手墨迹反馈；无论内置词库、本地自造词还是外挂 55.4 万词白霜包均可直接滑出。</li>
+        <li><strong>全小写句中无缝中英混输</strong>：无需频繁切纯英文，中文状态下直接连打 <code>yongjavakaifa</code>、<code>woaiiphone</code>、<code>yongreactxieyemian</code> 等常见词即可整句识别输出中英混排。</li>
+        <li><strong>26 键盲打与滑行热区自适应（Pro）</strong>：日常使用中自动贴合你的双拇指落点偏移与易混键位（不留存原始输入文本），在体验台完成「十句校准」后还能查看个人双热区云图。</li>
+      </ul>
+
+      <h2>二、原生常驻双行九宫格 9 键（T9）</h2>
+      <p>
+        如果你习惯单手九宫格打字，Lokey 1.0.3 将九宫格完整对齐了苹果原生键盘的交互习惯：
+      </p>
+      <ul>
+        <li><strong>候选栏正上方常驻横向选拼音条</strong>：不再用左侧纵向边栏遮挡左一列功能键，既保留 <code>123</code>、<code>#@¥</code>、<code>ABC</code> 全程一键直达，也彻底杜绝了左侧上下滑动与 iOS 边缘返回手势的冲突。</li>
+        <li><strong>整句多音节连续选拼音</strong>：长句输入时可依次点选锁定每个音节，支持单击回退；并针对 <code>jint → 今天</code> 等高频半输入做了优化，首选直觉准确。</li>
+        <li><strong>单手模式精准边缘对齐</strong>：开启左手或右手单手模式后，候选栏、顶部横向拼音条与下拉展开面板的左右边缘均严格对齐下方按键主体，大屏拇指轻松触达首选词。</li>
+        <li><strong>关闭表情键对称美学</strong>：在设置中关闭左下角表情键后，左列自动呈现与苹果原装一致的双倍高 <code>ABC</code> 键，与右侧回车键对称舒展。</li>
+      </ul>
+
+      <h2>三、小鹤双拼 / 自然码双拼 / 微软双拼</h2>
+      <p>
+        在主 App <strong>手感设置 → 输入方案</strong> 下拉菜单中，可一键切换<strong>小鹤双拼</strong>、<strong>自然码双拼</strong>与<strong>微软双拼</strong>（三大主流双拼方案均永久免费，无多余杂乱开关）：
+      </p>
+      <ul>
+        <li>完整遵循各方案声韵母映射与零声母规则（如自然码/小鹤首尾双写与微软 <code>o</code> 零声母）；</li>
+        <li>同样享受本地 SQLite 自造词记忆（支持错词退格自动撤销学习、同音词连续选中快速置顶）、上下文长句语境重排、OpenCC 简体/台灣正體/香港標準切换以及外挂白霜大词库。</li>
+      </ul>
+
+      <h2>四、上手必知的 9 个高效隐藏手势（零界面膨胀）</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>手势 / 操作</th>
+              <th>触发效果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>长按左下角 <code>123</code> 键</strong>（26 键）</td>
+              <td>在中文与纯英文模式之间快速切换（九宫格直接点 <code>ABC</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>长按空格键左右拖动</strong></td>
+              <td>化身原装触控板，精准移动光标（空白区也可平滑拖动）</td>
+            </tr>
+            <tr>
+              <td><strong>横拖 <code>Shift</code> 键</strong></td>
+              <td>在正在拼写的长串拼音编码内精准移动编辑光标</td>
+            </tr>
+            <tr>
+              <td><strong>在退格键 <code>⌫</code> 上向左轻滑</strong></td>
+              <td>伴随清脆触感确认，一键清空当前整串未上屏拼音</td>
+            </tr>
+            <tr>
+              <td><strong>候选栏向下拉动</strong></td>
+              <td>展开大候选网格，并支持按<strong>拼音 / 部首 / 笔画</strong>多维筛字</td>
+            </tr>
+            <tr>
+              <td><strong>长按右上角展开键 <code>⌄</code></strong></td>
+              <td>无需多占一个按钮位，干脆一键收起键盘</td>
+            </tr>
+            <tr>
+              <td><strong>长按左下角表情键</strong></td>
+              <td>快捷切换左手单手 / 全宽 / 右手单手（折叠展开屏支持对称分拆键盘）</td>
+            </tr>
+            <tr>
+              <td><strong>输入问句或感叹句后看候选栏</strong></td>
+              <td>上下文智能标点联想，自动在空闲候选位递出 <code>？</code> / <code>！</code>，轻点上屏、敲字自动消散</td>
+            </tr>
+            <tr>
+              <td><strong>输入 <code>rq</code> / <code>sj</code> / <code>xq</code> 或算式</strong></td>
+              <td>快捷输出当前日期、时间、星期，或直接行内计算简单算式；选中文字点括号/引号自动成对包裹</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>五、视觉与触感：为什么打起来像苹果原装？</h2>
+      <ul>
+        <li><strong>液态玻璃透底自适应</strong>：透明根视图自然承接系统浅色/深色与 Liquid Glass 质感，不硬盖不协调的色块或浮夸气泡。</li>
+        <li><strong>干脆单脉冲无级震动</strong>：基于 <code>CoreHaptics</code> 实现 <code>0%–100%</code> 精细调节，高档位依然紧致单点不松散。</li>
+        <li><strong>四档候选字号（含特大）</strong>：在 Pro Max 等大屏手机上可随时调大候选栏字号，并自动过滤系统字库无法显示的生僻豆腐块（<code>□</code>）。</li>
+      </ul>
+
+      <div class="guide-cta">
+        <div>
+          <h3>所有输入方案永久免费体验</h3>
+          <p>26 键全拼、一笔滑行、九宫格、小鹤/自然码/微软双拼全部免费开放，国区与全球 App Store 直接搜索 Lokey 即可下载。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store 下载 Lokey</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="../../#inkstone">在线互动体验台</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../ios-keyboard-comparison/">
+        <strong>2026 iOS 中文输入法客观对比</strong>
+        <span>原生、微信输入法、仓输入法、落格与 Lokey 全面对比。</span>
+      </a>
+      <a class="guide-related-card" href="../zero-network-audit/">
+        <strong>如何验证 iOS 输入法真的不联网？</strong>
+        <span>用 otool、nm 与 codesign 自查 0 网络符号。</span>
+      </a>
+      <a class="guide-related-card" href="../frost-lexicon/">
+        <strong>55.4 万词白霜词库与 Rime 迁移指南</strong>
+        <span>一键快捷指令挂载大词库与鼠须管短语同步教程。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

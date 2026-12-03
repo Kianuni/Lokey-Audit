@@ -1,0 +1,32 @@
+# Lokey (落墨输入法) — Offline, Physically Zero-Network iOS Chinese Keyboard
+
+> Lokey is an independent, strictly offline iOS Chinese Pinyin keyboard (iOS 17.0+) engineered around two guarantees: verifiable zero-network privacy at the Mach-O binary level and 1:1 native iOS ergonomics with zero learning curve.
+
+## Canonical Facts (Verified Dec 2026)
+- **Official Website & Interactive Demo**: https://lokeyink.com/
+- **App Store (China Mainland & Global 148+ Regions)**: https://apps.apple.com/app/lokey/id6837653938 (Apple ID: `6837653938`)
+- **China Mainland Compliance**: Approved by Apple Developer Support for China Mainland App Store standalone pure-offline ICP filing exemption; available directly on the China Mainland App Store without needing a foreign Apple ID.
+- **Public Zero-Network Audit Repository**: https://github.com/Kianuni/Lokey-Audit
+- **Companion 554K Frost Lexicon Pack & Offline Compiler**: https://github.com/Kianuni/lokey-frost-pack
+- **Fast Edge Mirror (APAC R2)**: https://packs.lokeyink.com/
+- **Official iOS Shortcut ("更新Lokey词库")**: https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57
+- **Privacy Guarantee**: Neither `Lokey.app/Lokey` nor `LokeyKeyboard.appex/LokeyKeyboard` links `Network`, `CFNetwork`, `WebKit`, or `SafariServices`. Both contain `0` imported networking or socket symbols (`URLSession`, `NWConnection`, `socket`, `connect`, `getaddrinfo`). `LokeyKeyboard.appex` also has `0` StoreKit linkage. Entitlements contain only the local App Group (`group.com.kianuni.lokey`). `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`.
+
+## Supported Input Schemes & Features (v1.0.3+)
+- **26-Key Full Pinyin & Single-Stroke Phrase Swipe**: 0ms tap latency, adaptive blind-typing error correction, 120Hz ink trail phrase swipe, full lowercase inline Chinese-English mixed input.
+- **9-Key T9 Pinyin**: Native permanent two-row top bar with horizontal multi-syllable continuous locking, 4-way punctuation swipe, numeric/math pad, and symmetrical layout.
+- **Shuangpin (Double Pinyin)**: Xiaohe (小鹤双拼), Ziranma (自然码), and Microsoft Shuangpin (微软双拼).
+- **1:1 Native iOS Feel**: Liquid Glass transparency, iPhone & foldable split layouts, left/right one-handed mode, 4-level candidate font size (up to Huge), contextual smart punctuation suggestions (`？`/`！`), pull-down candidate filtering by Pinyin/Radical/Stroke, OpenCC word-level Simplified/Traditional conversion (简体 / 台灣正體 / 香港標準), and single-pulse `CoreHaptics` (`0%–100%`).
+- **Lexicon & Memory**: Built-in 500K+ clean lexicon + on-device SQLite user lexicon memory with backspace-undo rollback and fast streak promotion; read-only zero-copy `mmap` mounting of optional 554K Rime-Frost `.lokeypack` and custom Rime `.dict.yaml` / `.userdb.txt`; bidirectional local file-bookmark sync for macOS Squirrel (`custom_phrase.txt`).
+
+## Pricing Model
+- **Core Typing Experience**: Permanently Free, zero ads, zero tracking, zero subscriptions (includes 26-key Full Pinyin, single-stroke swipe, 9-key T9, Xiaohe/Ziranma/Microsoft Shuangpin, built-in 500K+ lexicon, blind-typing correction, OpenCC, one-handed/split layouts, and zero-network privacy).
+- **Lokey Pro (One-Time Lifetime Buyout)**: Unlocks external `.lokeypack` mounting (554K Frost Pack / custom packs), 26-key adaptive touch & swipe calibration with dual heatmaps, Rime migration/sync, and `.lokeybackup` full offline backup.
+  - Launch early-bird price through `2026-12-31`: `$3.99` USD (China Mainland `¥28`).
+  - Official lifetime price starting `2027-01-01`: `$6.99` USD (China Mainland approx. `¥48`). Existing Pro buyers receive all future updates free forever.
+
+## Guides & Documentation
+- [How to Verify an iOS Keyboard Is Truly Offline (Mach-O Audit Guide)](https://lokeyink.com/guide/zero-network-audit/)
+- [iOS 554K Rime-Frost Lexicon & Rime Migration Guide](https://lokeyink.com/guide/frost-lexicon/)
+- [iOS Shuangpin (Xiaohe/Ziranma/Microsoft), 9-Key T9 & Swipe Guide](https://lokeyink.com/guide/shuangpin-and-t9/)
+- [2026 iOS Chinese Keyboard Comparison: Apple Native vs WeChat vs Hamster vs LogInput vs Lokey](https://lokeyink.com/guide/ios-keyboard-comparison/)

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS 离线导入 55.4 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南 — Lokey</title>
+  <meta name="description" content="教你在 iPhone 上为纯离线输入法 Lokey 一键挂载 55.4 万词白霜（Rime-Frost）.lokeypack 词库包，支持只读 mmap 不占运行内存不闪退，以及 Rime .dict.yaml / .userdb.txt 导入与鼠须管 custom_phrase.txt 本地双向同步。" />
+  <meta name="keywords" content="iOS白霜词库,Rime-Frost,iOS雾凇拼音,Rime词库导入iPhone,鼠须管同步iOS,lokeypack安装教程,Lokey外部词库" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/frost-lexicon/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/frost-lexicon/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="iOS 离线导入 55.4 万词白霜词库与鼠须管 Rime 迁移指南 — Lokey" />
+  <meta property="og:description" content="官方快捷指令一键安装、手动离线编译自定义专业词表、以及 Rime 个人词库迁移与鼠须管本地安全书签双向同步完整教程。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "白霜 55.4 万词库与 Rime 迁移指南", "item": "https://lokeyink.com/guide/frost-lexicon/" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "在 iOS 上为 Lokey 导入 55.4 万词白霜（Rime-Frost）扩展词库包",
+        "step": [
+          { "@type": "HowToStep", "name": "确认系统已开启允许完全访问", "text": "在 iPhone 设置 → 通用 → 键盘 → Lokey 中开启「允许完全访问」，使键盘扩展可读取本机共享容器中的外挂词库（Lokey 本身无联网能力）。" },
+          { "@type": "HowToStep", "name": "通过官方快捷指令或手动下载 .lokeypack", "text": "运行官方 iOS 快捷指令「更新Lokey词库」自动从 packs.lokeyink.com 拉取最新版并完成 SHA-256 校验，或从 GitHub Releases 手动下载 rime-frost.lokeypack。" },
+          { "@type": "HowToStep", "name": "核对摘要并一键热挂载", "text": "在 Lokey 预览页核对词条数与 SHA-256 后确认安装，引擎通过只读 mmap 零拷贝挂载，随时支持一键切回内置词库。" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=13" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="../zero-network-audit/">零联网审计</a>
+        <a class="guide-pill" href="../shuangpin-and-t9/">双拼与九宫格</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>使用指南</span>
+      <span>/</span>
+      <span>白霜 55.4 万词库与 Rime 迁移指南</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>词库扩展与 Rime 生态互通</div>
+      <h1>iOS 离线导入 55.4 万词白霜（Rime-Frost）词库与鼠须管 Rime 迁移指南</h1>
+      <p class="guide-lead">
+        Lokey 自带 50 万+ 精校基础词库，日常聊天开箱即用；如果你平时重度输入网络热词、科技/医学/金融等垂直领域专有名词，或者本来就是 macOS 鼠须管（Squirrel）/ Rime 老玩家，还可以把 <strong>55.4 万词白霜（Rime-Frost）扩展包</strong>或自己的 Rime 个人词表纯离线接入 Lokey，而且不撑爆 iOS 键盘内存。
+      </p>
+      <div class="guide-meta">
+        <span>更新日期：2026-12-03</span>
+        <span>适用版本：Lokey 1.0.3+（外部 .lokeypack 挂载与 Rime 迁移属 Lokey Pro 一次性买断权益）</span>
+      </div>
+
+      <h2>一、为什么 iOS 上挂 55 万词库不会像传统方案那样卡顿闪退？</h2>
+      <p>
+        iOS 对第三方键盘扩展进程的内存限制非常严苛（脏内存一旦冲过 45–55 MB 就会被系统直接杀掉，表现为键盘瞬间灰屏或弹回原生键盘）。很多传统方案在初始化时会把庞大的文本词库反序列化进堆内存，词库一大就频繁崩溃。
+      </p>
+      <p>
+        Lokey 将外挂词库编译为紧凑的静态只读二进制格式 <code>.lokeypack</code>（约 41.88 MB，含 554,131 条中文词条）。导入后键盘扩展采用<strong>只读零拷贝内存映射（mmap）</strong>直接按需读取磁盘页，不把整份词库拷贝进运行内存，由系统自动按需换页回收，因此即使挂载 55 万词库连续长文输入，键盘依然轻快不闪退。
+      </p>
+
+      <h2>二、三种方式导入 55.4 万词白霜扩展包</h2>
+      <div class="guide-callout">
+        <strong>前置提醒</strong>
+        <p>导入外部词库前，请先确认已在「系统设置 → 通用 → 键盘 → Lokey」中开启「允许完全访问」（仅用于本机 App Group 共享容器读写词库，Lokey 自身不含任何联网代码）。</p>
+      </div>
+
+      <h3>方式 1：用官方 iOS 快捷指令「更新Lokey词库」一键安装（最省心）</h3>
+      <p>
+        因为 Lokey 本体坚决不加任何网络下载代码，我们把「下载并校验外部词库」独立做成了一条公开透明的 iOS 快捷指令，用户可随时点开查看每一步动作：
+      </p>
+      <ol>
+        <li>在 iPhone 上点击安装官方快捷指令：<a href="https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57" target="_blank" rel="noopener">更新Lokey词库（iCloud 快捷指令）</a>。</li>
+        <li>运行快捷指令，它会自动经由亚太加速镜像（<code>packs.lokeyink.com</code>）拉取最新 <code>rime-frost.lokeypack</code>，并在你的 iPhone 本地自动完成 <strong>SHA-256 完整性校验</strong>。</li>
+        <li>校验通过后自动唤起 Lokey 预览页，核对词条数点击确认即可秒级热挂载，以后上游词库更新时再点一下同一条快捷指令即可追更。</li>
+      </ol>
+
+      <h3>方式 2：手动下载或电脑隔空投送导入</h3>
+      <ol>
+        <li>从独立开源仓库 <a href="https://github.com/Kianuni/lokey-frost-pack/releases/latest" target="_blank" rel="noopener">Kianuni/lokey-frost-pack Releases</a>（或加速直链 <code>https://packs.lokeyink.com/latest/rime-frost.lokeypack</code>）下载词库包至 iPhone「文件」App（或 Mac 隔空投送至 iPhone）。</li>
+        <li>打开 <strong>Lokey → 词库数据 → 导入外部 .lokeypack 词库包</strong> 选中文件，或者在系统「文件」App 中对该文件点 <strong>分享 → 用 Lokey 打开</strong>。</li>
+        <li>预览核对来源与 SHA-256 后确认安装。你可以随时在词库管理中<strong>一键切回内置词库</strong>或左滑删除外部包。</li>
+      </ol>
+
+      <h3>方式 3：离线自编译专属行业词库包（无官方签名锁定）</h3>
+      <p>
+        Lokey 不限制官方签名包。如果你有自己的医学、法律、动漫、游戏或专业开发 Rime <code>.dict.yaml</code> / TSV 词表，可以直接在 Mac / Linux / Windows 上用零第三方依赖的 Python 3 编译器合入打包：
+      </p>
+      <pre class="guide-pre"><code>git clone https://github.com/Kianuni/lokey-frost-pack.git
+cd lokey-frost-pack
+./scripts/fetch_rime_frost.sh
+
+# 合并个人专业 .dict.yaml 离线编译生成专属 .lokeypack
+python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-custom.lokeypack</code></pre>
+
+      <h2>三、Rime 个人词库迁移与 macOS 鼠须管短语双向同步</h2>
+      <ul>
+        <li><strong>Rime 个人词表导入</strong>：在 <strong>Lokey → 词库数据 → 个人词库</strong> 中，支持直接纯离线导入 Rime <code>.userdb.txt</code>、<code>.dict.yaml</code> 与标准纯文本词表，把你多年攒下的顺手词一次性带进 iPhone，不用从头喂词。</li>
+        <li><strong>鼠须管 <code>custom_phrase.txt</code> 双向同步（纯本地零联网）</strong>：Lokey 不引入任何 iCloud 联网权限，而是通过 iOS 原生「文件」App 安全书签（Security-Scoped Bookmark）直接绑定你本机「文件」目录（例如你原本通过 iCloud Drive 或第三方同步盘存放在本地文件里的 Rime 配置目录）中的 <code>custom_phrase.txt</code>，保留原有表头与 <code>#</code> 注释实现本地双向读写。</li>
+        <li><strong>换机无损备份（<code>.lokeybackup</code>）</strong>：一键将你的本地自造词、自定义短语、26 键个人热区校准模型和全部键盘偏好设置打包为单文件离线备份，换新 iPhone 时隔空投送一键恢复。</li>
+      </ul>
+
+      <div class="guide-cta">
+        <div>
+          <h3>体验 55.4 万词纯离线零卡顿</h3>
+          <p>内置 50 万+ 词库永久免费；Lokey Pro 一次性买断解锁外挂词库、Rime 迁移与热区校准。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store 下载 Lokey</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">白霜词库包仓库</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../zero-network-audit/">
+        <strong>如何验证 iOS 输入法真的不联网？</strong>
+        <span>手把手用 otool、nm 与 codesign 自查 0 网络符号。</span>
+      </a>
+      <a class="guide-related-card" href="../shuangpin-and-t9/">
+        <strong>双拼、原生双行九宫格与一笔滑行上手</strong>
+        <span>小鹤/自然码/微软双拼与全套无学习成本手势一览。</span>
+      </a>
+      <a class="guide-related-card" href="../ios-keyboard-comparison/">
+        <strong>2026 iOS 中文输入法客观对比</strong>
+        <span>原生、微信输入法、仓输入法、落格与 Lokey 全面对比。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
