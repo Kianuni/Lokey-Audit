@@ -147,7 +147,7 @@ const OPENCC_DEMOS = {
 
 const I18N = {
   zh: {
-    docTitle: "Lokey 输入法 — 纯离线零联网的 iOS 中文输入法",
+    docTitle: "Lokey 落墨输入法 — 纯离线零联网的 iOS 中文输入法",
     docDesc: "Lokey 是一款纯离线、零联网的 iOS 中文输入法，1:1 对齐系统原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）、小鹤/自然码/微软双拼，可离线挂载 55.4 万词白霜词库，安装包不含任何联网代码。",
     themeLight: "浅色",
     themeDark: "深色",
@@ -158,7 +158,7 @@ const I18N = {
     ctaAppStore: "前往 App Store 下载 ↗",
     ctaAudit: "零联网安全审计",
     ctaPack: "55.4 万词白霜包",
-    heroMeta: "适配 iOS 17+ 与 iOS 26 · 全拼词组滑行 / 九宫格 / 双拼永久免费",
+    heroMeta: "国区及全球 App Store 已正式上架 · 适配 iOS 17+ 与 iOS 26 · 全拼滑行 / 九宫格 / 三大双拼永久免费",
     cardScheme: "26 键 / 九宫格 / 双拼",
     cardEngineSub: "落墨 · Inkstone · 纯离线双向神经整句引擎",
     cardStatusText: "无需「允许完全访问」· 默认 26 键点按与滑行离线可用",
@@ -408,7 +408,7 @@ const I18N = {
     ctaAppStore: "Download on the App Store ↗",
     ctaAudit: "Zero-Network Audit Repo",
     ctaPack: "554k Rime-Frost Pack",
-    heroMeta: "Native for iOS 17+ & iOS 26 · Full Pinyin Swipe, 9-Key T9 & Shuangpin Free Forever",
+    heroMeta: "Available on the App Store Worldwide (incl. China Mainland) · iOS 17+ & iOS 26 · Free Forever Core",
     cardScheme: "26-Key / 9-Key / Shuangpin",
     cardEngineSub: "Inkstone · On-Device Bidirectional Sentence Engine",
     cardStatusText: "26-Key Tap & Swipe Ready Offline Without Full Access",
