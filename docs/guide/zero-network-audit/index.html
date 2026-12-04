@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南</title>
   <meta name="description" content="不想只靠隐私政策口头保证？本文手把手教你用 macOS 原生命令行工具 otool、nm、codesign 独立检验 iOS 输入法是否存在联网框架或 Socket 符号，并解答「允许完全访问」权限边界与国区免 ICP 备案说明。" />
-  <meta name="keywords" content="iOS隐私输入法,不联网输入法,iOS输入法允许完全访问安全吗,微信输入法单机模式,otool审计iOS应用,Lokey零联网审计" />
+  <meta name="keywords" content="iOS隐私输入法,不联网输入法,iOS输入法允许完全访问安全吗,纯离线单机输入法验证,otool审计iOS应用,Lokey零联网审计" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="apple-itunes-app" content="app-id=6837653938" />
   <link rel="canonical" href="https://lokeyink.com/guide/zero-network-audit/" />
@@ -211,8 +211,8 @@ codesign -d --entitlements - --xml "$EXT_DIR"</code></pre>
 
     <section class="guide-related" aria-label="更多专题指南">
       <a class="guide-related-card" href="../ios-keyboard-comparison/">
-        <strong>2026 iOS 中文输入法客观对比</strong>
-        <span>原生键盘、微信输入法、仓输入法、落格与 Lokey 怎么选？</span>
+        <strong>2026 iOS 中文输入法路线选型指南</strong>
+        <span>系统自带、云端联网、Rime 开源配置与纯离线原生路线怎么选？</span>
       </a>
       <a class="guide-related-card" href="../frost-lexicon/">
         <strong>55.4 万词白霜词库与 Rime 迁移指南</strong>

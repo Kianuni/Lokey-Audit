@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 iOS 中文输入法怎么选？原生 / 微信输入法 / 仓输入法 / 落格 / Lokey 客观对比</title>
-  <meta name="description" content="受够 iPhone 自带键盘总是忘词，又担心大厂输入法隐私？从联网边界、原生手感、大词库记忆、上手门槛和收费模式五个维度，客观对比苹果原生、微信输入法、仓/元书（Rime）、落格 X 与纯离线独立输入法 Lokey。" />
-  <meta name="keywords" content="iOS中文输入法推荐2026,iOS隐私输入法对比,苹果自带输入法替代,微信输入法替代,仓输入法对比Lokey,落格输入法买断替代,纯离线iPhone输入法" />
+  <title>2026 iOS 中文输入法路线选型指南：系统自带、云端联网、Rime 开源配置与纯离线原生手感怎么选 — Lokey</title>
+  <meta name="description" content="受够 iPhone 自带键盘总是忘词，又不想把日常打字交给联网输入法或花时间折腾配置？从联网边界、原生手感、词库记忆、上手门槛和商业模式五个维度，客观对比 iOS 中文输入法的四大主流路线。" />
+  <meta name="keywords" content="iOS中文输入法选型2026,iOS隐私输入法对比,苹果自带输入法替代,纯离线iPhone输入法,iOS原生手感输入法,Rime词库iPhone输入法,Lokey输入法" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="apple-itunes-app" content="app-id=6837653938" />
   <link rel="canonical" href="https://lokeyink.com/guide/ios-keyboard-comparison/" />
@@ -16,8 +16,8 @@
   <meta property="og:site_name" content="Lokey" />
   <meta property="og:url" content="https://lokeyink.com/guide/ios-keyboard-comparison/" />
   <meta property="og:locale" content="zh_CN" />
-  <meta property="og:title" content="2026 iOS 中文输入法怎么选？原生 / 微信 / 仓输入法 / 落格 / Lokey 客观对比" />
-  <meta property="og:description" content="五款主流 iOS 中文输入法在隐私边界、原生手感、词库记忆、上手成本与价格模式上的客观实测对比。" />
+  <meta property="og:title" content="2026 iOS 中文输入法路线选型指南：四大主流路线客观对比 — Lokey" />
+  <meta property="og:description" content="系统自带、联网云端、Rime 开源配置系与纯离线原生手感（Lokey）在隐私边界、手感、词库记忆与上手门槛上的客观选型指南。" />
   <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -29,14 +29,14 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
-          { "@type": "ListItem", "position": 2, "name": "2026 iOS 中文输入法客观对比", "item": "https://lokeyink.com/guide/ios-keyboard-comparison/" }
+          { "@type": "ListItem", "position": 2, "name": "2026 iOS 中文输入法路线选型指南", "item": "https://lokeyink.com/guide/ios-keyboard-comparison/" }
         ]
       },
       {
         "@type": "Article",
-        "headline": "2026 iOS 中文输入法怎么选？苹果原生、微信输入法、仓/元书、落格 X 与 Lokey 客观对比",
+        "headline": "2026 iOS 中文输入法路线选型指南：系统自带、云端联网、Rime 开源配置与纯离线原生手感怎么选",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-03",
+        "dateModified": "2026-12-04",
         "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
         "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
         "mainEntityOfPage": "https://lokeyink.com/guide/ios-keyboard-comparison/"
@@ -54,10 +54,10 @@
           },
           {
             "@type": "Question",
-            "name": "Lokey 和仓输入法（Hamster）/ 元书输入法有什么区别？",
+            "name": "Lokey 和传统 Rime 开源配置系 iOS 输入法有什么区别？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "仓输入法与元书输入法基于开源 Rime 引擎，适合需要五笔/音形码、Lua 脚本与深度自定义皮肤的硬核折腾玩家；Lokey 则面向希望开箱即用、追求 1:1 苹果原生手感、26 键盲打纠错与一笔滑行，同时保留物理零联网和 55.4 万词白霜词库挂载能力的用户，零配置门槛且支持本地导入 Rime 个人词库与鼠须管短语同步。"
+              "text": "基于开源 Rime 引擎的可配置输入法适合需要五笔/形码、Lua 脚本与深度自定义皮肤和工具栏的进阶玩家；Lokey 则面向希望零配置开箱即用、追求 1:1 苹果原生手感、26 键盲打纠错与一笔滑行，同时保留物理零联网和 55.4 万词白霜词库挂载能力的用户，并支持本地导入 Rime 个人词库与鼠须管短语双向同步。"
             }
           },
           {
@@ -95,115 +95,103 @@
     <nav class="guide-breadcrumb" aria-label="面包屑">
       <a href="../../">Lokey 首页</a>
       <span>/</span>
-      <span>选型对比</span>
+      <span>选型指南</span>
       <span>/</span>
-      <span>2026 iOS 中文输入法客观对比</span>
+      <span>2026 iOS 中文输入法路线选型指南</span>
     </nav>
 
     <article class="guide-article">
       <div class="guide-kicker"><span class="guide-dot"></span>客观选型指南 · 2026</div>
-      <h1>2026 iOS 中文输入法怎么选？原生、微信输入法、仓输入法、落格与 Lokey 客观对比</h1>
+      <h1>2026 iOS 中文输入法怎么选？系统自带、云端联网、Rime 配置系与纯离线原生路线对比</h1>
       <p class="guide-lead">
-        在 iPhone 上挑一款顺手又安心的中文输入法，几乎每个人都会在「隐私安全」「打字准度」「原生手感」和「不想折腾」之间反复横跳。这里我们站在真实使用者的角度，不拉踩任何同行，直接把市面上 5 类最有代表性的方案摊开对比，帮你选出最适合自己的一款。
+        在 iPhone 上挑一款顺手又安心的中文输入法，几乎每个人都会在「隐私安全」「打字准度」「原生手感」和「不想折腾」之间反复权衡。这里我们按产品技术路线，客观梳理市面上 4 类最具代表性的方案取舍，帮你选出最贴合自己习惯的那一类。
       </p>
       <div class="guide-meta">
-        <span>更新日期：2026-12-03</span>
-        <span>注：本文由 Lokey 开发者撰写，力求基于公开实测事实客观说明各产品适用人群</span>
+        <span>更新日期：2026-12-04</span>
+        <span>注：本文由 Lokey 开发者撰写，按技术路线客观说明不同使用习惯的适用方向</span>
       </div>
 
-      <h2>一、五款代表性 iOS 中文输入法核心对比</h2>
+      <h2>一、四大主流 iOS 中文输入法路线对比</h2>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>
             <tr>
               <th>维度</th>
-              <th>苹果原生键盘</th>
-              <th>微信输入法</th>
-              <th>仓 / 元书（Rime 系）</th>
-              <th>落格输入法 X</th>
-              <th>Lokey</th>
+              <th>iOS 系统自带键盘</th>
+              <th>联网云端输入法</th>
+              <th>Rime 开源配置 / 形码专精系</th>
+              <th>Lokey（纯离线原生路线）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>联网与隐私边界</strong></td>
-              <td>系统自带，免第三方权限</td>
-              <td>支持单机模式，但客户端本身含联网能力</td>
-              <td>离线引擎为主，可选 iCloud / 局域网同步</td>
-              <td>离线不要求完全访问</td>
+              <td>系统内置组件，免第三方键盘权限</td>
+              <td>客户端普遍包含联网能力与云端服务（部分提供单机开关）</td>
+              <td>以本地离线引擎为主，部分支持 iCloud 或局域网同步</td>
               <td><strong>物理零联网</strong>（二进制 0 网络框架与 0 Socket，独立可审计，获国区免 ICP 豁免）</td>
             </tr>
             <tr>
               <td><strong>原生手感还原度</strong></td>
-              <td>基准本体</td>
-              <td>偏自研风格（带特色气泡与扩展按钮）</td>
-              <td>高度自定义皮肤，但细微键距与交互偏折腾</td>
-              <td>高度个性化主题，非 1:1 原生布局</td>
+              <td>原生手感基准本体</td>
+              <td>自研视觉与动效体系，常附带顶部功能栏与扩展按钮</td>
+              <td>支持高度自定义皮肤与工具栏，但键位几何与原生存在差异</td>
               <td><strong>1:1 对齐 iOS 原生</strong>（Liquid Glass、原生双行九宫格、单脉冲无级震动）</td>
             </tr>
             <tr>
               <td><strong>词库与自学习记忆</strong></td>
-              <td>不支持个人词库管理，容易隔几天忘词</td>
-              <td>大厂词库与热词极强，整句聪明</td>
-              <td>支持雾凇/白霜等任意 Rime 方案，上限极高</td>
-              <td>强于双拼+直接辅码与自定义码表</td>
+              <td>词库封闭，缺少个人词库管理，容易过几天忘词</td>
+              <td>云端热词、新梗与大词库联想非常强</td>
+              <td>可自由挂载雾凇/白霜等 Rime 方案或自定义码表，上限极高</td>
               <td>内置 50 万+ 词库 + 本地记词（带退格撤回），支持只读 mmap 挂 <strong>55.4 万词白霜包</strong></td>
             </tr>
             <tr>
               <td><strong>输入形态覆盖</strong></td>
-              <td>26 键 / 九宫格 / 双拼 / 滑行</td>
-              <td>26 键 / 九宫格 / 双拼 / 语音 / 拼写 Plus</td>
-              <td>几乎全码表（全拼/双拼/五笔/形码/Lua）</td>
-              <td>专精双拼与音形辅码</td>
+              <td>26 键 / 九宫格 / 双拼 / 滑行 / 系统语音听写</td>
+              <td>26 键 / 九宫格 / 双拼 / 语音 / 表情与扩展卡片</td>
+              <td>覆盖全拼、双拼直接辅码、五笔、音形码及 Lua 脚本扩展</td>
               <td>26 键全拼与一笔滑行、九宫格 9 键、小鹤/自然码/微软双拼、折叠分拆</td>
             </tr>
             <tr>
               <td><strong>上手配置门槛</strong></td>
               <td>零门槛</td>
               <td>零门槛</td>
-              <td>中高（需理解 YAML / Rime 部署）</td>
-              <td>中等（偏双拼进阶玩家）</td>
-              <td><strong>零配置开箱即用</strong>（快捷指令一键挂大词库）</td>
+              <td>中高（通常需了解 YAML 方案部署或码表规则）</td>
+              <td><strong>零配置开箱即用</strong>（官方快捷指令一键挂载大词库）</td>
             </tr>
             <tr>
-              <td><strong>价格模式</strong></td>
-              <td>系统自带免费</td>
-              <td>免费</td>
-              <td>免费下载，Pro 买断约 ¥60–¥68（或订阅）</td>
-              <td>纯订阅制（约 ¥16–18/月，¥98–168/年）</td>
+              <td><strong>设计取舍与商业模式</strong></td>
+              <td>系统附带免费</td>
+              <td>多为免费下载，常见生态联动、皮肤内容或增值服务</td>
+              <td>多为免费下载叠加进阶买断或订阅制</td>
               <td><strong>核心永久免费</strong>；Pro 一次性买断（2026 年底前早鸟 ¥28 / $3.99，2027.1.1 起恢复 ¥48 / $6.99）</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>二、直接对号入座：哪一款最适合你？</h2>
+      <h2>二、直接对号入座：哪一条路线最适合你？</h2>
 
-      <h3>1. 什么时候应该继续用「苹果原生键盘」？</h3>
+      <h3>1. 什么时候应该继续用「iOS 系统自带键盘」？</h3>
       <p>
-        如果你平时手机打中文不多、极度厌恶安装任何第三方键盘，或者重度依赖键盘右下角系统原生的语音听写，留在原生键盘依然是最省心的选择。
+        如果你平时手机打中文不多、不想安装任何第三方键盘，或者重度依赖键盘右下角系统原生的语音听写与无缝切换体验，留在系统自带键盘依然是最省心的选择。
       </p>
 
-      <h3>2. 什么时候应该选「微信输入法」或大厂输入法？</h3>
+      <h3>2. 什么时候应该选「联网云端输入法」？</h3>
       <p>
-        如果你非常依赖<strong>云端跨设备剪贴板同步（手机复制电脑粘贴）、微信书影音卡片联想、内置免跳转语音输入或斗图表情</strong>，且对大厂闭源客户端的隐私边界不太敏感，微信输入法在大厂系里已经相当干净顺手。
+        如果你非常依赖<strong>云端实时热词、跨设备云剪贴板同步（手机复制电脑粘贴）、内置免跳转语音识别、AI 润色或丰富表情斗图生态</strong>，且能够接受闭源联网客户端的权限边界，主流云端输入法在效率扩展上的覆盖面最为全面。
       </p>
 
-      <h3>3. 什么时候应该选「仓输入法 / 元书输入法」？</h3>
+      <h3>3. 什么时候应该选「Rime 开源配置 / 形码与辅码专精系」？</h3>
       <p>
-        如果你是 <strong>五笔、小鹤音形、郑码、虎码</strong> 等形码/音形用户，或者喜欢折腾 Rime Lua 脚本、自定义按键工具栏与皮肤，仓输入法与元书输入法在 iOS Rime 生态里几乎没有对手。
+        如果你是 <strong>五笔、郑码、虎码、小鹤音形</strong> 等形码/音形用户，或者重度依赖<strong>双拼直接辅码顶功</strong>、Rime Lua 脚本、自定义按键工具栏与个性化皮肤，这一类高度可定制的专业输入法拥有极高的玩法上限。
       </p>
 
-      <h3>4. 什么时候应该选「落格输入法 X」？</h3>
-      <p>
-        如果你是深度双拼玩家且重度依赖「直接辅码」（靠辅码把重码字直接顶到第一位不用翻页），并且能接受按年订阅，落格的双拼辅码体系非常成熟。
-      </p>
-
-      <h3>5. 什么时候「Lokey」正好击中你的需求？</h3>
+      <h3>4. 什么时候「Lokey」正好击中你的需求？</h3>
       <ul>
-        <li>你受够了苹果自带键盘总是忘记刚打熟的词，但又实在不敢把日常聊天交给联网大厂输入法；</li>
-        <li>你不想花时间折腾 Rime 配置文件，也不喜欢花里胡哨的皮肤按钮，只想换过来<strong>第一秒就像在用苹果原装键盘</strong>；</li>
-        <li>你日常用 <strong>26 键全拼（含一笔滑行）、九宫格 9 键，或小鹤/自然码/微软双拼</strong>，希望词库够大（可挂 55.4 万词白霜包）且本地记词不失忆；</li>
+        <li>你受够了苹果自带键盘总是忘记刚打熟的词，但又实在不想把日常聊天交给具备联网能力的客户端；</li>
+        <li>你不想花时间折腾配置文件，也不喜欢花里胡哨的皮肤工具栏，只想换过来<strong>第一秒就像在用苹果原装键盘</strong>；</li>
+        <li>你日常用 <strong>26 键全拼（含一笔滑行）、九宫格 9 键，或小鹤/自然码/微软双拼</strong>，希望词库够大（可挂 55.4 万词白霜包）、本地记词不失忆，且个人词表还能与桌面 Rime 互通带走；</li>
         <li>你认同克制纯粹的独立软件，想要<strong>核心功能永久免费、进阶一次性买断、拒绝订阅和广告</strong>。</li>
       </ul>
 

@@ -29,4 +29,4 @@
 - [How to Verify an iOS Keyboard Is Truly Offline (Mach-O Audit Guide)](https://lokeyink.com/guide/zero-network-audit/)
 - [iOS 554K Rime-Frost Lexicon & Rime Migration Guide](https://lokeyink.com/guide/frost-lexicon/)
 - [iOS Shuangpin (Xiaohe/Ziranma/Microsoft), 9-Key T9 & Swipe Guide](https://lokeyink.com/guide/shuangpin-and-t9/)
-- [2026 iOS Chinese Keyboard Comparison: Apple Native vs WeChat vs Hamster vs LogInput vs Lokey](https://lokeyink.com/guide/ios-keyboard-comparison/)
+- [2026 iOS Chinese Keyboard Selection Guide: Apple Native vs Cloud Keyboards vs Rime-Based vs Lokey](https://lokeyink.com/guide/ios-keyboard-comparison/)
