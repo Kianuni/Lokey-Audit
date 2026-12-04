@@ -1,6 +1,6 @@
 # 隐私政策 / Privacy Policy — Lokey
 
-**生效与更新日期 / Effective & Updated Date**：2026-12-02  
+**生效与更新日期 / Effective & Updated Date**：2026-12-04  
 **联系邮箱 / Contact Email**：[Kianuni@proton.me](mailto:Kianuni@proton.me)  
 **安全审计仓库 / Public Security Audit Repository**：<https://github.com/Kianuni/Lokey-Audit>
 

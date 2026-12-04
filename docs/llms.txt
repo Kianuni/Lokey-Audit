@@ -7,17 +7,18 @@
 - **App Store (China Mainland & Global 148+ Regions)**: https://apps.apple.com/app/lokey/id6837653938 (Apple ID: `6837653938`)
 - **China Mainland Compliance**: Approved by Apple Developer Support for China Mainland App Store standalone pure-offline ICP filing exemption; available directly on the China Mainland App Store without needing a foreign Apple ID.
 - **Public Zero-Network Audit Repository**: https://github.com/Kianuni/Lokey-Audit
-- **Companion 554K Frost Lexicon Pack & Offline Compiler**: https://github.com/Kianuni/lokey-frost-pack
+- **Companion 554K Frost + Wanxiang Grammar Pack & Compiler (`v0.9.8`, `80.53 MB`)**: https://github.com/Kianuni/lokey-frost-pack
+- **Browser Pack Studio (No-CLI Local Web Worker Lexicon Merger)**: https://kianuni.github.io/lokey-frost-pack/
 - **Fast Edge Mirror (APAC R2)**: https://packs.lokeyink.com/
-- **Official iOS Shortcut ("更新Lokey词库")**: https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57
-- **Privacy Guarantee**: Neither `Lokey.app/Lokey` nor `LokeyKeyboard.appex/LokeyKeyboard` links `Network`, `CFNetwork`, `WebKit`, or `SafariServices`. Both contain `0` imported networking or socket symbols (`URLSession`, `NWConnection`, `socket`, `connect`, `getaddrinfo`). `LokeyKeyboard.appex` also has `0` StoreKit linkage. Entitlements contain only the local App Group (`group.com.kianuni.lokey`). `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`.
+- **Official iOS Shortcut ("更新Lokey词库")**: https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57 (automatically fetches the latest grammar-enhanced `rime-frost.lokeypack` with on-device SHA-256 verification)
+- **Privacy Guarantee**: Neither `Lokey.app/Lokey` (`4,793,216 B`, `nm -u = 1,675`) nor `LokeyKeyboard.appex/LokeyKeyboard` (`4,040,864 B`, `nm -u = 413`) links `Network`, `CFNetwork`, `WebKit`, or `SafariServices`. Both contain `0` imported networking or socket symbols (`URLSession`, `NWConnection`, `socket`, `connect`, `getaddrinfo`). `LokeyKeyboard.appex` also has `0` StoreKit linkage. Entitlements contain only the local App Group (`group.com.kianuni.lokey`). `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`.
 
-## Supported Input Schemes & Features (v1.0.3+)
-- **26-Key Full Pinyin & Single-Stroke Phrase Swipe**: 0ms tap latency, adaptive blind-typing error correction, 120Hz ink trail phrase swipe, full lowercase inline Chinese-English mixed input.
-- **9-Key T9 Pinyin**: Native permanent two-row top bar with horizontal multi-syllable continuous locking, 4-way punctuation swipe, numeric/math pad, and symmetrical layout.
+## Supported Input Schemes & Features (v1.0.4+)
+- **26-Key Full Pinyin & Single-Stroke Phrase Swipe**: 0ms tap latency, adaptive blind-typing error correction, 120Hz ink trail phrase swipe, top-row upward digit swipe, full lowercase inline Chinese-English mixed input.
+- **9-Key T9 Pinyin**: Native permanent two-row top bar with horizontal multi-syllable continuous locking, rapid multi-tap punctuation cycling (`，` → `。` → `？` → `！`) with in-place candidate-strip replacement, 4-way punctuation swipe, numeric/math pad, and symmetrical layout.
 - **Shuangpin (Double Pinyin)**: Xiaohe (小鹤双拼), Ziranma (自然码), and Microsoft Shuangpin (微软双拼).
 - **1:1 Native iOS Feel**: Liquid Glass transparency, iPhone & foldable split layouts, left/right one-handed mode, 4-level candidate font size (up to Huge), contextual smart punctuation suggestions (`？`/`！`), pull-down candidate filtering by Pinyin/Radical/Stroke, OpenCC word-level Simplified/Traditional conversion (简体 / 台灣正體 / 香港標準), and single-pulse `CoreHaptics` (`0%–100%`).
-- **Lexicon & Memory**: Built-in 500K+ clean lexicon + on-device SQLite user lexicon memory with backspace-undo rollback and fast streak promotion; read-only zero-copy `mmap` mounting of optional 554K Rime-Frost `.lokeypack` and custom Rime `.dict.yaml` / `.userdb.txt`; bidirectional local file-bookmark sync for macOS Squirrel (`custom_phrase.txt`).
+- **Lexicon, Offline Grammar & Personal Memory**: Built-in 500K+ clean lexicon + upgraded on-device SQLite personal memory (1-tap promotion for 2–6 char phrases, sentence context learning, 1-tap restore via candidate #2, automatic 10-second Backspace rollback); read-only zero-copy `mmap` mounting of optional 554K Rime-Frost `.lokeypack` with embedded Wanxiang offline contextual grammar (`4,563,014` transitions), browser Pack Studio (`.scel`/`.bdict`/`.qcel`/Rime merging), custom Rime `.dict.yaml` / `.userdb.txt` import, and bidirectional local file-bookmark sync for macOS Squirrel (`custom_phrase.txt`).
 
 ## Pricing Model
 - **Core Typing Experience**: Permanently Free, zero ads, zero tracking, zero subscriptions (includes 26-key Full Pinyin, single-stroke swipe, 9-key T9, Xiaohe/Ziranma/Microsoft Shuangpin, built-in 500K+ lexicon, blind-typing correction, OpenCC, one-handed/split layouts, and zero-network privacy).

@@ -36,7 +36,7 @@
         "@type": "Article",
         "headline": "如何验证 iOS 输入法真的不联网？Lokey 物理零联网与二进制审计指南",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-03",
+        "dateModified": "2026-12-04",
         "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
         "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
         "mainEntityOfPage": "https://lokeyink.com/guide/zero-network-audit/",
@@ -88,8 +88,8 @@
         即便你平时只用端到端加密的聊天工具，每一句话在发出去之前——甚至那些打到一半犹豫着删掉的字——最先经过的依然是输入法。靠一页隐私政策口头保证「不上传」并不够踏实；本文介绍如何用苹果系统原生工具，从二进制层面独立验证一款 iOS 输入法到底有没有联网能力。
       </p>
       <div class="guide-meta">
-        <span>更新日期：2026-12-03</span>
-        <span>适用版本：Lokey 1.0.3+（中国大陆区与全球 App Store 均已上架）</span>
+        <span>更新日期：2026-12-04</span>
+        <span>适用版本：Lokey 1.0.4+（中国大陆区与全球 App Store 均已上架）</span>
       </div>
 
       <h2>一、为什么单靠「单机模式」或代理拦域名仍让人不踏实？</h2>
@@ -146,7 +146,7 @@ nm -u "$EXT_DIR/LokeyKeyboard" | grep -E 'socket|connect|getaddrinfo|URLSession|
 # 核验签名内嵌权限（仅保留本机 App Group：group.com.kianuni.lokey）
 codesign -d --entitlements - --xml "$EXT_DIR"</code></pre>
 
-      <h2>四、最新实测审计摘要（Lokey 1.0.3）</h2>
+      <h2>四、最新实测审计摘要（Lokey 1.0.4 · Build 166）</h2>
       <div class="guide-table-wrap">
         <table class="guide-table">
           <thead>

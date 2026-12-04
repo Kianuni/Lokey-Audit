@@ -78,8 +78,8 @@
         Lokey 自带 50 万+ 精校基础词库，日常聊天开箱即用；如果你平时重度输入网络热词、科技/医学/金融等垂直领域专有名词，或者本来就是 macOS 鼠须管（Squirrel）/ Rime 老玩家，还可以把 <strong>55.4 万词白霜（Rime-Frost）扩展包</strong>或自己的 Rime 个人词表纯离线接入 Lokey，而且不撑爆 iOS 键盘内存。
       </p>
       <div class="guide-meta">
-        <span>更新日期：2026-12-03</span>
-        <span>适用版本：Lokey 1.0.3+（外部 .lokeypack 挂载与 Rime 迁移属 Lokey Pro 一次性买断权益）</span>
+        <span>更新日期：2026-12-04</span>
+        <span>适用版本：Lokey 1.0.4+（外部 .lokeypack 挂载与 Rime 迁移属 Lokey Pro 一次性买断权益）</span>
       </div>
 
       <h2>一、为什么 iOS 上挂 55 万词库不会像传统方案那样卡顿闪退？</h2>
@@ -87,7 +87,7 @@
         iOS 对第三方键盘扩展进程的内存限制非常严苛（脏内存一旦冲过 45–55 MB 就会被系统直接杀掉，表现为键盘瞬间灰屏或弹回原生键盘）。很多传统方案在初始化时会把庞大的文本词库反序列化进堆内存，词库一大就频繁崩溃。
       </p>
       <p>
-        Lokey 将外挂词库编译为紧凑的静态只读二进制格式 <code>.lokeypack</code>（约 41.88 MB，含 554,131 条中文词条）。导入后键盘扩展采用<strong>只读零拷贝内存映射（mmap）</strong>直接按需读取磁盘页，不把整份词库拷贝进运行内存，由系统自动按需换页回收，因此即使挂载 55 万词库连续长文输入，键盘依然轻快不闪退。
+        Lokey 将外挂词库编译为紧凑的静态只读二进制格式 <code>.lokeypack</code>（<code>v0.9.8</code> 约 80.53 MB，含 554,131 条中文词条与 4,563,014 条万象离线语法转移边）。导入后键盘扩展采用<strong>只读零拷贝内存映射（mmap）</strong>直接按需读取磁盘页，不把整份词库拷贝进运行内存，由系统自动按需换页回收，因此即使挂载 55 万词库与离线语法模型连续长文输入，键盘依然轻快不闪退。
       </p>
 
       <h2>二、三种方式导入 55.4 万词白霜扩展包</h2>
@@ -102,7 +102,7 @@
       </p>
       <ol>
         <li>在 iPhone 上点击安装官方快捷指令：<a href="https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57" target="_blank" rel="noopener">更新Lokey词库（iCloud 快捷指令）</a>。</li>
-        <li>运行快捷指令，它会自动经由亚太加速镜像（<code>packs.lokeyink.com</code>）拉取最新 <code>rime-frost.lokeypack</code>，并在你的 iPhone 本地自动完成 <strong>SHA-256 完整性校验</strong>。</li>
+        <li>运行快捷指令，它会自动经由亚太加速镜像（<code>packs.lokeyink.com</code>）拉取含万象离线语法增强的最新 <code>rime-frost.lokeypack</code>，并在你的 iPhone 本地自动完成 <strong>SHA-256 完整性校验</strong>。</li>
         <li>校验通过后自动唤起 Lokey 预览页，核对词条数点击确认即可秒级热挂载，以后上游词库更新时再点一下同一条快捷指令即可追更。</li>
       </ol>
 
@@ -113,13 +113,14 @@
         <li>预览核对来源与 SHA-256 后确认安装。你可以随时在词库管理中<strong>一键切回内置词库</strong>或左滑删除外部包。</li>
       </ol>
 
-      <h3>方式 3：离线自编译专属行业词库包（无官方签名锁定）</h3>
+      <h3>方式 3：浏览器本地「词库合包工坊（Pack Studio）」免命令行定制（推荐）或离线编译</h3>
       <p>
-        Lokey 不限制官方签名包。如果你有自己的医学、法律、动漫、游戏或专业开发 Rime <code>.dict.yaml</code> / TSV 词表，可以直接在 Mac / Linux / Windows 上用零第三方依赖的 Python 3 编译器合入打包：
+        Lokey 不限制官方签名包。如果你想把搜狗 <code>.scel</code>、百度 <code>.bdict</code>、QQ <code>.qcel</code>、医学/法律/开发 Rime <code>.dict.yaml</code> 或纯文本专业词表合并进官方白霜底座，现在直接打开 <a href="https://kianuni.github.io/lokey-frost-pack/" target="_blank" rel="noopener">Lokey 词库合包工坊（Pack Studio）</a> 即可在本地浏览器 Web Worker 内数秒合成专属 <code>.lokeypack</code>（零服务器上传，自动保留万象语法与端侧模型段）；熟悉命令行的用户也可用零第三方依赖的 Python 3 编译器离线构建：
       </p>
       <pre class="guide-pre"><code>git clone https://github.com/Kianuni/lokey-frost-pack.git
 cd lokey-frost-pack
 ./scripts/fetch_rime_frost.sh
+./scripts/fetch_wanxiang_gram.sh
 
 # 合并个人专业 .dict.yaml 离线编译生成专属 .lokeypack
 python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-custom.lokeypack</code></pre>
