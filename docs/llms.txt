@@ -8,7 +8,7 @@
 - **China Mainland Compliance**: Approved by Apple Developer Support for China Mainland App Store standalone pure-offline ICP filing exemption; available directly on the China Mainland App Store without needing a foreign Apple ID.
 - **Public Zero-Network Audit Repository**: https://github.com/Kianuni/Lokey-Audit
 - **Companion 554K Frost + Wanxiang Grammar Pack & Compiler (`v0.9.8`, `80.53 MB`)**: https://github.com/Kianuni/lokey-frost-pack
-- **Browser Pack Studio (No-CLI Local Web Worker Lexicon Merger)**: https://kianuni.github.io/lokey-frost-pack/
+- **Browser Pack Studio (No-CLI Local Web Worker Lexicon Merger)**: https://studio.lokeyink.com/
 - **Fast Edge Mirror (APAC R2)**: https://packs.lokeyink.com/
 - **Official iOS Shortcut ("更新Lokey词库")**: https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57 (automatically fetches the latest grammar-enhanced `rime-frost.lokeypack` with on-device SHA-256 verification)
 - **Privacy Guarantee**: Neither `Lokey.app/Lokey` (`4,793,216 B`, `nm -u = 1,675`) nor `LokeyKeyboard.appex/LokeyKeyboard` (`4,040,864 B`, `nm -u = 413`) links `Network`, `CFNetwork`, `WebKit`, or `SafariServices`. Both contain `0` imported networking or socket symbols (`URLSession`, `NWConnection`, `socket`, `connect`, `getaddrinfo`). `LokeyKeyboard.appex` also has `0` StoreKit linkage. Entitlements contain only the local App Group (`group.com.kianuni.lokey`). `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`.
