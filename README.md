@@ -90,7 +90,7 @@ codesign -d --entitlements - --xml "$EXT_DIR"
 
 ## 外部词库包（`.lokeypack`）格式说明与获取指引 / External `.lokeypack` Lexicon Guide
 
-Lokey 内置开放许可的基础词库（开箱即用，无需联网），同时也支持用户通过本地文件导入被动的只读静态 `.lokeypack` 扩展基础词库包（`LKLF-v2` + `LNLM-v2` + `LKGX v1` 离线语法段 + `LKEX v1` + `EOF-16`）。Lokey 本体永远不会联网下载任何词库；用户手动导入本地文件后，App 在本机完成魔数、段边界与 SHA-256 校验，再通过只读零拷贝 `mmap` 热挂载至键盘扩展。
+Lokey 内置开放许可的基础词库（开箱即用，无需联网），同时也支持用户通过本地文件导入被动的只读静态 `.lokeypack` 扩展基础词库包。Lokey 本体永远不会联网下载任何词库；用户手动导入本地文件后，App 在本机完成格式边界与 SHA-256 校验，再以只读方式热挂载至键盘扩展。
 
 ### 1. 社区开源扩展词库参考（独立仓库）
 - **`Kianuni/lokey-frost-pack`**（独立开源外部词库、网页端词库合包工坊与离线编译器仓库）：
