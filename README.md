@@ -96,7 +96,7 @@ Lokey 内置开放许可的基础词库（开箱即用，无需联网），同�
 - **`Kianuni/lokey-frost-pack`**（独立开源外部词库、网页端词库合包工坊与离线编译器仓库）：
   - 仓库主页：<https://github.com/Kianuni/lokey-frost-pack>
   - 网页端词库合包工坊（Pack Studio，浏览器本地 Web Worker 免命令行合并 `.scel` / `.bdict` / `.qcel` / `.dict.yaml`）：<https://studio.lokeyink.com/>
-  - 最新预编译 Release 下载：<https://github.com/Kianuni/lokey-frost-pack/releases/latest>（或高速镜像 <https://packs.lokeyink.com/latest/rime-frost.lokeypack>；`v0.9.8` 约 `80.53 MB`，含 `554,131` 条中文词条、单文件内嵌万象离线语法增强段 `4,563,014` 条搭配边与端侧神经权重及可独立校验的 `.sha256` 文件）
+  - 最新预编译 Release 下载：<https://github.com/Kianuni/lokey-frost-pack/releases/latest>（或高速镜像 <https://packs.lokeyink.com/latest/rime-frost.lokeypack>；`v0.9.9` 约 `83.82 MB`，含 `554,582` 条中文词条、`218,679` 条简拼索引、`418,960` 条上下文搭配与单文件内嵌万象离线语法增强段 `4,655,416` 条搭配边及可独立校验的 `.sha256` 文件）
 
 ### 2. iOS 设备导入步骤
 1. **下载保存至「文件」App**：用系统浏览器打开上方 Releases 页面下载 `*.lokeypack` 文件至 iPhone「文件」App（或从 Mac 隔空投送 AirDrop 到 iPhone）。
