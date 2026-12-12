@@ -1,6 +1,6 @@
 # 隐私政策 / Privacy Policy — Lokey
 
-**生效与更新日期 / Effective & Updated Date**：2026-12-04  
+**生效与更新日期 / Effective & Updated Date**：2026-12-12  
 **联系邮箱 / Contact Email**：[Kianuni@proton.me](mailto:Kianuni@proton.me)  
 **安全审计仓库 / Public Security Audit Repository**：<https://github.com/Kianuni/Lokey-Audit>
 
@@ -12,7 +12,7 @@
 
 欢迎使用 **Lokey**（宿主应用 Bundle ID：`com.kianuni.lokey`，键盘扩展 Bundle ID：`com.kianuni.lokey.keyboard`）。
 
-Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支持 26 键全拼与一笔滑行、九宫格 9 键及小鹤/自然码/微软双拼）。我们高度重视您的输入隐私，本隐私政策清晰说明 Lokey 如何处理（以及绝不收集）您的数据。
+Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支持 26 键全拼与一笔滑行、九宫格 9 键及小鹤/自然码/微软/搜狗双拼）。我们高度重视您的输入隐私，本隐私政策清晰说明 Lokey 如何处理（以及绝不收集）您的数据。
 
 ### 1. 零数据收集与物理级零联网承诺
 - **不收集、不传输任何个人数据**：Lokey **不会**收集、存储于远端、上传、出售或与任何第三方共享您的击键内容、滑行轨迹、输入文本、个人自造词、触控校准数据、设备标识符、位置信息或使用数据。
@@ -21,13 +21,13 @@ Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支�
 - **公开可审计**：您可通过公开安全审计仓库 <https://github.com/Kianuni/Lokey-Audit> 查阅宿主与键盘扩展的沙盒权限声明、隐私清单与 Mach-O 二进制零网络符号核验报告，并使用自动化审计脚本独立复现验证。
 
 ### 2. 安全输入框与敏感内容保护
-- 当您在密码、验证码或系统标记为安全文本输入（`isSecureTextEntry`）的输入框中打字时，Lokey 自动触发安全字段保护策略：不进行个人词库学习，不记录诊断或选词反馈日志，也不将内容写入共享容器持久化存储。
+- 当您在密码、验证码或系统标记为安全文本输入（`isSecureTextEntry`）的输入框中打字时，Lokey 自动触发安全字段隔离保护策略：全程屏蔽个人快捷短语、自学习词库与系统通讯录人名候选并隔离解码缓存，不进行个人词库学习，也不将内容写入共享容器持久化存储。
 
 ### 3. 为什么请求「允许完全访问（Allow Full Access）」？（仅限本机跨进程同步）
 在 iOS 中，「允许完全访问」本身只是开启跨进程系统能力的系统权限开关，并不代表必须联网：
 - **关闭「允许完全访问」（默认即可使用核心功能）**：默认 26 键全拼点按与一笔滑行、内置开放许可词库、盲打邻键纠错及 Emoji 候选联想均 **100% 离线正常运行**。
 - **开启「允许完全访问」（按需可选）**：Lokey **仅将此权限用于本机设备内部的沙盒共享容器（App Group：`group.com.kianuni.lokey`）跨进程数据读写与硬件触感，绝不会发起任何网络通信**。具体仅用于：
-  1. 在宿主 App 与键盘扩展之间本机同步您的输入设置（九宫格 9 键、小鹤/自然码/微软双拼方案、候选字号、单手/分拆布局、OpenCC 繁体输出、模糊音、按键音与震动强度等）；
+  1. 在宿主 App 与键盘扩展之间本机同步您的输入设置（九宫格 9 键、小鹤/自然码/微软/搜狗双拼方案、候选字号、单手/分拆布局、OpenCC 繁体输出、模糊音、按键音与震动强度等）；
   2. 读写本机 SQLite 个人常用词/自造词库、自定义快捷短语（含经系统「文件」安全书签绑定的本机 Rime `custom_phrase.txt` 双向同步），以及 26 键盲打与滑行手感校准统计（滑行校准仅保存不足 6 KB 的本机聚合偏移与易混音统计，绝不保存任何原始滑行轨迹或输入文本）；
   3. 热挂载您手动导入的外部 `.lokeypack` 词库包或恢复 `.lokeybackup` 备份；
   4. 调用 `CoreHaptics` 细腻线性马达震动与按键音效。
@@ -64,7 +64,7 @@ Lokey 是一款**纯离线、物理级零联网**的 iOS 中文输入法（支�
 
 Thank you for using **Lokey** (Host App Bundle ID: `com.kianuni.lokey`; Keyboard Extension Bundle ID: `com.kianuni.lokey.keyboard`).
 
-Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supporting 26-key Full Pinyin with single-stroke swipe, 9-key T9 Pinyin, and Xiaohe/Ziranma/Microsoft Shuangpin). Protecting your typing privacy is our foundational design principle. This Privacy Policy explains what data Lokey processes locally on your device—and confirms what it never collects.
+Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supporting 26-key Full Pinyin with single-stroke swipe, 9-key T9 Pinyin, and Xiaohe/Ziranma/Microsoft/Sogou Shuangpin). Protecting your typing privacy is our foundational design principle. This Privacy Policy explains what data Lokey processes locally on your device—and confirms what it never collects.
 
 ### 1. Zero Data Collection & Physical Zero-Network Isolation
 - **No Collection or Transmission**: Lokey **never** collects, uploads, stores remotely, sells, or shares your keystrokes, swipe trajectories, typed text, personal phrases, touch-calibration profiles, device identifiers, location data, or usage data with us or any third party.
@@ -73,13 +73,13 @@ Lokey is an **offline-only, physically zero-network** iOS Chinese keyboard (supp
 - **Publicly Auditable**: Anyone can inspect the sandbox entitlements, Apple Privacy Manifests, and Mach-O binary symbol audit reports, or run zero-network verification scripts in our public security audit repository: <https://github.com/Kianuni/Lokey-Audit>.
 
 ### 2. Secure Text Field Protection
-- When typing inside password, verification code, or system-marked secure text fields (`isSecureTextEntry`), Lokey automatically suppresses personal lexicon learning, diagnostic logging, and selection-feedback recording.
+- When typing inside password, verification code, or system-marked secure text fields (`isSecureTextEntry`), Lokey automatically enforces secure-field isolation: suppressing personal phrase shortcuts, learned phrases, and Contacts supplementary candidates with isolated decode caches, and disabling all personal lexicon learning.
 
 ### 3. Why "Allow Full Access" May Be Requested (On-Device Only)
 On iOS, "Allow Full Access" enables inter-process sandbox capabilities on your device and does not mean an app connects to the internet:
 - **With Full Access OFF (Core Functionality Ready)**: Default 26-key Full Pinyin tap & swipe decoding, the built-in permissive lexicon, blind-typing correction, and Emoji candidates work **100% offline**.
 - **With Full Access ON (Optional, Strictly On-Device)**: Lokey uses this capability **exclusively for local on-device App Group container (`group.com.kianuni.lokey`) synchronization and hardware haptics—never for any network communication**. Specifically, it enables:
-  1. Instant local sync of keyboard preferences (9-key T9, Xiaohe/Ziranma/Microsoft Shuangpin, candidate font size, one-handed/split layouts, OpenCC Traditional output, fuzzy Pinyin, sound, and haptic intensity) between the host app and keyboard extension;
+  1. Instant local sync of keyboard preferences (9-key T9, Xiaohe/Ziranma/Microsoft/Sogou Shuangpin, candidate font size, one-handed/split layouts, OpenCC Traditional output, fuzzy Pinyin, sound, and haptic intensity) between the host app and keyboard extension;
   2. Reading and updating your local SQLite user lexicon, custom phrase shortcuts (including optional bidirectional sync with a user-selected local Rime `custom_phrase.txt` via iOS Files security-scoped bookmarks), plus 26-key blind-typing and swipe calibration statistics (swipe calibration stores under 6 KB of aggregated key offsets and syllable preferences—never raw stroke paths or typed text);
   3. Mounting external `.lokeypack` dictionaries or restoring `.lokeybackup` archives you explicitly import on your device;
   4. Rich key haptics via `CoreHaptics` and local acoustic key clicks.

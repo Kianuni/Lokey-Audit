@@ -1348,19 +1348,27 @@ a {
   width: 100%;
 }
 
+.scheme-tabs-6 {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: 100%;
+}
+
 .scheme-tabs-3 .seg-btn,
 .scheme-tabs-4 .seg-btn,
-.scheme-tabs-5 .seg-btn {
+.scheme-tabs-5 .seg-btn,
+.scheme-tabs-6 .seg-btn {
   padding: 5.5px 4px;
   text-align: center;
   font-size: 12px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .scheme-tabs-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .scheme-tabs-5 {
+  .scheme-tabs-5,
+  .scheme-tabs-6 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
