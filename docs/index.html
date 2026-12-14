@@ -53,6 +53,7 @@
         "alternateName": ["Lokey 输入法", "Lokey Keyboard"],
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "iOS 17.0+",
+        "softwareVersion": "1.0.5",
         "url": "https://lokeyink.com/",
         "downloadUrl": "https://apps.apple.com/app/lokey/id6837653938",
         "installUrl": "https://apps.apple.com/app/lokey/id6837653938",
@@ -128,7 +129,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./style.css?v=15" />
+  <link rel="stylesheet" href="./style.css?v=24" />
   <link rel="stylesheet" href="./guide.css?v=1" />
 </head>
 <body>
@@ -178,7 +179,7 @@
             <a class="btn btn-secondary" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener" data-i18n="ctaAudit">零联网安全审计</a>
             <a class="btn btn-secondary" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="ctaPack">55.4 万词白霜包</a>
           </div>
-          <p class="hero-meta-note" data-i18n="heroMeta">国区及全球 App Store 已正式上架 · 适配 iOS 17+ 与 iOS 26 · 全拼滑行 / 九宫格 / 三大双拼永久免费</p>
+          <p class="hero-meta-note" data-i18n="heroMeta">国区及全球 App Store 已正式上架 · 适配 iOS 17+ 与 iOS 26 · 全拼滑行 / 九宫格 / 四大双拼永久免费</p>
         </div>
 
         <aside class="LokeyInkstoneHeroCard" aria-label="Lokey Inkstone Overview Card">
@@ -188,7 +189,7 @@
               <div class="hero-title-row">
                 <strong>Lokey</strong>
                 <span class="hero-pill-pill" data-i18n="cardScheme">26 键 / 九宫格 / 双拼</span>
-                <span class="hero-pill-ver">Inkstone</span>
+                <span class="hero-pill-ver">v1.0.5</span>
               </div>
               <div class="hero-engine-sub" data-i18n="cardEngineSub">落墨 · Inkstone · 纯离线双向神经整句引擎</div>
             </div>
@@ -361,20 +362,26 @@
         </div>
 
         <div class="split-2">
-          <!-- Left: 1:1 LokeyTouchHeatmapCard -->
+          <!-- Left: 1:1 LokeyTouchHeatmapCard & LokeySwipeHeatmapCard Dual Switcher -->
           <div class="lokey-card">
             <div class="card-head">
               <span class="lokey-symbol" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
               </span>
               <div class="card-head-titles">
-                <h3 data-i18n="hmTitle">26 键盲打热区云图</h3>
-                <span class="card-head-sub" data-i18n="hmSub">示例预览 · 随日常打字贴合双拇指落点 · 微调范围 ±20%</span>
+                <h3 id="hmCardTitle" data-i18n="hmTitle">26 键盲打热区云图</h3>
+                <span id="hmCardSub" class="card-head-sub" data-i18n="hmSub">示例预览 · 随日常打字贴合双拇指落点 · 微调范围 ±20%</span>
               </div>
-              <span class="card-chip" data-i18n="hmChip">点按交互</span>
+              <div class="seg-track hm-mode-tabs" role="tablist" aria-label="Heatmap Mode">
+                <button class="seg-btn active" data-hm="tap" type="button" role="tab" aria-selected="true" data-i18n="hmModeTap">盲打</button>
+                <button class="seg-btn" data-hm="swipe" type="button" role="tab" aria-selected="false" data-i18n="hmModeSwipe">滑行</button>
+              </div>
             </div>
 
-            <div id="heatmapDeck" class="heatmap-deck" aria-label="Interactive 26-Key Touch Heatmap"></div>
+            <div class="heatmap-deck-wrap">
+              <div id="heatmapDeck" class="heatmap-deck" aria-label="Interactive 26-Key Touch & Swipe Heatmap"></div>
+              <svg id="heatmapVectorSvg" class="heatmap-vector-svg" aria-hidden="true"></svg>
+            </div>
 
             <div class="inset-box heatmap-telemetry">
               <span id="hmSelectedKeycap" class="keycap keycap-ivory" style="min-width: 28px; height: 28px; font-size: 13px;">N</span>
@@ -385,8 +392,8 @@
             </div>
 
             <div class="heatmap-legend">
-              <span class="legend-item"><span class="legend-dot"></span><span data-i18n="hmLegAnchor">实测键心锚点</span></span>
-              <span class="legend-item"><span class="legend-wash"></span><span data-i18n="hmLegWash">键帽墨晕浓淡代表落点频次</span></span>
+              <span class="legend-item"><span class="legend-dot"></span><span id="hmLegAnchor" data-i18n="hmLegAnchor">实测键心锚点</span></span>
+              <span class="legend-item"><span class="legend-wash"></span><span id="hmLegWash" data-i18n="hmLegWash">键帽墨晕浓淡代表落点频次</span></span>
               <span class="legend-right" data-i18n="hmLegCount">26/26 键</span>
             </div>
           </div>
@@ -416,11 +423,15 @@
                 <span id="labBadge" class="raw-tag">全拼 · 邻键盲打</span>
               </div>
 
+              <div id="labSwipePreview" class="lab-swipe-preview" hidden aria-hidden="true">
+                <svg id="labSwipeSvg" viewBox="0 0 360 44" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+
               <div id="labCandidates" class="cand-row">
-                <span class="cand-btn primary">1. 人多没事</span>
-                <span class="cand-btn">2. 人若没事</span>
-                <span class="cand-btn">3. 人没事</span>
-                <span class="cand-btn">4. ren fuo mei shi</span>
+                <button class="cand-btn primary" type="button">1. 人多没事</button>
+                <button class="cand-btn" type="button">2. 人若没事</button>
+                <button class="cand-btn" type="button">3. 人没事</button>
+                <button class="cand-btn" type="button">4. ren fuo mei shi</button>
               </div>
 
               <div class="inkstone-explain">
@@ -508,7 +519,7 @@
                   <span class="lokey-row-title" data-i18n="sw1Title">首排按键上滑输入数字（Q–P → 1–0）</span>
                   <span class="lokey-row-sub" data-i18n="sw1Sub">关闭时 Q–P 按下即刻上屏；开启后支持上滑直出数字，不误触常规拼写</span>
                 </div>
-                <span class="ios-switch" aria-hidden="true"></span>
+                <button id="flickDigitSwitch" class="ios-switch on" type="button" role="switch" aria-checked="true" aria-label="Toggle flick digits"></button>
               </div>
 
               <div class="lokey-row">
@@ -629,41 +640,41 @@
         <div class="screens-grid">
           <figure class="lokey-card screen-card">
             <div class="phone-frame">
-              <img src="./assets/studio-keyboard.png?v=7" alt="Lokey 体验台与 1:1 液态玻璃键盘" loading="lazy" />
+              <img src="./assets/studio-keyboard.png?v=105" alt="Lokey 1.0.5 体验台、一笔滑行与 1:1 液态玻璃键盘" width="440" height="956" loading="lazy" />
             </div>
             <figcaption>
-              <h4 data-i18n="scr1Title">1:1 原生液态玻璃键盘</h4>
-              <p data-i18n="scr1Desc">全透明根视图透出原生底座，精确对齐键距与空框高频起始候选条。</p>
+              <h4 data-i18n="scr1Title">1:1 液态玻璃与一笔滑行</h4>
+              <p data-i18n="scr1Desc">全透明根视图透出原生底座，支持 120Hz 水墨轨迹单指连滑常用词组。</p>
             </figcaption>
           </figure>
 
           <figure class="lokey-card screen-card">
             <div class="phone-frame">
-              <img src="./assets/heatmap-dark.png?v=7" alt="Lokey 纯黑深色外观与 26 键盲打热区云图" loading="lazy" />
+              <img src="./assets/heatmap-dark.png?v=105" alt="Lokey 纯黑深色外观与点按、滑行双热区云图" width="440" height="956" loading="lazy" />
             </div>
             <figcaption>
-              <h4 data-i18n="scr2Title">曜石深色与盲打热区云图</h4>
-              <p data-i18n="scr2Desc">OLED 纯黑外观下直观呈现 26 键拇指落点偏移与墨晕频次分布。</p>
+              <h4 data-i18n="scr2Title">曜石深色与双热区云图</h4>
+              <p data-i18n="scr2Desc">OLED 纯黑外观直观呈现 26 键拇指落点偏移与滑行转折热区分布。</p>
             </figcaption>
           </figure>
 
           <figure class="lokey-card screen-card">
             <div class="phone-frame">
-              <img src="./assets/feel-light.png?v=7" alt="Lokey 手感与输入方案设置" loading="lazy" />
+              <img src="./assets/schemes-dark.png?v=105" alt="Lokey 六大输入方案与无级震动调校" width="440" height="956" loading="lazy" />
             </div>
             <figcaption>
-              <h4 data-i18n="scr3Title">无级震动与方案调校</h4>
-              <p data-i18n="scr3Desc">0%–100% 连续 CoreHaptics 滑块，全拼、九宫格、双拼、单手模式与快捷标点即调即用。</p>
+              <h4 data-i18n="scr3Title">全方案切换与无级震动</h4>
+              <p data-i18n="scr3Desc">全拼、双行九宫格与四大双拼一键即切，搭配 0%–100% 连续单脉冲震动。</p>
             </figcaption>
           </figure>
 
           <figure class="lokey-card screen-card">
             <div class="phone-frame">
-              <img src="./assets/lexicon-light.png?v=7" alt="Lokey 零拷贝词库与扩展管理" loading="lazy" />
+              <img src="./assets/lexicon-dark.png?v=105" alt="Lokey 只读挂载 55.4 万词白霜扩展词库包" width="440" height="956" loading="lazy" />
             </div>
             <figcaption>
-              <h4 data-i18n="scr4Title">零拷贝词库与快捷短语</h4>
-              <p data-i18n="scr4Desc">只读 mmap 挂载外部 .lokeypack，支持自定义快捷短语与 Rime 词表双向互通。</p>
+              <h4 data-i18n="scr4Title">55.4 万词白霜包按需直读</h4>
+              <p data-i18n="scr4Desc">只读 mmap 挂载外部 .lokeypack，本机 SHA-256 校验且随时可切回内置词库。</p>
             </figcaption>
           </figure>
         </div>
@@ -804,21 +815,23 @@
           <!-- Terminal Verification Card -->
           <div class="terminal-card">
             <div class="terminal-bar">
-              <span>zsh — Kianuni/Lokey-Audit</span>
+              <span>zsh — Kianuni/Lokey-Audit (1.0.5 Build 197)</span>
               <button id="copyAuditBtn" class="copy-pill" type="button" data-i18n="copyBtn">复制审计命令</button>
             </div>
             <pre class="terminal-pre"><code><span class="cmd-comment" data-i18n="termComment1"># 1. 沙盒 Entitlements、Info.plist 与隐私清单零联网核验</span>
 git clone https://github.com/Kianuni/Lokey-Audit.git
 cd Lokey-Audit
 ./scripts/audit_zero_network.sh --manifests-only
-<span class="cmd-ok"># ✓ Host App &amp; Keyboard Extension manifests passed (0 network keys)</span>
+<span class="cmd-ok"># ✓ Host &amp; Keyboard manifests passed (0 network keys)</span>
 
 <span class="cmd-comment" data-i18n="termComment2"># 2. Mach-O 可执行文件 otool -L / nm -u / codesign 零网络符号审查</span>
 ./scripts/audit_zero_network.sh /path/to/Lokey.ipa
-otool -L Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard
-nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
-  grep -E 'socket|connect|URLSession|NWConnection|CFNetwork' || echo "0 network symbols"
-<span class="cmd-ok"># ✓ 0 URLSession / NWConnection / CFNetwork / socket symbols</span></code></pre>
+otool -L Payload/Lokey.app/PlugIns/\
+LokeyKeyboard.appex/LokeyKeyboard
+nm -u Payload/Lokey.app/PlugIns/\
+LokeyKeyboard.appex/LokeyKeyboard | \
+  grep -E 'socket|URLSession|NWConnection|CFNetwork'
+<span class="cmd-ok"># ✓ 0 URLSession / NWConnection / CFNetwork / socket</span></code></pre>
             <div class="terminal-foot">
               <span data-i18n="termFootNote">完整 Apple Privacy Manifest 声明</span>
               <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">PRIVACY.md ↗</a>
@@ -1249,6 +1262,6 @@ nm -u Payload/Lokey.app/PlugIns/LokeyKeyboard.appex/LokeyKeyboard | \
   </div>
 
   <div id="toast" class="toast" data-i18n="toastCopied">已复制到剪贴板</div>
-  <script src="./app.js?v=18"></script>
+  <script src="./app.js?v=24"></script>
 </body>
 </html>

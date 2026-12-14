@@ -24,12 +24,12 @@
 
 <div align="center">
   <br>
-  <img src="./docs/assets/studio-keyboard.png" width="185" alt="Lokey 体验台与 1:1 液态玻璃键盘"/>&nbsp;&nbsp;
-  <img src="./docs/assets/heatmap-dark.png" width="185" alt="Lokey 纯黑深色外观与 26 键盲打热区云图"/>&nbsp;&nbsp;
-  <img src="./docs/assets/feel-light.png" width="185" alt="Lokey 手感与输入方案设置"/>&nbsp;&nbsp;
-  <img src="./docs/assets/lexicon-light.png" width="185" alt="Lokey 词库数据与 .lokeypack 热挂载"/>
+  <img src="./docs/assets/studio-keyboard.png" width="185" alt="Lokey 1.0.5 体验台、一笔滑行与 1:1 液态玻璃键盘"/>&nbsp;&nbsp;
+  <img src="./docs/assets/heatmap-dark.png" width="185" alt="Lokey 纯黑深色外观与点按、滑行双热区云图"/>&nbsp;&nbsp;
+  <img src="./docs/assets/schemes-dark.png" width="185" alt="Lokey 六大输入方案与无级震动调校"/>&nbsp;&nbsp;
+  <img src="./docs/assets/lexicon-dark.png" width="185" alt="Lokey 只读挂载 55.4 万词白霜扩展词库包"/>
   <br>
-  <sub>▲ 1:1 原生液态玻璃键盘、曜石深色与 26 键盲打热区云图、无级震动调校及只读零拷贝词库管理</sub>
+  <sub>▲ 1:1 液态玻璃键盘与一笔滑行、曜石深色双热区云图、全方案无级震动调校及 55.4 万词白霜包按需直读</sub>
 </div>
 
 ---

@@ -33,6 +33,35 @@ const HEATMAP_SAMPLES = {
   m: [23, -0.09, -0.05]
 };
 
+const SWIPE_HEATMAP_SAMPLES = {
+  q: [9, 0.11, 0.09],
+  w: [15, 0.08, 0.10],
+  e: [31, 0.04, 0.06],
+  r: [14, -0.03, 0.05],
+  t: [19, -0.06, 0.04],
+  y: [18, 0.05, 0.04],
+  u: [28, -0.04, 0.07],
+  i: [41, -0.08, 0.05],
+  o: [24, -0.10, 0.04],
+  p: [7, -0.12, 0.03],
+  a: [29, 0.09, 0.01],
+  s: [21, 0.06, 0.02],
+  d: [18, 0.04, 0.01],
+  f: [14, 0.03, 0.02],
+  g: [31, -0.192, -0.146],
+  h: [25, -0.06, -0.02],
+  j: [19, -0.05, -0.01],
+  k: [15, -0.07, -0.01],
+  l: [20, -0.09, -0.02],
+  z: [16, 0.08, -0.05],
+  x: [18, 0.06, -0.04],
+  c: [14, 0.04, -0.03],
+  v: [8, 0.03, -0.03],
+  b: [13, 0.05, -0.04],
+  n: [36, -0.08, -0.04],
+  m: [19, -0.10, -0.05]
+};
+
 const LAB_CASES = {
   typo: {
     raw: "renfuomeishi",
@@ -164,7 +193,7 @@ const I18N = {
     ctaAppStore: "前往 App Store 下载 ↗",
     ctaAudit: "零联网安全审计",
     ctaPack: "55.4 万词白霜包",
-    heroMeta: "国区及全球 App Store 已正式上架 · 适配 iOS 17+ 与 iOS 26 · 全拼滑行 / 九宫格 / 三大双拼永久免费",
+    heroMeta: "国区及全球 App Store 已正式上架 · 适配 iOS 17+ 与 iOS 26 · 全拼滑行 / 九宫格 / 四大双拼永久免费",
     cardScheme: "26 键 / 九宫格 / 双拼",
     cardEngineSub: "落墨 · Inkstone · 纯离线双向神经整句引擎",
     cardStatusText: "无需「允许完全访问」· 默认 26 键点按与滑行离线可用",
@@ -206,9 +235,13 @@ const I18N = {
     labTitle: "端侧落墨引擎：点按与滑行都顺手，不借云端半步",
     labSub: "无论是双拇指盲打还是单手一笔连滑，都在本机毫秒级完成识别与纠错。点按左侧键帽查看个人落点贴合示意，或切换右侧真实输入场景。",
     hmTitle: "26 键盲打热区云图",
+    hmTitleSwipe: "26 键滑行热区云图",
     hmSub: "示例预览 · 随日常打字贴合双拇指落点 · 微调范围 ±20%",
-    hmChip: "点按交互",
+    hmSubSwipe: "示例预览 · 随日常滑行贴合转折落点 · 微调范围 ±22%",
+    hmModeTap: "盲打",
+    hmModeSwipe: "滑行",
     hmLegAnchor: "实测键心锚点",
+    hmLegAnchorSwipe: "转折偏移矢量",
     hmLegWash: "键帽墨晕浓淡代表落点频次",
     hmLegCount: "26/26 键",
     inkTitle: "落墨 · Inkstone 离线解码",
@@ -220,14 +253,14 @@ const I18N = {
     scrKicker: "应用界面",
     scrTitle: "冷瓷与曜石：安静、克制的原生工具感",
     scrSub: "无开屏、无红点、无皮肤商城。浅色如冷瓷温润，深色随 OLED 纯黑沉静；从实时试打台、盲打热区云图到词库热挂载，每一页只留真正有用的控制项。",
-    scr1Title: "1:1 原生液态玻璃键盘",
-    scr1Desc: "全透明根视图透出原生底座，精确对齐键距与空框高频起始候选条。",
-    scr2Title: "曜石深色与盲打热区云图",
-    scr2Desc: "OLED 纯黑外观下直观呈现 26 键拇指落点偏移与墨晕频次分布。",
-    scr3Title: "无级震动与方案调校",
-    scr3Desc: "0%–100% 连续 CoreHaptics 滑块，全拼、九宫格、双拼、单手模式与快捷标点即调即用。",
-    scr4Title: "零拷贝词库与快捷短语",
-    scr4Desc: "只读 mmap 挂载外部 .lokeypack，支持自定义快捷短语与 Rime 词表双向互通。",
+    scr1Title: "1:1 液态玻璃与一笔滑行",
+    scr1Desc: "全透明根视图透出原生底座，支持 120Hz 水墨轨迹单指连滑常用词组。",
+    scr2Title: "曜石深色与双热区云图",
+    scr2Desc: "OLED 纯黑外观直观呈现 26 键拇指落点偏移与滑行转折热区分布。",
+    scr3Title: "全方案切换与无级震动",
+    scr3Desc: "全拼、双行九宫格与四大双拼一键即切，搭配 0%–100% 连续单脉冲震动。",
+    scr4Title: "55.4 万词白霜包按需直读",
+    scr4Desc: "只读 mmap 挂载外部 .lokeypack，本机 SHA-256 校验且随时可切回内置词库。",
     auditKicker: "独立零联网验证",
     auditTitle: "不靠隐私条款背书，靠二进制里没有联网代码",
     auditSub: "输入法接触你最私密的每一次敲击。我们在 Lokey-Audit 公开正式版沙盒权限清单、隐私声明与自动化审计脚本，任何人都可用系统工具直接核验 Mach-O 二进制零网络符号。",
@@ -459,9 +492,13 @@ const I18N = {
     labTitle: "On-Device Inkstone Engine: Effortless Tap & Swipe Without the Cloud",
     labSub: "Whether fast two-thumb blind typing or one-handed continuous swiping, every stroke resolves locally in milliseconds. Tap any key on the heatmap or switch live input scenarios.",
     hmTitle: "26-Key Blind-Type Heatmap",
+    hmTitleSwipe: "26-Key Swipe-Turn Heatmap",
     hmSub: "Sample Preview · Adapts to two-thumb landings (±20%)",
-    hmChip: "Interactive",
+    hmSubSwipe: "Sample Preview · Adapts to swipe cornering offsets (±22%)",
+    hmModeTap: "Tap",
+    hmModeSwipe: "Swipe",
     hmLegAnchor: "Calibrated key centroid",
+    hmLegAnchorSwipe: "Inflection shift vector",
     hmLegWash: "Ink intensity shows tap frequency",
     hmLegCount: "26/26 Keys",
     inkTitle: "Inkstone Offline Decoder",
@@ -473,14 +510,14 @@ const I18N = {
     scrKicker: "App Interface",
     scrTitle: "Porcelain & Obsidian: Quiet, Focused Native Craft",
     scrSub: "No splash ads, red badges, or theme stores. Calm porcelain in daylight, pure OLED black at night—every screen surfaces only purposeful controls.",
-    scr1Title: "1:1 Native Liquid Glass Keyboard",
-    scr1Desc: "Transparent root view exposes stock glass geometry, key spacing, and idle starter strip.",
-    scr2Title: "Obsidian Dark & 26-Key Heatmap",
-    scr2Desc: "Pure OLED dark appearance visualizing per-key thumb centroid shifts and tap density.",
-    scr3Title: "Continuous Haptics & Schemes",
-    scr3Desc: "0%–100% CoreHaptics slider with instant 26-key, 9-key T9, Shuangpin, one-handed & punctuation controls.",
-    scr4Title: "Zero-Copy Lexicon & Shortcuts",
-    scr4Desc: "Read-only mmap .lokeypack mounting paired with custom phrase shortcuts & two-way Rime sync.",
+    scr1Title: "1:1 Liquid Glass & Phrase Swipe",
+    scr1Desc: "Transparent root view exposes stock glass geometry with 120Hz sumi-ink swipe trails.",
+    scr2Title: "Obsidian Dark & Dual Heatmaps",
+    scr2Desc: "Pure OLED dark appearance visualizing both 26-key tap centroids and swipe inflection drift.",
+    scr3Title: "6 Input Schemes & Stepless Haptics",
+    scr3Desc: "Instant 26-key, 9-key T9 & 4 Shuangpin switching paired with a 0%–100% CoreHaptics slider.",
+    scr4Title: "Zero-Copy 554k Frost Pack",
+    scr4Desc: "Read-only mmap .lokeypack mounting with local SHA-256 verification and instant built-in fallback.",
     auditKicker: "Verifiable Zero-Network",
     auditTitle: "Backed by Mach-O Binary Proof, Not Just a Privacy Policy",
     auditSub: "A keyboard sees every private thought you type. Lokey-Audit publishes official sandbox entitlements, Apple Privacy Manifests, and automated Mach-O verification scripts so anyone can verify zero networking symbols directly.",
@@ -662,9 +699,11 @@ const I18N = {
 
 let currentLang = "zh";
 let currentCase = "typo";
+let currentHmMode = "tap";
 let currentScheme = "quanpin";
 let currentOpencc = "sc";
 let selectedKey = "n";
+let activeLabCandIdx = 0;
 let userThemeOverride = null; // null follows system
 
 function isEffectiveDark() {
@@ -689,27 +728,80 @@ function renderThemeUI() {
     hmCap.classList.toggle("keycap-ivory", !dark);
   }
   renderHeatmap();
+  renderLab();
   renderSchemeLab();
+}
+
+function renderHeatmapHeader() {
+  const dict = I18N[currentLang];
+  const isSwipe = currentHmMode === "swipe";
+  const titleEl = document.getElementById("hmCardTitle");
+  const subEl = document.getElementById("hmCardSub");
+  const anchorEl = document.getElementById("hmLegAnchor");
+  if (titleEl) titleEl.textContent = isSwipe ? dict.hmTitleSwipe : dict.hmTitle;
+  if (subEl) subEl.textContent = isSwipe ? dict.hmSubSwipe : dict.hmSub;
+  if (anchorEl) anchorEl.textContent = isSwipe ? dict.hmLegAnchorSwipe : dict.hmLegAnchor;
+}
+
+function renderHeatmapVectors() {
+  const svg = document.getElementById("heatmapVectorSvg");
+  const deck = document.getElementById("heatmapDeck");
+  if (!svg || !deck) return;
+  svg.innerHTML = "";
+  if (currentHmMode !== "swipe") return;
+
+  const rect = deck.getBoundingClientRect();
+  if (rect.width < 20 || rect.height < 20) return;
+  svg.setAttribute("viewBox", `0 0 ${rect.width.toFixed(1)} ${rect.height.toFixed(1)}`);
+
+  const dark = isEffectiveDark();
+  const strokeColor = dark ? "rgba(255, 255, 255, 0.34)" : "rgba(0, 0, 0, 0.26)";
+
+  Object.keys(SWIPE_HEATMAP_SAMPLES).forEach((ch) => {
+    const btn = deck.querySelector(`.heat-key[data-key="${ch}"]`);
+    if (!btn) return;
+    const r = btn.getBoundingClientRect();
+    const cx = r.left - rect.left + r.width / 2;
+    const cy = r.top - rect.top + (r.height - 1.5) / 2;
+    const [, dx, dy] = SWIPE_HEATMAP_SAMPLES[ch];
+    const offX = dx * 40 * 1.9;
+    const offY = dy * 40 * 1.9;
+    if (Math.hypot(offX, offY) < 2.0) return;
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", cx.toFixed(1));
+    line.setAttribute("y1", cy.toFixed(1));
+    line.setAttribute("x2", (cx + offX).toFixed(1));
+    line.setAttribute("y2", (cy + offY).toFixed(1));
+    line.setAttribute("stroke", strokeColor);
+    line.setAttribute("stroke-width", "1.1");
+    line.setAttribute("stroke-linecap", "round");
+    svg.appendChild(line);
+  });
 }
 
 function renderHeatmap() {
   const deck = document.getElementById("heatmapDeck");
   if (!deck) return;
   const dark = isEffectiveDark();
+  const isSwipe = currentHmMode === "swipe";
+  const table = isSwipe ? SWIPE_HEATMAP_SAMPLES : HEATMAP_SAMPLES;
+  const denom = isSwipe ? 28 : 48;
   deck.innerHTML = "";
 
   HEATMAP_ROWS.forEach((row) => {
     const rowEl = document.createElement("div");
     rowEl.className = "heatmap-row";
     row.forEach((ch) => {
-      const [samples, dx, dy] = HEATMAP_SAMPLES[ch];
-      const intensity = Math.min(1, samples / 48);
+      const [samples, dx, dy] = table[ch];
+      const intensity = Math.min(1, samples / denom);
       const offX = (dx * 40 * 1.9).toFixed(1);
       const offY = (dy * 40 * 1.9).toFixed(1);
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "heat-key" + (selectedKey === ch ? " selected" : "");
+      btn.setAttribute("data-key", ch);
       btn.setAttribute("aria-label", `Key ${ch.toUpperCase()}`);
 
       const washColor = dark
@@ -727,28 +819,162 @@ function renderHeatmap() {
       btn.addEventListener("click", () => {
         selectedKey = ch;
         renderHeatmap();
-        renderHeatmapTelemetry();
       });
       rowEl.appendChild(btn);
     });
     deck.appendChild(rowEl);
   });
+
+  renderHeatmapHeader();
   renderHeatmapTelemetry();
+  requestAnimationFrame(renderHeatmapVectors);
 }
 
 function renderHeatmapTelemetry() {
-  const [samples, dx, dy] = HEATMAP_SAMPLES[selectedKey];
+  const isSwipe = currentHmMode === "swipe";
+  const table = isSwipe ? SWIPE_HEATMAP_SAMPLES : HEATMAP_SAMPLES;
+  const [samples, dx, dy] = table[selectedKey] || table.n;
   const dxStr = (dx >= 0 ? "+" : "") + (dx * 100).toFixed(1) + "%";
   const dyStr = (dy >= 0 ? "+" : "") + (dy * 100).toFixed(1) + "%";
 
   document.getElementById("hmSelectedKeycap").textContent = selectedKey.toUpperCase();
   if (currentLang === "zh") {
-    document.getElementById("hmTelemetryTitle").textContent = `示意 ${samples} 次 · 键心微调 (${dxStr}, ${dyStr})`;
-    document.getElementById("hmTelemetrySub").textContent = "已贴合双拇指按压习惯 · 仅存本机";
+    document.getElementById("hmTelemetryTitle").textContent = isSwipe
+      ? `示意 ${samples} 次转折 · 键心微调 (${dxStr}, ${dyStr})`
+      : `示意 ${samples} 次 · 键心微调 (${dxStr}, ${dyStr})`;
+    document.getElementById("hmTelemetrySub").textContent = isSwipe
+      ? "已贴合邻键与前后鼻音习惯 · 不留原始轨迹"
+      : "已贴合双拇指按压习惯 · 仅存本机";
   } else {
-    document.getElementById("hmTelemetryTitle").textContent = `Preview ${samples} taps · Center Shift (${dxStr}, ${dyStr})`;
-    document.getElementById("hmTelemetrySub").textContent = "Adapted to two-thumb typing habits · Stored on-device";
+    document.getElementById("hmTelemetryTitle").textContent = isSwipe
+      ? `Preview ${samples} turns · Center Shift (${dxStr}, ${dyStr})`
+      : `Preview ${samples} taps · Center Shift (${dxStr}, ${dyStr})`;
+    document.getElementById("hmTelemetrySub").textContent = isSwipe
+      ? "Adapted to cornering turns & nasal habits · Zero stroke logs"
+      : "Adapted to two-thumb typing habits · Stored on-device";
   }
+}
+
+function renderLabSwipeRibbon() {
+  const wrap = document.getElementById("labSwipePreview");
+  const svg = document.getElementById("labSwipeSvg");
+  if (!wrap || !svg) return;
+  if (currentCase !== "habit") {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  svg.innerHTML = "";
+
+  const dark = isEffectiveDark();
+  const baseRgb = dark ? "255, 255, 255" : "24, 26, 34";
+  const nodes = [
+    { label: "J", x: 32, y: 24 },
+    { label: "I", x: 84, y: 12 },
+    { label: "N", x: 136, y: 31 },
+    { label: "T", x: 184, y: 13 },
+    { label: "I", x: 232, y: 12 },
+    { label: "A", x: 280, y: 27 },
+    { label: "N", x: 328, y: 30 }
+  ];
+
+  // Smooth Catmull-Rom to Cubic Bezier through nodes
+  let d = `M ${nodes[0].x} ${nodes[0].y}`;
+  const tension = 0.28;
+  for (let i = 0; i < nodes.length - 1; i++) {
+    const p0 = nodes[Math.max(0, i - 1)];
+    const p1 = nodes[i];
+    const p2 = nodes[i + 1];
+    const p3 = nodes[Math.min(nodes.length - 1, i + 2)];
+    const cp1x = p1.x + (p2.x - p0.x) * tension;
+    const cp1y = p1.y + (p2.y - p0.y) * tension;
+    const cp2x = p2.x - (p3.x - p1.x) * tension;
+    const cp2y = p2.y - (p3.y - p1.y) * tension;
+    d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x} ${p2.y}`;
+  }
+
+  const probe = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  probe.setAttribute("d", d);
+  svg.appendChild(probe);
+  const totalLen = probe.getTotalLength();
+  svg.removeChild(probe);
+
+  const steps = 54;
+  const samples = [];
+  for (let i = 0; i <= steps; i++) {
+    samples.push(probe.getPointAtLength((totalLen * i) / steps));
+  }
+
+  const leftPts = [];
+  const rightPts = [];
+  for (let i = 0; i <= steps; i++) {
+    const frac = i / steps;
+    const radius = 1.0 + 2.8 * frac;
+    const prev = samples[Math.max(0, i - 1)];
+    const next = samples[Math.min(steps, i + 1)];
+    let tx = next.x - prev.x;
+    let ty = next.y - prev.y;
+    const mag = Math.hypot(tx, ty) || 1;
+    tx /= mag;
+    ty /= mag;
+    const nx = -ty;
+    const ny = tx;
+    leftPts.push({ x: samples[i].x + nx * radius, y: samples[i].y + ny * radius });
+    rightPts.push({ x: samples[i].x - nx * radius, y: samples[i].y - ny * radius });
+  }
+
+  let poly = `M ${leftPts[0].x.toFixed(1)} ${leftPts[0].y.toFixed(1)}`;
+  for (let i = 1; i <= steps; i++) {
+    poly += ` L ${leftPts[i].x.toFixed(1)} ${leftPts[i].y.toFixed(1)}`;
+  }
+  poly += ` A 3.8 3.8 0 0 1 ${rightPts[steps].x.toFixed(1)} ${rightPts[steps].y.toFixed(1)}`;
+  for (let i = steps - 1; i >= 0; i--) {
+    poly += ` L ${rightPts[i].x.toFixed(1)} ${rightPts[i].y.toFixed(1)}`;
+  }
+  poly += ` A 1.0 1.0 0 0 1 ${leftPts[0].x.toFixed(1)} ${leftPts[0].y.toFixed(1)} Z`;
+
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+  const grad = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+  grad.setAttribute("id", "labInkRibbonGrad");
+  grad.setAttribute("gradientUnits", "userSpaceOnUse");
+  grad.setAttribute("x1", "32");
+  grad.setAttribute("y1", "22");
+  grad.setAttribute("x2", "328");
+  grad.setAttribute("y2", "22");
+  const s0 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+  s0.setAttribute("offset", "0%");
+  s0.setAttribute("stop-color", `rgba(${baseRgb}, 0.16)`);
+  const s1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+  s1.setAttribute("offset", "100%");
+  s1.setAttribute("stop-color", `rgba(${baseRgb}, 0.48)`);
+  grad.appendChild(s0);
+  grad.appendChild(s1);
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+
+  const ribbon = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  ribbon.setAttribute("d", poly);
+  ribbon.setAttribute("fill", "url(#labInkRibbonGrad)");
+  svg.appendChild(ribbon);
+
+  nodes.forEach((nd, idx) => {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("cx", String(nd.x));
+    dot.setAttribute("cy", String(nd.y));
+    dot.setAttribute("r", idx === nodes.length - 1 ? "3.2" : "2.2");
+    dot.setAttribute("fill", `rgba(${baseRgb}, ${idx === nodes.length - 1 ? "0.82" : "0.45"})`);
+    svg.appendChild(dot);
+
+    const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    txt.setAttribute("x", String(nd.x));
+    txt.setAttribute("y", nd.y < 20 ? String(nd.y + 15) : String(nd.y - 8));
+    txt.setAttribute("text-anchor", "middle");
+    txt.setAttribute("font-size", "9.5");
+    txt.setAttribute("font-weight", "600");
+    txt.setAttribute("fill", `rgba(${baseRgb}, 0.62)`);
+    txt.textContent = nd.label;
+    svg.appendChild(txt);
+  });
 }
 
 function renderLab() {
@@ -758,12 +984,19 @@ function renderLab() {
   document.getElementById("labExplainTitle").textContent = item.title[currentLang];
   document.getElementById("labExplainBody").textContent = item.body[currentLang];
 
+  renderLabSwipeRibbon();
+
   const bar = document.getElementById("labCandidates");
   bar.innerHTML = "";
   item.cands.forEach((cand, idx) => {
-    const el = document.createElement("span");
-    el.className = idx === 0 ? "cand-btn primary" : "cand-btn";
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = idx === activeLabCandIdx ? "cand-btn primary" : "cand-btn";
     el.textContent = `${idx + 1}. ${cand}`;
+    el.addEventListener("click", () => {
+      activeLabCandIdx = idx;
+      renderLab();
+    });
     bar.appendChild(el);
   });
 }
@@ -826,6 +1059,7 @@ function applyLang(lang) {
       el.textContent = dict[key];
     }
   });
+  renderHeatmapHeader();
   renderHeatmapTelemetry();
   renderLab();
   renderSchemeLab();
@@ -898,11 +1132,44 @@ document.addEventListener("DOMContentLoaded", () => {
     renderThemeUI();
   });
 
+  document.querySelectorAll("[data-hm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-hm]").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      currentHmMode = btn.getAttribute("data-hm");
+      selectedKey = currentHmMode === "swipe" ? "g" : "n";
+      renderHeatmap();
+    });
+  });
+
+  if (window.ResizeObserver) {
+    const deck = document.getElementById("heatmapDeck");
+    if (deck) {
+      new ResizeObserver(() => renderHeatmapVectors()).observe(deck);
+    }
+  } else {
+    window.addEventListener("resize", renderHeatmapVectors);
+  }
+
+  const flickSwitch = document.getElementById("flickDigitSwitch");
+  if (flickSwitch) {
+    flickSwitch.addEventListener("click", () => {
+      const next = !flickSwitch.classList.contains("on");
+      flickSwitch.classList.toggle("on", next);
+      flickSwitch.setAttribute("aria-checked", String(next));
+    });
+  }
+
   document.querySelectorAll(".inkstone-tabs .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".inkstone-tabs .seg-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentCase = btn.getAttribute("data-case");
+      activeLabCandIdx = 0;
       renderLab();
     });
   });

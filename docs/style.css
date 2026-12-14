@@ -123,6 +123,7 @@ body {
   background: var(--page-bg);
   color: var(--primary-ink);
   font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -210,8 +211,26 @@ a {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1);
   white-space: nowrap;
+}
+
+.seg-btn:focus,
+.heat-key:focus,
+.cand-btn:focus,
+.ios-switch:focus {
+  outline: none;
+}
+
+.seg-btn:focus-visible,
+.heat-key:focus-visible,
+.cand-btn:focus-visible,
+.ios-switch:focus-visible {
+  outline: 1.5px solid var(--primary-ink);
+  outline-offset: 1px;
 }
 
 .seg-btn.active {
@@ -544,6 +563,10 @@ a {
   align-items: stretch;
 }
 
+.split-2 > * {
+  min-width: 0;
+}
+
 /* Card Header */
 .card-head {
   display: flex;
@@ -754,7 +777,22 @@ a {
   flex-shrink: 0;
 }
 
-/* LokeyTouchHeatmapCard */
+/* LokeyTouchHeatmapCard & LokeySwipeHeatmapCard */
+.hm-mode-tabs {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.hm-mode-tabs .seg-btn {
+  padding: 3.5px 9px;
+  font-size: 11.5px;
+}
+
+.heatmap-deck-wrap {
+  position: relative;
+  margin-bottom: 11px;
+}
+
 .heatmap-deck {
   background: var(--heatmap-deck);
   border: 0.75px solid var(--heatmap-deck-border);
@@ -763,7 +801,15 @@ a {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 11px;
+}
+
+.heatmap-vector-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .heatmap-row {
@@ -983,6 +1029,9 @@ a {
 }
 
 .cand-btn {
+  appearance: none;
+  border: none;
+  font-family: var(--sans);
   padding: 6px 11px;
   border-radius: 9px;
   font-size: 14px;
@@ -990,6 +1039,15 @@ a {
   background: var(--heatmap-key-face);
   color: var(--heatmap-key-ink);
   box-shadow: 0 1.5px 0 var(--heatmap-key-bevel);
+  cursor: pointer;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 100ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cand-btn:active {
+  transform: translateY(1px);
 }
 
 .cand-btn.primary {
@@ -997,6 +1055,23 @@ a {
   color: var(--control-accent-fg);
   font-weight: 600;
   box-shadow: none;
+}
+
+.lab-swipe-preview {
+  background: var(--card-bg);
+  border: 0.65px solid var(--card-border);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+.lab-swipe-preview[hidden] {
+  display: none;
+}
+
+.lab-swipe-preview svg {
+  display: block;
+  width: 100%;
+  height: 40px;
 }
 
 .inkstone-explain {
@@ -1227,6 +1302,8 @@ a {
   font-size: 12px;
   line-height: 1.62;
   flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .cmd-comment {
@@ -1452,6 +1529,8 @@ a {
 }
 
 .ios-switch {
+  appearance: none;
+  padding: 0;
   position: relative;
   width: 38px;
   height: 22px;
@@ -1459,6 +1538,10 @@ a {
   background: var(--inset-surface);
   border: 0.65px solid var(--card-border);
   flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ios-switch::after {
@@ -1471,6 +1554,9 @@ a {
   border-radius: 50%;
   background: var(--segmented-thumb);
   box-shadow: var(--thumb-shadow);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ios-switch.on {
@@ -1479,8 +1565,7 @@ a {
 }
 
 .ios-switch.on::after {
-  left: auto;
-  right: 2px;
+  transform: translateX(16px);
   background: var(--control-accent-fg);
 }
 
@@ -1950,5 +2035,18 @@ a {
   .inkstone-tabs {
     grid-template-columns: 1fr 1fr;
     border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
