@@ -27,6 +27,9 @@
   - Official lifetime price starting `2027-01-01`: `$6.99` USD (China Mainland approx. `¥48`). Existing Pro buyers receive all future updates free forever.
 
 ## Guides & Documentation
+- [Lokey vs Rime-Based iOS Keyboards: From Physical Keys to Touchscreen Architecture](https://lokeyink.com/guide/lokey-vs-rime/)
+- [Why Lokey Says No: Architectural Boundaries Behind Zero Voice, Zero Clipboard & Minimal Switches](https://lokeyink.com/guide/why-lokey-says-no/)
+- [Mounting 554K Words & 4.65M Grammar Transitions Under iOS 30 MiB Limit: mmap Packs & Browser Pack Studio](https://lokeyink.com/guide/pack-studio-and-offline-lexicon/)
 - [How to Verify an iOS Keyboard Is Truly Offline (Mach-O Audit Guide)](https://lokeyink.com/guide/zero-network-audit/)
 - [iOS 554K Rime-Frost Lexicon & Rime Migration Guide](https://lokeyink.com/guide/frost-lexicon/)
 - [iOS Shuangpin (Xiaohe/Ziranma/Microsoft/Sogou), 9-Key T9 & Swipe Guide](https://lokeyink.com/guide/shuangpin-and-t9/)

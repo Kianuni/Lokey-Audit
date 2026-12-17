@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokey 的设计取舍：为什么我们不做语音输入、剪贴板历史和满屏开关？ — Lokey</title>
+  <meta name="description" content="为什么 Lokey 明确不做键盘内 AI 语音、不做剪贴板历史、不读通讯录、也不在键盘顶部塞工具栏与换肤？从二进制可审计性、iOS 内存红线与系统音频通道，讲清每一个克制决定背后的原因。" />
+  <meta name="keywords" content="Lokey设计理念,iOS输入法为什么不做剪贴板,iOS输入法零UIPasteboard,iOS键盘语音输入原理,WKWebView零联网边界,iOS输入法按键音通道" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/why-lokey-says-no/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/why-lokey-says-no/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="Lokey 的设计取舍：为什么我们不做语音输入、剪贴板历史和满屏开关？" />
+  <meta property="og:description" content="不做，比多加一个开关难得多。公开 Lokey 守住零网络框架、零 UIPasteboard 与原生轻量手感的五道产品硬边界。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "开发者手记", "item": "https://lokeyink.com/#guides" },
+          { "@type": "ListItem", "position": 3, "name": "Lokey 的设计取舍", "item": "https://lokeyink.com/guide/why-lokey-says-no/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Lokey 的设计取舍：为什么我们不做语音输入、剪贴板历史和满屏开关？",
+        "datePublished": "2026-12-03",
+        "dateModified": "2026-12-17",
+        "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
+        "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
+        "mainEntityOfPage": "https://lokeyink.com/guide/why-lokey-says-no/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "为什么 Lokey 不在键盘里集成免跳转 AI 语音输入？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iOS 键盘扩展无法直接安全打开原生麦克风，常见的免跳转方案要么引入带完整网络栈的 WKWebView，要么依赖主 App 后台音频保活或接入网络 API Key，这都会直接打破 Lokey 二进制 0 网络框架、0 WebKit 的物理零联网底线。日常需要语音时，直接点键盘右下角系统自带的端侧听写麦克风即可免跳转使用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 Lokey 不提供可选的剪贴板历史开关？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "核心在于二进制可审计性。目前 LokeyKeyboard.appex 中零 UIPasteboard 符号引用，任何人都可以用 nm 工具验证它不具备读取剪贴板的能力；一旦加入开关，就必须把 UIPasteboard 编译进键盘进程，无法再做符号级自证，同时在 iOS 上也会高频弹出系统允许粘贴提示打断打字，并带来密码与助记词持久化风险。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 Lokey 的按键音比某些第三方输入法更克制、不受媒体音量滑条控制？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lokey 刻意采用与 iOS 原生键盘完全一致的系统按键音通道，由系统设置中的「提醒和系统声音」滑条与静音开关控制，而不像部分输入法那样走媒体播放器通道播放自定义音频。这样既不会在后台听歌时抢占音频焦点，也不会无视静音开关发出尴尬按键声。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=15" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="../lokey-vs-rime/">与 Rime 区别</a>
+        <a class="guide-pill" href="../zero-network-audit/">零联网审计</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>开发者手记</span>
+      <span>/</span>
+      <span>Lokey 的设计取舍</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>产品哲学 · 克制与硬边界</div>
+      <h1>Lokey 的设计取舍：为什么我们不做语音输入、剪贴板历史和满屏开关？</h1>
+      <p class="guide-lead">
+        自 Lokey 上线以来，我们收到了大量真诚的功能建议。其中不少听起来非常实用，但我们依然选择了说“不”，甚至会主动砍掉一些做重了的设计。这并非敷衍，而是因为一款纯离线 iOS 输入法一旦在权限、架构与界面上开始妥协，就会迅速失去最初那份干净、轻快与绝对可信的纯粹。
+      </p>
+      <div class="guide-meta">
+        <span>整理更新：2026-12-17</span>
+        <span>适用版本：Lokey 1.0.5+</span>
+      </div>
+
+      <h2>一、为什么不做键盘内 AI 语音输入？</h2>
+      <p>
+        先说结论：<strong>Lokey 不打算做键盘内语音输入。</strong>这背后有两道绕不过去的硬边界：
+      </p>
+      <ul>
+        <li><strong>零联网与零 WebKit 的架构红线</strong>：iOS 键盘扩展无法直接安全调用原生麦克风。业界常见的“免跳转语音”变通方案，要么在键盘里塞一个隐藏的 <code>WKWebView</code> 借 WebKit 拿麦克风，要么依赖主 App 长期后台音频保活。只要把带有完整网络栈的 WebKit 或用于自定义 API Key 的 <code>URLSession</code> 引入键盘进程，Lokey 二进制 <strong>0 网络框架、0 WebKit、0 Socket</strong> 的物理零联网底线就会瞬间破功——产品将从“物理连不上网，你无需信任我”退化成“请你信任我，我只拿网络调你的语音接口”。</li>
+        <li><strong>体验与内存账本的现实</strong>：这类绕沙盒变通随时可能被系统小版本封堵；若强行往键盘扩展里塞端侧语音模型，体积和内存又会直接击穿系统配额。日常如果确实需要语音转文字，直接点击键盘右下角 <strong>iOS 系统自带的麦克风听写</strong>即可——本身免跳转、支持端侧离线，而 Lokey 专心把每一次打字做到极致。</li>
+      </ul>
+
+      <h2>二、为什么不提供「可选的剪贴板历史开关」？</h2>
+      <p>
+        很多人会问：“你加一个默认关闭的剪贴板开关不就行了，不用的人不开嘛？”但从工程安全角度看，<strong>“加一个默认关闭的开关”和“代码里彻底没有这段能力”是两回事</strong>。
+      </p>
+      <p>
+        目前键盘扩展 <code>LokeyKeyboard.appex</code> 的 Mach-O 二进制里是<strong>零 <code>UIPasteboard</code> 符号引用</strong>的，任何人都可以通过公开审计脚本直接验证它从物理上不具备读取剪贴板的能力。一旦为了做开关而引入 <code>UIPasteboard</code>，就再也无法完成符号级自证。与此同时，iOS 读取系统剪贴板会高频弹出“允许粘贴”系统确认框，极其打断打字节奏，把用户复制过的密码、验证码或助记词持久化在沙盒里更是不必要的安全隐患。
+      </p>
+
+      <h2>三、为什么不申请通讯录权限来自动导入人名？</h2>
+      <p>
+        同样是为了守住<strong>「零敏感系统权限」</strong>的隐私底线——Lokey 不申请网络、麦克风、位置或通讯录中的任何一项权限。
+      </p>
+      <p>
+        在实际打字中，常用人名只要手选一次，Lokey 本机个人词库就会直接记住并在下次优先上屏；如果你的常用人名或行业专有名词特别多，完全可以整理成纯文本词表，在「Lokey → 词库数据 → 个人词库」中纯离线导入，或者直接通过自定义快捷短语（兼容系统「文本替换」）一键触发。
+      </p>
+
+      <h2>四、为什么不在键盘上加工具栏、换肤和密密麻麻的开关？</h2>
+      <p>
+        最初自己动手写 Lokey，既是因为不想再靠抓包拉黑防输入法联网，也是因为既不喜欢在候选栏里塞满按钮与营销入口，也不想把它做成电脑时代那样满屏复杂开关、装完先折腾半小时配置的工具。
+      </p>
+      <p>
+        我们给自己立下了一条很简单的准则：<strong>能在引擎背后默认处理好的事，绝不在键盘和候选栏多放一个按钮，也不往设置里多加一个开关。</strong> iOS 给第三方键盘留出的内存非常苛刻，每多塞一个低频花哨功能，日常唤起键盘和长句连打就多一分卡顿或被系统强杀的风险。把有限的工程精力全部投入到 26 键全拼、一笔滑行、九宫格、四大双拼的准度与不同宿主 App 的稳定性上，对绝大多数人来说价值大得多。
+      </p>
+
+      <h2>五、为什么按键音坚持走系统原生通道，而不是更响的媒体通道？</h2>
+      <p>
+        有用户反馈，为什么把手机媒体音量调大后，Lokey 的按键音没有跟着变响？这其实是刻意为之的底层策略：
+      </p>
+      <ul>
+        <li>Lokey 和 iOS 自带键盘一样，走的是<strong>系统原生按键音通道</strong>，只受「设置 → 声音与触感 → 提醒和系统声音」滑条与静音开关控制（且需开启键盘「允许完全访问」）；</li>
+        <li>部分第三方输入法之所以按键音非常响且跟随侧边媒体音量键变化，是因为它们走的是「媒体播放器通道」播放自定义录音文件——这在后台听歌、看视频时容易抢占音频焦点或引发卡顿，甚至在静音状态下突然发出尴尬响声；</li>
+        <li>如果你觉得按键音偏轻，只需关闭静音模式，并在系统声音设置里适当调高「提醒和系统声音」滑条即可。</li>
+      </ul>
+
+      <div class="guide-callout">
+        <strong>克制，是为了让你忘记输入法的存在</strong>
+        <p>
+          好的输入法不应该天天刷存在感。专业词库交给按需直读的外部 <code>.lokeypack</code> 词库包和浏览器本地合包工坊，键盘本体则始终保持轻盈、顺手与物理零联网。
+        </p>
+      </div>
+
+      <div class="guide-cta">
+        <div>
+          <h3>把打字交还给顺手与安心</h3>
+          <p>零广告、零订阅、零敏感权限，核心输入方案永久免费。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store 下载 Lokey</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="../zero-network-audit/">自查二进制零符号</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../lokey-vs-rime/">
+        <strong>Lokey 与 Rime 系输入法的本质区别</strong>
+        <span>为什么手机触控屏需要一套从零重构的离线引擎。</span>
+      </a>
+      <a class="guide-related-card" href="../pack-studio-and-offline-lexicon/">
+        <strong>30MB 红线下挂 55 万词与 465 万条语法</strong>
+        <span>揭秘只读 mmap 挂载、浏览器合包工坊与防污染记词。</span>
+      </a>
+      <a class="guide-related-card" href="../zero-network-audit/">
+        <strong>如何验证 iOS 输入法真的不联网？</strong>
+        <span>用 otool、nm 与 codesign 亲自核验 0 网络与 0 剪贴板符号。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

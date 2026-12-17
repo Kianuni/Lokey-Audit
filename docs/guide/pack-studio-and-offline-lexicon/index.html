@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>在 30MB 内存红线下挂 55 万词与 465 万条语法：Lokey 外挂词库与合包工坊原理解析 — Lokey</title>
+  <meta name="description" content="深度解析 iOS 键盘扩展严苛内存红线下，Lokey 如何通过静态只读 mmap 单文件挂下 55.4 万白霜词库与 465 万条万象离线语法，以及浏览器本地词库合包工坊（studio.lokeyink.com）如何零上传合并搜狗 .scel / 百度 .bdict / Rime 词表。" />
+  <meta name="keywords" content="iOS键盘内存限制,只读mmap词库,搜狗scel导入iPhone,百度bdict转换,Rime词库合并,Lokey词库合包工坊,Pack Studio,离线语法输入法,无敏感词输入法" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/pack-studio-and-offline-lexicon/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/pack-studio-and-offline-lexicon/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="在 30MB 内存红线下挂 55 万词与 465 万条语法：Lokey 外挂词库与合包工坊原理解析" />
+  <meta property="og:description" content="只读零拷贝单文件挂载、浏览器本地 0.2 秒合包 .scel/.bdict/Rime、快捷指令 SHA-256 离线更新闭环与防污染个人记词机制全解析。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "开发者手记", "item": "https://lokeyink.com/#guides" },
+          { "@type": "ListItem", "position": 3, "name": "外挂词库与合包工坊原理解析", "item": "https://lokeyink.com/guide/pack-studio-and-offline-lexicon/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "在 30MB 内存红线下挂 55 万词与 465 万条语法：Lokey 外挂词库与浏览器本地合包工坊原理解析",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-17",
+        "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
+        "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
+        "mainEntityOfPage": "https://lokeyink.com/guide/pack-studio-and-offline-lexicon/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "80 多 MB 的外挂词库包挂载到 iPhone 键盘里，不会爆内存闪退吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。Lokey 将扩展词条与离线上下文搭配整理为静态只读单文件（.lokeypack），键盘扩展通过操作系统级只读内存映射（mmap）按需直读，不会把整个词库拷入运行内存；实测挂载 55.4 万词白霜扩展包后，键盘峰值运行内存依然稳压在 30 MiB 以内。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "想把自己的搜狗 .scel 或百度 .bdict 专业词库导进 Lokey，需要懂代码吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。访问 100% 浏览器本地运行的 Lokey 词库合包工坊（studio.lokeyink.com），直接拖入搜狗 .scel、百度 .bdict、QQ .qcel、Rime .dict.yaml 或纯文本词表即可在浏览器本地内存合成单文件 .lokeypack，全程无服务器上传。如果是几百到几千条个人常用词，也可以直接在 Lokey 主 App「词库数据 → 个人词库」中一键导入。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Lokey 里有没有敏感词过滤？为什么偶尔有冷门词没有直接成整词？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lokey 代码与词库中没有任何敏感词或规避词过滤机制。默认内置词库为了控制安装包体积仅收录日常高频词，未收录的冷门词或专有名词首次分字手选一次后，本机个人词库就会直接记住并排到第 1 位，这也是检验输入法是否存在词条拦截的最直接方式。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=15" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="https://studio.lokeyink.com/" target="_blank" rel="noopener">词库合包工坊</a>
+        <a class="guide-pill" href="../frost-lexicon/">白霜安装教程</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>开发者手记</span>
+      <span>/</span>
+      <span>外挂词库与合包工坊原理解析</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>工程原理 · 大词库与零拷贝</div>
+      <h1>在 30MB 内存红线下挂 55 万词与 465 万条语法：Lokey 外挂词库与浏览器合包工坊原理解析</h1>
+      <p class="guide-lead">
+        在纯离线 iOS 输入法里做大词库，最大的硬骨头不是硬盘空间，而是系统给第三方键盘扩展划定的极低内存配额——一旦运行内存冲高，就会卡顿甚至被系统直接强杀。这篇手记拆解 Lokey 如何在 30 MiB 峰值红线内挂载 80 多 MB 的外挂语法词库包，并让普通用户零代码、零上传合成自己的专属词库。
+      </p>
+      <div class="guide-meta">
+        <span>整理更新：2026-12-17</span>
+        <span>适用版本：Lokey 1.0.5+ · 白霜语法词包 v0.9.9</span>
+      </div>
+
+      <h2>一、静态单文件只读直读：为什么 83 MB 词库包不占运行内存？</h2>
+      <p>
+        如果在键盘启动时把几十万条文本词表和几百万条语法搭配读入数组或哈希表，进程脏内存瞬间就会冲破系统红线。Lokey 的 <code>.lokeypack</code> 采用了<strong>离线预编译的静态二进制单文件结构</strong>：
+      </p>
+      <ul>
+        <li><strong>单文件集成词库与语境搭配</strong>：官方约 83.8 MB 的 <code>rime-frost.lokeypack</code> 里，除 55.4 万条中文词条与丰富的成语简拼外，还集成了 <strong>465 万+ 条万象离线上下文搭配</strong>，长句同音词上屏更稳；</li>
+        <li><strong>操作系统级只读按需直读（<code>mmap</code>）</strong>：键盘扩展只按需读取映射页，不将整份大词库拷入运行内存，系统需要内存时可随时无痛回收冷页。实测挂满白霜扩展包连续打字，峰值运行内存依然稳压在 <strong>30 MiB 以内</strong>；</li>
+        <li><strong>贴合手机日常表达</strong>：相比偏重书面百科的桌面词表，移动端扩展包针对手机全拼、双拼与九宫格的日常高频表达做了精简与优化，减少生僻词重码干扰——例如能根据语境自然区分「制定计划 / 指定地点」「耗费精力 / 人生经历」「及时反映 / 保护视力」，并支持常见成语前两字联想后两字（如「画蛇 → 添足」「雪中 → 送炭」）。</li>
+      </ul>
+
+      <h2>二、浏览器本地「词库合包工坊」：拖入搜狗 / 百度 / Rime，零上传合包</h2>
+      <p>
+        Lokey 的开源仓本来就提供了零依赖 Python 离线编译器，支持用 <code>--extra-dict</code> 合入专业词表；但对多数手机用户而言，装环境、敲命令行门槛还是太高。因此我们上线了 100% 运行在浏览器本地的 <a href="https://studio.lokeyink.com/" target="_blank" rel="noopener">Lokey 词库合包工坊（studio.lokeyink.com）</a>：
+      </p>
+      <ul>
+        <li><strong>免装环境、手机电脑都能用</strong>：直接拖入搜狗 <code>.scel</code>、百度 <code>.bdict</code>、QQ <code>.qcel</code>、Rime <code>.dict.yaml</code> 或纯文本词表即可；</li>
+        <li><strong>全程零服务器上传</strong>：所有词表解析与打包整理均在浏览器本机内存中完成，不经过任何服务器中转，瞬间生成可直接导入的 <code>.lokeypack</code> 单文件；</li>
+        <li><strong>塞再多行业词也不涨内存</strong>：无论并入几万条医学、法律、金融还是游戏专业词表，最终都落在同一个只读映射单文件里，键盘运行内存几乎不变。</li>
+      </ul>
+
+      <div class="guide-callout">
+        <strong>小贴士：几百条个人词 vs. 几万条行业词，应该选哪种导入方式？</strong>
+        <p>
+          • <strong>几百到几千条个人常用词 / 人名 / 专有名词</strong>：无需编译合包，直接在「Lokey → 词库数据 → 个人词库」导入即可，App 会自动去重并平衡词频，不打乱日常候选排序。<br />
+          • <strong>数万条规模的细胞词库 / 专业大词表</strong>：推荐使用 <a href="https://studio.lokeyink.com/" target="_blank" rel="noopener">词库合包工坊</a> 编进 <code>.lokeypack</code> 挂载，走只读直读，零内存负担。
+        </p>
+      </div>
+
+      <h2>三、物理零联网下，外挂词库怎么优雅更新？</h2>
+      <p>
+        既然 Lokey 连主 App 都是物理零联网的，我们绝不会在 App 里悄悄加一个“检查词库更新”的网络模块。为了兼顾省心与绝对零联网，我们把下载与校验完全交给了苹果系统工具：
+      </p>
+      <p>
+        安装官方 iOS 快捷指令 <a href="https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57" target="_blank" rel="noopener">「更新Lokey词库」</a> 后，点一下即可经由国内加速镜像（<code>packs.lokeyink.com</code>）自动拉取最新白霜语法词包，在手机本机做完 <strong>SHA-256 完整性校验</strong>后再唤起 Lokey 完成挂载——快捷指令每一步明文透明可查，键盘与主 App 本体继续 100% 纯离线。
+      </p>
+
+      <h2>四、防膨胀个人记词与「零敏感词过滤」自证</h2>
+      <p>
+        离线输入法好不好用，另一半功夫在「本机自学习记词」：既要学得快，又不能把偶然手滑点错的错别字一直锁死在第一位。
+      </p>
+      <ul>
+        <li><strong>学得快，也能随时反悔</strong>：日常手选的新词与专有名词会自动记住并逐步靠前；如果不小心手滑点错，立刻退格删掉或重新改选原词，引擎会自动撤销刚才的错误记忆，不用担心词库越用越乱。</li>
+        <li><strong>保持个人库精简</strong>：常用高频词本身已稳居首位时不会冗余膨胀本机存储；若希望把某个特定词固定绑到专属简码，直接添加进「自定义快捷短语」即可稳定直出。</li>
+        <li><strong>如何亲自验证 Lokey 没有任何敏感词过滤？</strong>：真正做规避词过滤的输入法，连用户自己分字拼出来的词都会拦截或拒绝记忆；在 Lokey 里，未收录进基础词库的冷门词/专有名词只需分字手选拼一次，下一次输入就会自然靠前记住——代码与词库边界公开透明，零审查、零拦截。</li>
+      </ul>
+
+      <div class="guide-cta">
+        <div>
+          <h3>现在就能在浏览器里合成你的专属离线词库</h3>
+          <p>免安装环境、零数据上传，与 55.4 万词白霜语法包无缝融合。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://studio.lokeyink.com/" target="_blank" rel="noopener">打开词库合包工坊</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="../frost-lexicon/">查看快捷指令安装教程</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../frost-lexicon/">
+        <strong>55.4 万词白霜词库与 Rime 迁移指南</strong>
+        <span>手把手用快捷指令挂载大词库，并与鼠须管双向同步。</span>
+      </a>
+      <a class="guide-related-card" href="../lokey-vs-rime/">
+        <strong>Lokey 与 Rime 系输入法的本质区别</strong>
+        <span>从物理按键到触控屏的五大架构分水岭。</span>
+      </a>
+      <a class="guide-related-card" href="../why-lokey-says-no/">
+        <strong>Lokey 的设计取舍：为什么不做语音与剪贴板？</strong>
+        <span>理解零网络、零剪贴板与克制减法背后的边界。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

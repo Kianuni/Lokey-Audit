@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokey 与 iOS 上 Rime 系输入法的本质区别：从物理按键到触控屏的架构分水岭 — Lokey</title>
+  <meta name="description" content="Lokey 与 iOS 上各类 Rime 系输入法的区别不在皮肤，而在底层设计范式：从触屏空间建模、1:1 原生液态玻璃几何、只读零拷贝 mmap 内存架构、物理级零联网到 Rime 词库与鼠须管双向迁移的深度解析。" />
+  <meta name="keywords" content="Lokey和Rime的区别,iOS Rime输入法,鼠须管同步iPhone,iOS原生手感输入法,纯离线中文输入法,iOS键盘完全访问原理,iOS 26键盘底部边界" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="apple-itunes-app" content="app-id=6837653938" />
+  <link rel="canonical" href="https://lokeyink.com/guide/lokey-vs-rime/" />
+  <link rel="icon" href="https://lokeyink.com/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://lokeyink.com/assets/favicon-192.png" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lokey" />
+  <meta property="og:url" content="https://lokeyink.com/guide/lokey-vs-rime/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="Lokey 与 iOS 上 Rime 系输入法的本质区别：从物理按键到触控屏的架构分水岭" />
+  <meta property="og:description" content="Rime 面向桌面物理键盘与极客定制；Lokey 从第一行代码起为 iPhone 玻璃触控屏、iOS 沙盒内存红线与物理级零联网重构。" />
+  <meta property="og:image" content="https://lokeyink.com/assets/og-card.png?v=3" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Lokey 首页", "item": "https://lokeyink.com/" },
+          { "@type": "ListItem", "position": 2, "name": "开发者手记", "item": "https://lokeyink.com/#guides" },
+          { "@type": "ListItem", "position": 3, "name": "Lokey 与 Rime 系输入法的本质区别", "item": "https://lokeyink.com/guide/lokey-vs-rime/" }
+        ]
+      },
+      {
+        "@type": "Article",
+        "headline": "Lokey 与 iOS 上 Rime 系输入法的本质区别：从物理按键到触控屏的架构分水岭",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-17",
+        "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
+        "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
+        "mainEntityOfPage": "https://lokeyink.com/guide/lokey-vs-rime/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Lokey 和 iOS 上基于 Rime 引擎的输入法最核心的区别是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "两者最大的分水岭在于底层范式：Rime 是为桌面实体键盘和高度可定制码表打造的优秀开源引擎；Lokey 则是专为 iPhone 玻璃触控屏和 iOS 沙盒限制重构的纯离线拼音引擎，重点解决双拇指触控坐标纠偏、端侧一笔滑行、1:1 原生液态玻璃手感、低于 30 MiB 极限内存的只读 mmap 词库挂载以及开箱即用零配置。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如果我电脑上一直在用 Rime / 鼠须管，手机换成 Lokey 能迁移词库吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以无缝迁移。Lokey 原生支持三种纯离线衔接方式：在 App 内直接导入 Rime .dict.yaml / .userdb.txt 个人词表；通过系统「文件」App 安全书签与 Mac 鼠须管 custom_phrase.txt 双向三路同步快捷短语；数万条超大专业词表可通过浏览器本地词库合包工坊（studio.lokeyink.com）直接合成 .lokeypack 按需挂载。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 Lokey 物理零联网，修改设置或挂外置词库时仍要开启「允许完全访问」？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 iOS 沙盒隔离机制下，主 App 与键盘扩展属于两个独立进程。Lokey 拒绝在键盘顶部堆砌设置工具栏，而是将全部配置与词库管理收归主 App；系统规定键盘扩展跨进程读取主 App 配置、外置词库及调用线性马达震动音效，都必须经过「允许完全访问」授权。即使开启，Lokey 的二进制中也不含任何网络框架与 Socket 符号，物理上无法联网。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="../../style.css?v=15" />
+  <link rel="stylesheet" href="../../guide.css?v=1" />
+</head>
+<body>
+  <div class="guide-shell">
+    <header class="guide-topbar">
+      <a class="guide-brand" href="../../">
+        <img src="../../assets/icon.png" alt="Lokey 图标" />
+        <span>Lokey</span>
+      </a>
+      <nav class="guide-nav" aria-label="主导航">
+        <a class="guide-pill" href="../../">官网体验台</a>
+        <a class="guide-pill" href="../zero-network-audit/">零联网审计</a>
+        <a class="guide-pill" href="../frost-lexicon/">白霜词库</a>
+        <a class="guide-pill guide-pill-primary" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+      </nav>
+    </header>
+
+    <nav class="guide-breadcrumb" aria-label="面包屑">
+      <a href="../../">Lokey 首页</a>
+      <span>/</span>
+      <span>开发者手记</span>
+      <span>/</span>
+      <span>Lokey 与 Rime 系输入法的本质区别</span>
+    </nav>
+
+    <article class="guide-article">
+      <div class="guide-kicker"><span class="guide-dot"></span>架构手记 · 触屏范式与开源生态</div>
+      <h1>Lokey 与 iOS 上 Rime 系输入法的本质区别：从物理按键到触控屏的架构分水岭</h1>
+      <p class="guide-lead">
+        经常被问到：既然 iOS 上已经有基于开源 Rime 引擎的离线输入法，为什么还要重新写一个 Lokey？事实上，我自己 Mac 上用的也是鼠须管（Squirrel），Rime 是桌面端极其优秀的开源输入引擎；但 Lokey 从第一行代码起，就只为 iPhone 玻璃触控屏与 iOS 沙盒环境重新构建。两者的分水岭并非表层皮肤，而是底层设计范式的不同。
+      </p>
+      <div class="guide-meta">
+        <span>整理更新：2026-12-17</span>
+        <span>适用版本：Lokey 1.0.5+</span>
+      </div>
+
+      <h2>一、一张表看懂五大底层范式差异</h2>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>底层维度</th>
+              <th>传统桌面 Rime 系移植思路</th>
+              <th>Lokey（原生触屏重构思路）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>交互假设</strong></td>
+              <td>面向实体键盘，默认每次击键都是确定字符</td>
+              <td>面向玻璃触控屏设计，针对双拇指盲打偏键与漏敲自动纠偏，并原生内建端侧中文滑行</td>
+            </tr>
+            <tr>
+              <td><strong>视觉与触感</strong></td>
+              <td>依赖外部主题皮肤与高度自定义布局</td>
+              <td>逐像素 1:1 对齐 iOS 液态玻璃键盘几何、恒定候选栏高度与 0%–100% 单脉冲线性震动</td>
+            </tr>
+            <tr>
+              <td><strong>内存与词库架构</strong></td>
+              <td>高度灵活的方案部署，大词表容易逼近 iOS 键盘内存上限</td>
+              <td>内置 50 万+ 词库与外挂 55.4 万词语法包均采用只读零拷贝 <code>mmap</code>，极限峰值稳压 &lt; 30 MiB</td>
+            </tr>
+            <tr>
+              <td><strong>隐私边界</strong></td>
+              <td>核心离线，但部分客户端会附带联网同步、扩展脚本或剪贴板工具</td>
+              <td>全工程 0 网络框架、0 Socket、0 剪贴板读取，权限清单与二进制校验脚本公开可核验</td>
+            </tr>
+            <tr>
+              <td><strong>上手与维护</strong></td>
+              <td>可玩性极高，适合形码、Lua 脚本与深度配置玩家</td>
+              <td>开箱即用零配置，全拼/九宫格/四大双拼/简繁内建，同时支持纯离线导入 Rime 词表与鼠须管同步</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>二、交互范式：物理按键假设 vs. 触屏空间建模</h2>
+      <p>
+        桌面输入引擎诞生于机械键盘时代，天然建立在一个前提之上：<strong>用户按下 <code>g</code>，意图几乎就是 <code>g</code></strong>。但在 6 英寸的玻璃触控屏上，这个前提每天都在失效——双拇指盲打高速连敲时，高频伴随指腹落点偏邻键、漏击字母与左右手先后换位。
+      </p>
+      <p>
+        Lokey 从底层为玻璃触控屏重新设计：结合日常触控落点习惯与端侧上下文语义，在盲打偏键或漏敲时自动纠偏，同时保持常规短词稳定不误改。开启个人热区自适应（Pro）后，键盘还会在本机持续贴合你的双拇指按压与滑行习惯。在此之上，原生内建的端侧滑行体验让 0ms 点按响应与连贯词句滑行自然并存，不再把“滑行”当成外挂插件。
+      </p>
+
+      <h2>三、视觉与触感：皮肤模拟 vs. 1:1 系统原生对齐</h2>
+      <p>
+        很多原生键盘老用户换第三方输入法坚持不到三天，并不是词库不够大，而是键位宽了 1 毫米、候选栏高度飘忽、或者深浅色切换慢半拍，导致肌肉记忆彻底打乱。
+      </p>
+      <p>
+        Lokey 不做换肤市场，而是按不同 iPhone 与折叠屏尺寸逐像素对齐 iOS 原生液态玻璃几何，保持候选栏高度恒定、外观随宿主深浅色实时同步，并直接接入低延迟单脉冲触觉引擎提供 0%–100% 无级震动调节——切过来第一秒就能顺手盲打。
+      </p>
+
+      <div class="guide-callout">
+        <strong>顺带科普一个细节：iOS 26 第三方键盘底部的「约 2 毫米」系统硬边界</strong>
+        <p>
+          细心的用户会发现，几乎所有 iOS 第三方键盘最底排都比系统原生键盘高出约 2 毫米。这是 iOS 26 给第三方键盘划定的独立容器硬边界：苹果自家键盘可以向下探入底部地球仪/听写栏上方的留白区，而第三方键盘一旦越过这条分界线，系统根本不会把触摸事件传递进来。持续使用 Lokey 后，本机盲打热区校准会自动贴合你的真实落指高度，把这段物理边界的体感差异降到最低。
+        </p>
+      </div>
+
+      <h2>四、内存架构与「允许完全访问」的真实边界</h2>
+      <p>
+        iOS 给第三方键盘扩展（<code>.appex</code>）划定了极其苛刻的运行内存配额，一旦峰值冲高，系统会直接静默杀掉键盘进程，表现为打字中途闪退或切回系统默认英文键盘。
+      </p>
+      <p>
+        因此 Lokey 从数据结构层面避免将几十万词表反序列化到运行内存中：内置 50 万+ 开放许可纯净词库，以及可选的 55.4 万词白霜 + 万象语法扩展包，全部采用<strong>只读零拷贝 <code>mmap</code> 按需直读</strong>，即便挂满大词库，键盘进程极限峰值内存依然稳压在 <strong>30 MiB 以内</strong>。
+      </p>
+      <p>
+        另一个高频疑问是：<strong>既然 Lokey 物理零联网，为什么改设置、挂外置词库和开震动还要开启「允许完全访问」？</strong>
+      </p>
+      <ul>
+        <li>在关闭「允许完全访问」时，Lokey 的 26 键全拼、内置大词库、盲打纠错与一笔滑行依然可以完整离线运行；</li>
+        <li>之所以调整配置、同步个人词库或启用震动音效需要该授权，是因为 Lokey 为了让键盘区保持与苹果原生同样纯粹，拒绝在键盘顶部塞设置工具栏，而是把全部设置收归主 App。在 iOS 沙盒机制下，键盘扩展跨进程读取主 App 的共享容器数据以及调用线性马达音效，都必须经过系统「完全访问」授权；</li>
+        <li>正因为 Lokey 宿主与键盘二进制中彻底移除了网络框架与 Socket 符号，开启完全访问仅打通本机 App Group 共享容器，物理上依然断绝一切联网可能。</li>
+      </ul>
+
+      <h2>五、不是替代 Rime，而是让 Rime 老用户在 iPhone 上无缝衔接</h2>
+      <p>
+        如果你在手机上重度依赖五笔、郑码、小鹤音形直接辅码或 Lua 自定义脚本，Rime 开源生态依然是不可替代的选择；而如果你在电脑上用着鼠须管，到了 iPhone 上只想省去维护 YAML 与部署方案的精力、拥有 1:1 原生手感与零联网安心，Lokey 专门保留了与 Rime 生态的纯离线互通通道：
+      </p>
+      <ol>
+        <li><strong>常规个人词表</strong>：直接在「Lokey → 词库数据 → 个人词库」离线导入 <code>.dict.yaml</code>、<code>.userdb.txt</code> 或纯文本词表（自动去重并平衡词频，全拼/九宫格/四大双拼通用）；</li>
+        <li><strong>鼠须管快捷短语</strong>：在「自定义快捷短语」里绑定系统「文件」App 中的 <code>custom_phrase.txt</code> 本地安全书签，零联网完成三路双向合并；</li>
+        <li><strong>数万条超大专业词表</strong>：直接打开浏览器本地运行的 <a href="https://studio.lokeyink.com/" target="_blank" rel="noopener">Lokey 词库合包工坊（studio.lokeyink.com）</a>，免配置环境合成单文件 <code>.lokeypack</code> 按需直读挂载。</li>
+      </ol>
+      <p>
+        简言之，Rime 系追求的是桌面极客方案在移动端的延续；Lokey 追求的，是成为 iOS 上最接近原生质感、输入体验超越原生，且在物理层面绝对可信的纯离线中文输入法。
+      </p>
+
+      <div class="guide-cta">
+        <div>
+          <h3>体验专为 iPhone 触屏重构的纯离线手感</h3>
+          <p>26 键全拼与一笔滑行、九宫格、小鹤/自然码/微软/搜狗双拼核心永久免费，国区与全球 App Store 直接搜索 Lokey 下载。</p>
+        </div>
+        <div class="guide-cta-actions">
+          <a class="guide-cta-btn" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">前往 App Store 下载</a>
+          <a class="guide-cta-btn guide-cta-btn-ghost" href="../zero-network-audit/">查看零联网审计指南</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="guide-related" aria-label="更多专题指南">
+      <a class="guide-related-card" href="../why-lokey-says-no/">
+        <strong>Lokey 的设计取舍：为什么不做语音与剪贴板？</strong>
+        <span>拆解零 WebKit、零 UIPasteboard 与克制减法背后的硬边界。</span>
+      </a>
+      <a class="guide-related-card" href="../pack-studio-and-offline-lexicon/">
+        <strong>30MB 红线下挂 55 万词与 465 万条语法原理解析</strong>
+        <span>看懂只读 mmap、浏览器本地合包工坊与快捷指令 SHA-256 闭环。</span>
+      </a>
+      <a class="guide-related-card" href="../ios-keyboard-comparison/">
+        <strong>2026 iOS 中文输入法路线选型指南</strong>
+        <span>系统自带、云端联网、Rime 配置系与纯离线原生路线全面对比。</span>
+      </a>
+    </section>
+
+    <footer class="guide-footer">
+      <div>
+        <a href="../../">Lokey 官网</a> ·
+        <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
+        <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·
+        <a href="https://github.com/Kianuni/Lokey-Audit/blob/main/PRIVACY.md" target="_blank" rel="noopener">隐私政策</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
