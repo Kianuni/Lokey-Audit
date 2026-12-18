@@ -37,7 +37,7 @@
         "@type": "Article",
         "headline": "Lokey 的设计取舍：为什么我们不做语音输入、剪贴板历史和满屏开关？",
         "datePublished": "2026-12-03",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-18",
         "author": { "@type": "Organization", "name": "Kianuni", "url": "https://lokeyink.com/" },
         "publisher": { "@type": "Organization", "name": "Lokey", "url": "https://lokeyink.com/" },
         "mainEntityOfPage": "https://lokeyink.com/guide/why-lokey-says-no/"
@@ -108,7 +108,7 @@
         自 Lokey 上线以来，我们收到了大量真诚的功能建议。其中不少听起来非常实用，但我们依然选择了说“不”，甚至会主动砍掉一些做重了的设计。这并非敷衍，而是因为一款纯离线 iOS 输入法一旦在权限、架构与界面上开始妥协，就会迅速失去最初那份干净、轻快与绝对可信的纯粹。
       </p>
       <div class="guide-meta">
-        <span>整理更新：2026-12-17</span>
+        <span>整理更新：2026-12-18</span>
         <span>适用版本：Lokey 1.0.5+</span>
       </div>
 
@@ -118,7 +118,7 @@
       </p>
       <ul>
         <li><strong>零联网与零 WebKit 的架构红线</strong>：iOS 键盘扩展无法直接安全调用原生麦克风。业界常见的“免跳转语音”变通方案，要么在键盘里塞一个隐藏的 <code>WKWebView</code> 借 WebKit 拿麦克风，要么依赖主 App 长期后台音频保活。只要把带有完整网络栈的 WebKit 或用于自定义 API Key 的 <code>URLSession</code> 引入键盘进程，Lokey 二进制 <strong>0 网络框架、0 WebKit、0 Socket</strong> 的物理零联网底线就会瞬间破功——产品将从“物理连不上网，你无需信任我”退化成“请你信任我，我只拿网络调你的语音接口”。</li>
-        <li><strong>体验与内存账本的现实</strong>：这类绕沙盒变通随时可能被系统小版本封堵；若强行往键盘扩展里塞端侧语音模型，体积和内存又会直接击穿系统配额。日常如果确实需要语音转文字，直接点击键盘右下角 <strong>iOS 系统自带的麦克风听写</strong>即可——本身免跳转、支持端侧离线，而 Lokey 专心把每一次打字做到极致。</li>
+        <li><strong>体验与内存账本的现实</strong>：这类绕沙盒变通随时可能被系统小版本封堵；若强行往键盘扩展里塞端侧语音模型，体积和内存又会直接击穿系统配额。日常如果确实需要短句语音转文字，直接点击键盘右下角 <strong>iOS 系统自带的麦克风听写</strong>即可——本身免跳转、支持端侧离线；如果你需要能自动消解口头禅与中途改口的纯端侧离线长段口述与免跳转速记，则可搭配同出 Kianuni 纯端侧隐私理念的独立 iPhone 应用 <a href="https://lovoxapp.com/" target="_blank" rel="noopener"><strong>Lovox</strong></a> 使用，两款应用各自独立沙盒、互不索取多余权限，让 Lokey 专心把每一次打字做到极致。</li>
       </ul>
 
       <h2>二、为什么不提供「可选的剪贴板历史开关」？</h2>
@@ -192,6 +192,7 @@
     <footer class="guide-footer">
       <div>
         <a href="../../">Lokey 官网</a> ·
+        <a href="https://lovoxapp.com/" target="_blank" rel="noopener">Lovox 纯端侧语音</a> ·
         <a href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a> ·
         <a href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a> ·
         <a href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener">lokey-frost-pack</a> ·

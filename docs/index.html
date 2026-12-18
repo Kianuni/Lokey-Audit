@@ -129,7 +129,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="./style.css?v=24" />
+  <link rel="stylesheet" href="./style.css?v=25" />
   <link rel="stylesheet" href="./guide.css?v=1" />
 </head>
 <body>
@@ -153,6 +153,7 @@
         </div>
 
         <a class="nav-pill" href="https://apps.apple.com/app/lokey/id6837653938" target="_blank" rel="noopener">App Store</a>
+        <a class="nav-pill" href="https://lovoxapp.com/" target="_blank" rel="noopener" data-i18n="navLovox">Lovox 语音 ↗</a>
         <a class="nav-pill" href="https://github.com/Kianuni/Lokey-Audit" target="_blank" rel="noopener">Lokey-Audit</a>
         <a class="nav-pill" href="https://github.com/Kianuni/lokey-frost-pack" target="_blank" rel="noopener" data-i18n="navPack">白霜包</a>
         <a class="nav-pill" href="https://github.com/Kianuni" target="_blank" rel="noopener">Kianuni</a>
@@ -1250,6 +1251,28 @@ LokeyKeyboard.appex/LokeyKeyboard | \
           </div>
         </div>
       </section>
+
+      <!-- Card #8: Companion App Cross-Link (Lovox) -->
+      <section id="companion" class="section">
+        <div class="section-header">
+          <div class="section-kicker" data-i18n="lovoxKicker">Kianuni 纯端侧姊妹应用</div>
+          <h2 data-i18n="lovoxTitle">打字用 Lokey，开口用 Lovox</h2>
+          <p class="section-sub" data-i18n="lovoxSub">
+            为了守住 Lokey 二进制物理零联网与零麦克风权限的纯粹边界，我们将纯端侧离线语音输入与智能文字整理做成了独立 iPhone 应用 Lovox。搭载专为口述重新训练的 686 MB 0.6B 端侧小模型（复杂口述准确率 96.8%，实测越级超越通用大模型），绑定操作按钮或轻敲背面即可在任意应用内免跳转速记，全程零云端上传。
+          </p>
+        </div>
+
+        <div class="lokey-card" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;">
+          <div style="max-width: 64ch;">
+            <strong style="display: block; font-size: 1.05rem; margin-bottom: 4px;" data-i18n="lovoxCardTitle">Lovox · iPhone 纯端侧离线语音输入与智能文字整理</strong>
+            <span style="color: var(--muted); font-size: 0.92rem;" data-i18n="lovoxCardDesc">686 MB 专精端侧模型 · 操作按钮与轻敲背面联动灵动岛免跳转速记 · 听歌自动暂停续播 · 专属词汇与纠错记忆</span>
+          </div>
+          <div class="cta-row" style="margin: 0;">
+            <a class="btn btn-primary" href="https://lovoxapp.com/" target="_blank" rel="noopener" data-i18n="lovoxCtaWeb">访问 Lovox 官网 ↗</a>
+            <a class="btn btn-secondary" href="https://apps.apple.com/app/id6846698382" target="_blank" rel="noopener" data-i18n="lovoxCtaStore">App Store 免费下载 ↗</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -1263,6 +1286,7 @@ LokeyKeyboard.appex/LokeyKeyboard | \
       </div>
       <div class="footer-links">
         <span data-i18n="footerEco">Kianuni 苹果生态工具矩阵：</span>
+        <a href="https://lovoxapp.com/" target="_blank" rel="noopener"><strong>Lovox</strong></a>
         <a href="https://github.com/Kianuni/Erosion-CN" target="_blank" rel="noopener">Erosion-CN</a>
         <a href="https://github.com/Kianuni/Camlo" target="_blank" rel="noopener">Camlo</a>
         <a href="https://github.com/Kianuni/AppleFlow" target="_blank" rel="noopener">AppleFlow</a>
@@ -1274,6 +1298,6 @@ LokeyKeyboard.appex/LokeyKeyboard | \
   </div>
 
   <div id="toast" class="toast" data-i18n="toastCopied">已复制到剪贴板</div>
-  <script src="./app.js?v=24"></script>
+  <script src="./app.js?v=25"></script>
 </body>
 </html>

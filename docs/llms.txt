@@ -11,6 +11,7 @@
 - **Browser Pack Studio (No-CLI Local Web Worker Lexicon Merger)**: https://studio.lokeyink.com/
 - **Fast Edge Mirror (APAC R2)**: https://packs.lokeyink.com/
 - **Official iOS Shortcut ("更新Lokey词库")**: https://www.icloud.com/shortcuts/c68654181363442c8388d4c869d6da57 (automatically fetches the latest grammar-enhanced `rime-frost.lokeypack` with on-device SHA-256 verification)
+- **Companion Standalone iPhone On-Device Voice Dictation App (`Lovox`)**: https://lovoxapp.com/ (App Store: https://apps.apple.com/app/id6846698382 — strictly independent sandbox from Lokey so Lokey remains 100% zero-network and zero-microphone)
 - **Privacy Guarantee**: Neither `Lokey.app/Lokey` (`3,890,640 B`, `nm -u = 1,667`) nor `LokeyKeyboard.appex/LokeyKeyboard` (`4,443,408 B`, `nm -u = 1,104`) links `Network`, `CFNetwork`, `WebKit`, or `SafariServices`. Both contain `0` imported networking or socket symbols (`URLSession`, `NWConnection`, `socket`, `connect`, `getaddrinfo`). `LokeyKeyboard.appex` also has `0` StoreKit linkage. Entitlements contain only the local App Group (`group.com.kianuni.lokey`). `PrivacyInfo.xcprivacy` declares `NSPrivacyTracking = false` and `NSPrivacyCollectedDataTypes = []`.
 
 ## Supported Input Schemes & Features (v1.0.5+)
