@@ -155,6 +155,7 @@ python3 scripts/build_lokeypack.py --extra-dict my_domain.dict.yaml -o dist/my-c
   <sub>
     <strong>Kianuni 苹果生态矩阵 · Apple Ecosystem Works</strong><br>
     <a href="https://lovoxapp.com/"><strong>Lovox · 纯端侧离线语音</strong></a> ·
+    <a href="https://github.com/Kianuni/Cutlo">Cutlo</a> ·
     <a href="https://github.com/Kianuni/Erosion-CN">Erosion-CN</a> ·
     <a href="https://github.com/Kianuni/AppleFlow">AppleFlow</a> ·
     <a href="https://github.com/Kianuni/AppleLens">AppleLens</a> ·
