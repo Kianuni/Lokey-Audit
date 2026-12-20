@@ -283,8 +283,8 @@ const I18N = {
     termFootNote: "完整 Apple Privacy Manifest 声明",
     packKicker: "词库扩展生态",
     packTitle: "开箱 50.6 万纯净词库，亦可零拷贝挂载 55.4 万词白霜包",
-    packSub: "借助只读 mmap 内存映射，83.79 MB 含万象离线语法增强的静态词典无需整包拷入运行内存即可按需直读，稳居 iOS 键盘扩展严苛内存上限之内；并支持在浏览器本地「词库合包工坊」免命令行并入专属行业词表。",
-    packCardHead: "Kianuni/lokey-frost-pack · 白霜 + 万象离线语法包（v0.9.11）",
+    packSub: "借助只读 mmap 内存映射，83.81 MB 含万象离线语法增强的静态词典无需整包拷入运行内存即可按需直读，稳居 iOS 键盘扩展严苛内存上限之内；并支持在浏览器本地「词库合包工坊」免命令行并入专属行业词表。",
+    packCardHead: "Kianuni/lokey-frost-pack · 白霜 + 万象离线语法包（v0.9.12）",
     packMmapTag: "mmap 零拷贝",
     pkStat1: "中文词条",
     pkStat2: "万象语法转移边",
@@ -296,10 +296,10 @@ const I18N = {
     pkRowMirrorTitle: "官方高速加速源直链（packs.lokeyink.com）",
     pkRowMirrorSub: "自动与 GitHub Releases 保持 SHA-256 字节级一致，边缘高速直连并支持断点续传",
     pkRow1Title: "GitHub Releases 官方源站下载",
-    pkRow1Sub: "前往 GitHub Releases 获取 v0.9.11 成品词库包与 .sha256，内嵌万象离线语法段、成语简拼/联想增强与端侧重排权重",
+    pkRow1Sub: "前往 GitHub Releases 获取 v0.9.12 成品词库包与 .sha256，内嵌万象离线语法段、成语简拼/联想增强与端侧重排权重",
     pkRow2Title: "零依赖 Python 3 离线编译器与 Rime 定制",
     pkRow2Sub: "使用 --extra-dict 合入个人 Rime .dict.yaml 专业词表；支持在 Lokey 主应用导入 Rime .userdb.txt",
-    shaRowTitle: "SHA-256（rime-frost.lokeypack · 87,857,328 B）",
+    shaRowTitle: "SHA-256（rime-frost.lokeypack · 87,885,952 B）",
     copySha: "复制",
     schTitle: "输入方案与 OpenCC 词级简繁",
     schSub: "全拼 / 九宫格 / 小鹤 / 自然码 / 微软 / 搜狗双拼即时切换 · 简体统一记忆",
@@ -548,8 +548,8 @@ const I18N = {
     termFootNote: "Full Apple Privacy Manifest declarations",
     packKicker: "Lexicon Ecosystem",
     packTitle: "506k Built-In Vocabulary, Expandable to 554k via Zero-Copy mmap",
-    packSub: "Read-only memory mapping addresses an 83.79 MB grammar-enhanced static dictionary directly by byte offset without heap copies—staying comfortably within iOS keyboard extension RAM limits, with a local browser Pack Studio for no-CLI custom merges.",
-    packCardHead: "Kianuni/lokey-frost-pack · Rime-Frost + Grammar Pack (v0.9.11)",
+    packSub: "Read-only memory mapping addresses an 83.81 MB grammar-enhanced static dictionary directly by byte offset without heap copies—staying comfortably within iOS keyboard extension RAM limits, with a local browser Pack Studio for no-CLI custom merges.",
+    packCardHead: "Kianuni/lokey-frost-pack · Rime-Frost + Grammar Pack (v0.9.12)",
     packMmapTag: "Zero-Copy mmap",
     pkStat1: "Chinese Entries",
     pkStat2: "Grammar Edges",
@@ -561,10 +561,10 @@ const I18N = {
     pkRowMirrorTitle: "Official Fast Edge Mirror (packs.lokeyink.com)",
     pkRowMirrorSub: "Automatically synced byte-for-byte (SHA-256 verified) with GitHub Releases, supporting fast direct & Range downloads",
     pkRow1Title: "Download from GitHub Releases Origin",
-    pkRow1Sub: "Fetch precompiled v0.9.11 .lokeypack & .sha256 from Releases with embedded offline grammar, idiom Jianpin/continuations & reranking weights",
+    pkRow1Sub: "Fetch precompiled v0.9.12 .lokeypack & .sha256 from Releases with embedded offline grammar, idiom Jianpin/continuations & reranking weights",
     pkRow2Title: "Zero-Dependency Python 3 Compiler & Rime Import",
     pkRow2Sub: "Merge custom Rime .dict.yaml via --extra-dict or import .userdb.txt directly inside Lokey",
-    shaRowTitle: "SHA-256 (rime-frost.lokeypack · 87,857,328 B)",
+    shaRowTitle: "SHA-256 (rime-frost.lokeypack · 87,885,952 B)",
     copySha: "Copy",
     schTitle: "Input Schemes & Word-Level OpenCC",
     schSub: "Full / 9-Key T9 / Xiaohe / Ziranma / Microsoft / Sogou · Unified Memory",
@@ -1220,6 +1220,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("copyShaBtn").addEventListener("click", () => {
-    copyText("f019ff30875b089ca62eb903476fb1c87aa816c8515dee1246ef9217af176070");
+    copyText("92c956c78d84225dd8893edfc61b90e3d6e17c3923656b47bbee66db73375ec3");
   });
 });
